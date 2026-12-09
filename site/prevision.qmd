@@ -1,0 +1,226 @@
+---
+title: "Prévision du prix (phase 2 expérimentale)"
+---
+
+::: {.callout-warning}
+## Une phase expérimentale, séparée du protocole initial
+
+Les résultats des pages précédentes suivent le protocole fixé avant tout calcul (points 1 à 10) : ils ne sont pas modifiés. Cette page présente une **deuxième phase**, dont les règles ont été écrites le 8 novembre 2026, avant les calculs (protocole, point 14). Elle teste si une amélioration réelle, robuste et reproductible de la prévision est possible : prix en $/t, nouveaux modèles, fenêtres d'entraînement adaptées aux conditions récentes, intervalles d'incertitude.
+:::
+
+```{python}
+import numpy as np
+import pandas as pd
+import plotly.graph_objects as go
+from IPython.display import HTML, Markdown
+from _commun import DATASET, METRIQUES, SERIE, MUET, ENCRE_2, lire, tableau
+
+sc = lire("phase2_scores.csv")
+cp = lire("phase2_comparaisons.csv")
+it = lire("phase2_intervalles.csv")
+di = lire("phase2_direction.csv")
+vo = lire("phase2_volatilite.csv")
+pr = pd.read_parquet(METRIQUES / "phase2_predictions.parquet")
+close = pd.read_parquet(DATASET, columns=["cacao_close"])["cacao_close"]
+H = [1, 5, 20, 60, 120]
+NOMS = {"marche_aleatoire": "Marche aléatoire (prix inchangé)", "derive": "Dérive moyenne passée", "ar": "AR (rendements passés seuls)",
+        "gb_historique": "Gradient Boosting, tout l'historique", "gb_glissante_5ans": "Gradient Boosting, 5 dernières années",
+        "gb_3_dernieres_annees": "Gradient Boosting, 3 dernières années", "gb_adaptatif": "Gradient Boosting, pondération adaptative",
+        "gb_par_regime": "Gradient Boosting, un modèle par régime", "ridge_historique": "Ridge (ARX), tout l'historique",
+        "ridge_glissante_5ans": "Ridge, 5 dernières années", "ridge_3_dernieres_annees": "Ridge, 3 dernières années",
+        "ridge_adaptatif": "Ridge, pondération adaptative", "ridge_par_regime": "Ridge, un modèle par régime", "elastic_net": "Elastic Net",
+        "random_forest": "Random Forest", "gb_prix_direct": "Gradient Boosting, prix prévu directement", "gb_mediane": "Gradient Boosting, médiane (quantile 50 %)",
+        "gb_classification_phase1": "Gradient Boosting, classification (phase 1)"}
+```
+
+## La question
+
+Peut-on prévoir le **prix du cacao en dollars par tonne**, à 1, 5, 20, 60 ou 120 séances, mieux qu'en supposant simplement qu'il **ne bougera pas** ? Ce benchmark s'appelle la **marche aléatoire**. Il est redoutable sur les marchés liquides : toute l'information connue est censée être déjà dans le prix du jour.
+
+```{python}
+rw = sc[(sc["configuration"] == "marche_aleatoire") & (sc["situation"] == "2010-2026")].set_index("horizon")
+gagnants = cp[cp["bat_marche_aleatoire"]]
+meilleur = cp.loc[cp.groupby("horizon")["gain_rmse_log"].idxmax()].set_index("horizon")
+resume = pd.DataFrame({
+    "Horizon (séances)": H,
+    "Erreur moyenne de la marche aléatoire ($/t)": [rw.loc[h, "mae_usd"] for h in H],
+    "Erreur moyenne (%)": [rw.loc[h, "mape_pct"] for h in H],
+    "Meilleure configuration": [NOMS.get(meilleur.loc[h, "configuration"], meilleur.loc[h, "configuration"]) for h in H],
+    "Gain sur l'erreur du log-rendement": [meilleur.loc[h, "gain_rmse_log"] for h in H],
+    "Bat la marche aléatoire ?": ["Oui" if ((gagnants["horizon"] == h).any()) else "Non" for h in H]})
+tableau(resume, 3)
+```
+
+```{python}
+n_bat = int(cp["bat_marche_aleatoire"].sum())
+Markdown(f"**Résultat :** sur {len(cp)} comparaisons (configurations × horizons), **{n_bat}** bat la marche aléatoire selon la règle fixée à l'avance "
+         f"(intervalle à 99 % entièrement positif **et** retenue après contrôle des tests multiples). "
+         + ("La meilleure configuration de chaque horizon, choisie après coup, ne doit pas être lue comme un modèle validé." if n_bat == 0 else
+            "Ces cas sont détaillés ci-dessous. Ils restent exploratoires : ils ont été trouvés parmi de nombreux essais."))
+```
+
+## Toutes les configurations face à la marche aléatoire
+
+Chaque case donne le gain sur l'erreur du log-rendement : **positif (bleu) = mieux que la marche aléatoire**, négatif (rouge) = moins bien. Un astérisque marque les cas qui battent réellement le benchmark.
+
+```{python}
+ordre = [c for c in NOMS if c in set(cp["configuration"])]
+m = cp.pivot(index="configuration", columns="horizon", values="gain_rmse_log").reindex(ordre)
+sig = cp.pivot(index="configuration", columns="horizon", values="bat_marche_aleatoire").reindex(ordre).fillna(False)
+txt = [[f"{v:+.4f}{'*' if s else ''}" for v, s in zip(rv, rs)] for rv, rs in zip(m.to_numpy(), sig.to_numpy())]
+lim = np.nanmax(np.abs(m.to_numpy()))
+fig = go.Figure(go.Heatmap(z=m.to_numpy(), x=[f"{h} séances" for h in m.columns], y=[NOMS[c] for c in m.index], zmid=0, zmin=-lim, zmax=lim,
+                           colorscale=[[0, "#e34948"], [0.5, "#f0efec"], [1, "#2a78d6"]], text=txt, texttemplate="%{text}", xgap=2, ygap=2,
+                           hovertemplate="%{y}<br>%{x}<br>Gain : %{text}<extra></extra>", colorbar=dict(thickness=10)))
+fig.update_layout(title="Gain face à la marche aléatoire (erreur du log-rendement)", height=620, xaxis=dict(side="top"),
+                  yaxis=dict(autorange="reversed", automargin=True), margin=dict(t=120, l=20))
+fig.show()
+```
+
+## Prix réel et prix prévu
+
+Le prix prévu à t+h est tracé à la date qu'il vise, pour être comparé au prix réellement observé ce jour-là. La bande grise est l'intervalle de prévision à 90 % (quantiles 5 et 95 % du Gradient Boosting). Les boutons changent d'horizon.
+
+```{python}
+traces, vis = [], []
+fig = go.Figure()
+for k, h in enumerate(H):
+    base = close.shift(0)
+    cible_date = pd.Series(close.index, index=close.index).shift(-h)
+    ok = cible_date.notna() & pr[f"h{h}_gb_historique"].notna()
+    x = cible_date[ok]
+    lo = (close * np.exp(pr[f"h{h}_quantile_5"]))[ok]
+    hi = (close * np.exp(pr[f"h{h}_quantile_95"]))[ok]
+    fig.add_scatter(x=x, y=hi, mode="lines", line=dict(width=0), showlegend=False, hoverinfo="skip", visible=k == 2)
+    fig.add_scatter(x=x, y=lo, mode="lines", line=dict(width=0), fill="tonexty", fillcolor="rgba(137,135,129,0.22)",
+                    name="Intervalle à 90 %", visible=k == 2, hoverinfo="skip")
+    fig.add_scatter(x=x, y=close.reindex(x.values).to_numpy(), mode="lines", name="Prix réel", line=dict(width=1.6, color=SERIE[0]), visible=k == 2,
+                    hovertemplate="%{x|%d/%m/%Y}<br>Réel : %{y:,.0f} $/t<extra></extra>")
+    fig.add_scatter(x=x, y=close[ok], mode="lines", name="Marche aléatoire (prix d'il y a h séances)", line=dict(width=1.2, color=MUET, dash="dot"),
+                    visible=k == 2, hovertemplate="Marche aléatoire : %{y:,.0f}<extra></extra>")
+    fig.add_scatter(x=x, y=(close * np.exp(pr[f"h{h}_gb_historique"]))[ok], mode="lines", name="Gradient Boosting", line=dict(width=1.2, color=SERIE[1]),
+                    visible=k == 2, hovertemplate="Gradient Boosting : %{y:,.0f}<extra></extra>")
+    fig.add_scatter(x=x, y=(close * np.exp(pr[f"h{h}_ridge_historique"]))[ok], mode="lines", name="Ridge", line=dict(width=1.2, color=SERIE[6]),
+                    visible=k == 2, hovertemplate="Ridge : %{y:,.0f}<extra></extra>")
+n = 6
+boutons = [dict(label=f"{h} séance{'s' if h > 1 else ''}", method="update", args=[{"visible": [i // n == k for i in range(n * len(H))]}]) for k, h in enumerate(H)]
+fig.update_layout(title="Prix réel et prix prévu hors échantillon, 2010-2026", height=520, hovermode="x unified", separators=", ",
+                  yaxis=dict(type="log", title="$/t (échelle log)"),
+                  updatemenus=[dict(type="buttons", direction="right", x=0, y=1.12, xanchor="left", active=2, buttons=boutons, bgcolor="white", bordercolor="#c3c2b7")],
+                  margin=dict(t=130), legend=dict(y=1.0, yanchor="bottom"))
+fig.show()
+```
+
+À court terme, les prévisions collent au prix réel, mais simplement parce qu'elles partent du prix du jour. Le vrai test est de savoir si elles font **mieux que la marche aléatoire** (ligne pointillée grise), et le tableau ci-dessus répond non.
+
+## Selon la situation de marché
+
+Erreur du log-rendement rapportée à celle de la marche aléatoire, dans chaque situation : **sous 1 = mieux que la marche aléatoire**.
+
+```{python}
+choix = ["ar", "gb_historique", "gb_3_dernieres_annees", "gb_par_regime", "ridge_historique", "ridge_3_dernieres_annees", "elastic_net", "gb_prix_direct"]
+SIT = {"2010-2026": "Toute la période", "calme_2010_2023": "Calme 2010-2023", "crise_2024_2026": "Crise 2024-2026", "fortes_hausses": "Fortes hausses",
+       "fortes_baisses": "Fortes baisses", "retournements": "Retournements"}
+ref = sc[sc["configuration"] == "marche_aleatoire"].set_index(["horizon", "situation"])["rmse_log"]
+x = sc[sc["configuration"].isin(choix)].copy()
+x["ratio"] = x["rmse_log"] / ref.reindex(pd.MultiIndex.from_frame(x[["horizon", "situation"]])).to_numpy()
+t = x.pivot_table(index=["horizon", "configuration"], columns="situation", values="ratio").reindex(columns=list(SIT)).rename(columns=SIT).round(2)
+t.index = [f"{h} séances · {NOMS[c]}" for h, c in t.index]
+t.columns.name = None
+tableau(t.reset_index().rename(columns={"index": "Horizon et configuration"}), 2)
+```
+
+- **En période calme comme en crise**, aucune configuration ne descend nettement et durablement sous 1.
+- **Lors des fortes hausses et des fortes baisses**, tous les modèles se trompent beaucoup plus que d'habitude. La marche aléatoire aussi, puisqu'elle prévoit zéro mouvement. Les ratios montrent qui limite le plus les dégâts, sans que cela soit exploitable : ces situations ne sont connues qu'après coup.
+- **La prévision directe du prix** (Gradient Boosting sur le niveau) est la plus mauvaise. Les arbres ne savent pas prévoir un prix au-delà des valeurs déjà vues, ce qui est fatal pendant la crise de 2024.
+
+## Fenêtres d'entraînement : s'adapter aux conditions récentes aide-t-il ?
+
+```{python}
+fen = {"historique": "Tout l'historique", "glissante_5ans": "5 dernières années", "3_dernieres_annees": "3 dernières années", "adaptatif": "Pondération adaptative",
+       "par_regime": "Un modèle par régime"}
+fig = go.Figure()
+for k, (mod, nom) in enumerate((("gb", "Gradient Boosting"), ("ridge", "Ridge"))):
+    for j, (f, fn) in enumerate(fen.items()):
+        y = cp[cp["configuration"] == f"{mod}_{f}"].set_index("horizon").reindex(H)
+        fig.add_bar(x=[f"{h} s." for h in H], y=y["gain_rmse_log"], name=f"{nom}, {fn}", marker_color=SERIE[j],
+                    marker_pattern_shape="" if mod == "gb" else "/", legendgroup=nom,
+                    error_y=dict(type="data", symmetric=False, array=y["ic99_haut"] - y["gain_rmse_log"], arrayminus=y["gain_rmse_log"] - y["ic99_bas"],
+                                 thickness=1, width=2, color=MUET),
+                    hovertemplate=f"{nom}, {fn}<br>%{{x}} : gain %{{y:+.4f}}<extra></extra>")
+fig.add_hline(y=0, line=dict(color=MUET, width=1))
+fig.update_layout(title="Gain face à la marche aléatoire selon la fenêtre d'entraînement (intervalle à 99 %)", barmode="group", height=480,
+                  yaxis_title="Gain (positif = mieux)", legend=dict(font=dict(size=10)), margin=dict(t=150))
+fig.show()
+```
+
+Les barres pleines correspondent au Gradient Boosting, les barres hachurées au Ridge. Une fenêtre courte ou un modèle par régime permet de « suivre » la crise, mais au prix de moins d'exemples pour apprendre.
+
+**Résultat :** **aucune fenêtre n'aide.** Toutes les barres sont sous zéro, et les fenêtres courtes (3 ans) ou adaptatives font en général **moins bien** que l'historique complet, surtout à 60 et 120 séances. S'adapter aux conditions récentes ajoute du bruit au lieu de capter un signal. C'est la même conclusion pour la volatilité : le HAR entraîné sur tout l'historique reste le meilleur (tableau plus bas).
+
+## Intervalles de prévision : l'incertitude est-elle bien mesurée ?
+
+```{python}
+x = it[(it["intervalle"] != "har_calibration") & it["situation"].isin(["2010-2026", "calme_2010_2023", "crise_2024_2026"])].copy()
+x["intervalle"] = x["intervalle"].map({"gb_quantiles_50": "Quantiles GB, 50 %", "gb_quantiles_90": "Quantiles GB, 90 %",
+                                       "har_lognormal_50": "HAR log-normal, 50 %", "har_lognormal_90": "HAR log-normal, 90 %"})
+t = x.pivot_table(index=["horizon", "intervalle"], columns="situation", values=["couverture", "largeur_moyenne_pct"]).round(3)
+t.columns = [f"{'Couverture' if a == 'couverture' else 'Largeur (%)'} · {SIT[b]}" for a, b in t.columns]
+tableau(t.reset_index().rename(columns={"horizon": "Horizon", "intervalle": "Intervalle"}), 3)
+```
+
+```{python}
+cal = it[it["intervalle"] == "har_calibration"]
+fig = go.Figure()
+fig.add_scatter(x=[0, 1], y=[0, 1], mode="lines", line=dict(color=MUET, dash="dot"), name="Calibration parfaite", hoverinfo="skip")
+for k, h in enumerate(H):
+    c = cal[cal["horizon"] == h]
+    fig.add_scatter(x=c["nominal"], y=c["couverture"], mode="lines+markers", name=f"{h} séances", line=dict(width=2, color=SERIE[k]), marker=dict(size=7),
+                    hovertemplate=f"{h} séances<br>Niveau prévu %{{x:.0%}}<br>Couverture observée %{{y:.0%}}<extra></extra>")
+fig.update_layout(title="Calibration des intervalles HAR : couverture observée selon le niveau prévu", height=420,
+                  xaxis=dict(title="Niveau nominal de l'intervalle", tickformat=".0%"), yaxis=dict(title="Part des cas dans l'intervalle", tickformat=".0%"))
+fig.show()
+```
+
+Un intervalle bien calibré est sur la diagonale : un intervalle à 90 % doit contenir le prix réel 90 % du temps. Sous la diagonale, l'incertitude est **sous-estimée**.
+
+- **Intervalles HAR (volatilité passée) : bien calibrés sur l'ensemble.** L'intervalle à 90 % contient le prix réel 86 à 91 % du temps selon l'horizon. En période de crise, il descend à 76-84 % : les chocs dépassent ce que la volatilité passée annonçait.
+- **Quantiles du Gradient Boosting : beaucoup trop étroits.** L'intervalle « à 90 % » ne contient le prix réel que 49 à 86 % du temps, et de moins en moins à mesure que l'horizon s'allonge, jusqu'à 26 % pendant la crise à 60 et 120 séances. Le modèle est **trop confiant**, comme sa probabilité de hausse.
+- **Pour mesurer l'incertitude, la méthode la plus simple est donc la plus fiable.**
+
+## Le sens du prix : précision, rappel et matrice de confusion
+
+```{python}
+x = di[di["configuration"].isin(["gb_classification_phase1", "gb_historique", "ridge_historique", "ar", "elastic_net", "derive"])].copy()
+x["configuration"] = x["configuration"].map(NOMS)
+tableau(x[["horizon", "configuration", "exactitude", "exactitude_equilibree", "precision", "rappel", "f1", "vrais_positifs", "faux_positifs",
+           "faux_negatifs", "vrais_negatifs"]].rename(columns={"horizon": "Horizon", "configuration": "Configuration", "exactitude": "Exactitude",
+           "exactitude_equilibree": "Exact. équilibrée", "precision": "Précision", "rappel": "Rappel", "f1": "F1", "vrais_positifs": "Hausses bien vues",
+           "faux_positifs": "Hausses annoncées à tort", "faux_negatifs": "Hausses manquées", "vrais_negatifs": "Baisses bien vues"}), 3)
+```
+
+- **Précision** : parmi les hausses annoncées, la part qui a eu lieu.
+- **Rappel** : parmi les hausses réelles, la part annoncée.
+- Une exactitude équilibrée proche de 0,5 signifie que le modèle ne fait pas mieux que le hasard, quelle que soit sa précision affichée.
+
+## La volatilité selon la fenêtre d'entraînement
+
+```{python}
+x = vo.pivot_table(index=["horizon", "fenetre"], columns="situation", values=["rmse", "rmse_10pct_plus_agitees"]).round(4)
+x.columns = [f"{'Erreur' if a == 'rmse' else 'Erreur, 10 % plus agitées'} · {SIT[b]}" for a, b in x.columns]
+x = x.reset_index()
+x["fenetre"] = x["fenetre"].map(fen)
+tableau(x.rename(columns={"horizon": "Horizon", "fenetre": "Fenêtre du HAR"}), 4)
+```
+
+## Ce que cette phase montre, et ce qu'elle ne peut pas montrer
+
+- **Le prix futur n'est pas mieux prévu que par le prix du jour**, quels que soient le modèle (linéaire, arbres, régularisé), la fenêtre d'entraînement (longue, courte, adaptative, par régime) ou la situation de marché. C'est le même constat que la phase 1, avec beaucoup plus de façons d'essayer.
+- **Aucune des 80 comparaisons** (16 configurations × 5 horizons) ne bat la marche aléatoire. Toutes font moins bien, de peu à court terme, nettement à long terme. La prévision directe du prix est de loin la pire.
+- **S'adapter aux conditions récentes n'aide pas** : fenêtres courtes, pondération adaptative et modèles par régime font moins bien que l'historique complet.
+- **L'incertitude se mesure mieux que le niveau.** Les intervalles fondés sur la volatilité passée (HAR) sont bien calibrés sur l'ensemble de la période, mais trop étroits pendant la crise. Les quantiles du Gradient Boosting sont beaucoup trop étroits.
+- **Ce qu'un outil de prévision honnête peut donc afficher aujourd'hui :** un prix futur central égal au prix du jour, un intervalle d'incertitude tiré de la volatilité passée, et une probabilité de hausse proche de 50 %. C'est exactement ce que fait le tableau de bord « Marché du jour ».
+- **Pas encore testé :**
+  - la **courbe des futures** : elle demande un historique des échéances, disponible sur Bloomberg (contrats génériques CC1 à CC6) ;
+  - **GARCH**, **Markov Switching**, **LightGBM**, **XGBoost** et **CatBoost** : ils demandent d'installer des bibliothèques. Ils ne seront ajoutés que s'ils répondent à une question précise, par exemple GARCH face au HAR pour la volatilité.
+- **Biais possibles :** les reprévisions météo et les chiffres FAOSTAT révisés ne sont pas ceux connus à l'époque, et de nombreuses configurations ont été essayées. C'est pourquoi un gain n'est retenu qu'après correction des tests multiples.

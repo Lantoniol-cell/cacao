@@ -1,0 +1,58 @@
+project:
+  type: website
+  output-dir: ../docs/en  # English version, published at /cacao/en/ (rendered after the French site, see scripts/40)
+  render:
+    - "*.qmd"
+
+lang: en
+
+website:
+  title: "Cocoa"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - href: marche.qmd
+        text: Today's market
+      - text: Data
+        menu:
+          - href: donnees.qmd
+            text: Overview and families
+          - href: dictionnaire.qmd
+            text: Dictionary of the 328 variables
+          - href: impact.qmd
+            text: Weather and production
+      - text: Results
+        menu:
+          - href: resultats.qmd
+            text: Model versus benchmark
+          - href: familles.qmd
+            text: Factor families
+          - href: exploratoire.qmd
+            text: Exploratory leads
+          - href: strategies.qmd
+            text: Strategies and futures curve
+      - href: methode.qmd
+        text: Method and limits
+    right:
+      # Language switch: the script in _langue.html points it to the same page in French.
+      - href: https://lantoniol-cell.github.io/cacao/
+        text: "Français"
+        aria-label: "Version française"
+  page-footer:
+    center: "Individual project, machine learning in finance course (emlyon). Analysis carried out with the help of Claude Code; details on the Method page."
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+    code-fold: true
+    code-summary: "Show the code"
+    fig-responsive: true
+    include-after-body: _langue.html
+
+execute:
+  freeze: auto
+  warning: false
+
+jupyter: python3

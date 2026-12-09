@@ -3,6 +3,28 @@ title: "Quel facteur pèse le plus sur le prix du cacao ?"
 subtitle: "Prévoir la direction et la volatilité du contrat à terme de cacao (CC=F), 2005-2026"
 ---
 
+```{python}
+#| echo: false
+from _commun import lire, tuiles, graphique_prix, DATASET
+import pandas as pd
+
+gb = lire("modele_horizons.csv").query("modele == 'gradient_boosting' and lecture == 'brute'")
+record = pd.read_parquet(DATASET, columns=["cacao_close"])["cacao_close"]
+tuiles([
+    (f"{len(lire('inventaire_donnees.csv'))}", "jeux de données, en 8 familles"),
+    (f"{len(lire('dictionnaire_variables.csv'))}", "variables testées chaque jour"),
+    (f"{int(gb['bat_benchmark'].sum())} / {len(gb)}", "cibles où les facteurs battent le modèle sans facteurs"),
+    (f"{int(lire('pt15_validation.csv')['validee'].sum())} / {len(lire('pt15_inference.csv'))}",
+     "stratégies sur futures validées face à l'achat permanent"),
+    (f"{record.max():,.0f} $/t".replace(",", " "), f"record de clôture, le {record.idxmax():%d/%m/%Y}"),
+])
+```
+
+```{python}
+#| echo: false
+graphique_prix("Prix du contrat à terme de cacao (CC=F), 2005-2026", "crise 2024-2026")
+```
+
 ## Le contexte
 
 Le cacao est produit surtout en Afrique de l'Ouest : parmi les 9 pays suivis ici, la Côte d'Ivoire et le Ghana font environ la moitié de la production (FAOSTAT). Il s'échange sur des marchés à terme, à New York et à Londres. Son prix dépend donc de la météo des zones de culture, des maladies des arbres, des politiques des pays producteurs, des coûts, de la demande des chocolatiers et des paris des investisseurs.
@@ -47,6 +69,7 @@ Ce résultat tient avec une autre source de pluie, sans la crise 2024-2026, avec
 2. **La volatilité est prévisible, mais par son propre passé.** Les périodes agitées durent. Un modèle qui ne regarde que la volatilité passée (HAR) bat le modèle à facteurs à tous les horizons.
 3. **SHAP peut tromper.** Il attribue 18 à 27 % des contributions au climat pour le sens du prix. Pourtant, retirer le climat ne dégrade pas les prévisions, et les améliore même à 60 séances (page [Familles](familles.qmd)).
 4. **Une seule piste, exploratoire :** en période de crise, le volume d'articles de presse sur le cacao aide le modèle à prévoir la volatilité à 60 séances. Le modèle reste cependant moins bon que la volatilité passée seule (page [Pistes exploratoires](exploratoire.qmd)).
+5. **Les règles de trading connues ne font pas mieux.** Avec des prix de contrats à terme Bloomberg, aucune des 116 combinaisons de stratégies (tendance, carry, écart Londres-New York) ne bat l'achat permanent une fois les coûts déduits. La courbe des futures ne prévoit pas mieux que la marche aléatoire, hors changements d'échéance (page [Stratégies et courbe](strategies.qmd)).
 
 ## Comment lire ce site
 
@@ -57,4 +80,5 @@ Ce résultat tient avec une autre source de pluie, sans la crise 2024-2026, avec
 | [Résultats](resultats.qmd) | Modèle face au benchmark, par horizon, et tests de robustesse |
 | [Familles de facteurs](familles.qmd) | Retrait de familles et SHAP, à lire comme exploratoires |
 | [Pistes exploratoires](exploratoire.qmd) | Écart à la tendance, volatilité au-delà du HAR, régime de crise |
+| [Stratégies et courbe](strategies.qmd) | Stratégies sur contrats à terme et courbe des futures (données Bloomberg) |
 | [Méthode et limites](methode.qmd) | Protocole fixé à l'avance, sources, limites, usage de l'IA |

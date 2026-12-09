@@ -5,7 +5,7 @@ Etapes :
 2. indicateurs du jour (data/live/indicateurs.json et indicateurs_historique.parquet) :
    HAR a 5 et 20 seances, ecarts aux MM60 et MM120, regime de volatilite ;
 3. actualites Google News (data/live/actualites.json) ;
-4. rendu du site Quarto dans docs/, sauf avec --sans-rendu ;
+4. rendu du site Quarto dans docs/ (francais) puis docs/en/ (anglais), sauf avec --sans-rendu ;
 5. envoi du seul dossier docs/ sur GitHub, sauf avec --sans-envoi (voir publier_docs).
 Chaque execution ajoute une ligne a data/live/journal.csv.
 
@@ -67,10 +67,12 @@ def main() -> None:
 
     if "--sans-rendu" not in sys.argv:
         env = os.environ | {"QUARTO_PYTHON": sys.executable}
-        res = subprocess.run([str(QUARTO), "render", str(ROOT / "site")], env=env, capture_output=True, text=True)
-        if res.returncode != 0:
-            raise RuntimeError("Rendu Quarto en echec : " + res.stderr[-500:])
-        print("Site rendu dans docs/", flush=True)
+        # Le site francais d'abord (il reconstruit docs/), puis la version anglaise dans docs/en/.
+        for dossier, sortie in (("site", "docs/"), ("site_en", "docs/en/")):
+            res = subprocess.run([str(QUARTO), "render", str(ROOT / dossier)], env=env, capture_output=True, text=True)
+            if res.returncode != 0:
+                raise RuntimeError(f"Rendu Quarto en echec ({dossier}) : " + res.stderr[-500:])
+            print(f"Site rendu dans {sortie}", flush=True)
     envoi = publier_docs() if "--sans-envoi" not in sys.argv and "--sans-rendu" not in sys.argv else "non demande"
     print(f"Envoi GitHub : {envoi}", flush=True)
     journal("ok", f"cours {r['date'].date()} ; {ajout} seances ajoutees ; {len(articles)} actualites ; envoi : {envoi}")

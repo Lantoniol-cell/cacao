@@ -1,0 +1,249 @@
+---
+title: "Cocoa market"
+format:
+  dashboard:
+    orientation: rows
+    scrolling: true
+    include-after-body: _langue.html
+execute:
+  freeze: false
+---
+
+```{python}
+#| include: false
+import json
+from datetime import datetime
+
+import pandas as pd
+import plotly.graph_objects as go
+from IPython.display import HTML, Markdown
+from _common_en import RACINE, SERIE, MUET, ENCRE_2, events_en
+
+LIVE = RACINE / "data" / "live"
+etat = json.loads((LIVE / "indicateurs.json").read_text(encoding="utf-8"))
+h = pd.read_parquet(LIVE / "indicateurs_historique.parquet")
+nouvelles = json.loads((LIVE / "actualites.json").read_text(encoding="utf-8"))
+r = etat["resume"]
+har = etat["har"]
+date_cours = pd.Timestamp(etat["date_cours"]).strftime("%d/%m/%Y")
+date_ind = pd.Timestamp(etat["date_indicateurs"]).strftime("%d/%m/%Y")
+
+
+def nombre(x, d=0):
+    """English format: comma for thousands, decimal point, true minus sign."""
+    return f"{x:,.{d}f}".replace("-", "−")
+
+
+def pct(x, d=0, signe=False):
+    return (f"{x:+.{d}f}" if signe else f"{x:.{d}f}").replace("-", "−") + "%"
+
+
+def note(texte):
+    return f'<p style="color:{ENCRE_2};font-size:.88em;margin:.6em .4em 0">{texte}</p>'
+
+
+def afficher(fig, hauteur, premier=False, explication="", etiquettes=True):
+    """Figure at 100% of the card width, fixed height, followed by an explanation.
+
+    The Plotly legend is truncated in dashboard cards, so each line carries its name as a label
+    at its end, in secondary ink.
+    """
+    for t in (fig.data if etiquettes else []):
+        if t.type == "scatter" and len(t.x):
+            fig.add_annotation(x=t.x[-1], y=t.y[-1], text=t.name, showarrow=False, xanchor="left", xshift=6,
+                               font=dict(size=11, color=ENCRE_2))
+    return HTML(fig.to_html(full_html=False, include_plotlyjs="cdn" if premier else False,
+                            default_width="100%", default_height=f"{hauteur}px", config={"responsive": True})
+                + (note(explication) if explication else ""))
+
+
+MISE_EN_PAGE = dict(autosize=True, showlegend=False, separators=".,", margin=dict(t=40, b=40, l=60, r=95))
+```
+
+## Row {height=125px}
+
+```{python}
+Markdown("**What is this page for?** Following the cocoa futures contract (CC=F, in dollars per tonne) every day: "
+         "its latest price, the market turbulence expected over the coming weeks, and the news. "
+         "The figures are recomputed every evening. The forecasts concern **the size** of moves, not their direction: "
+         "the project showed that the price direction is not predictable with our data. **An educational tool, not investment advice.**")
+```
+
+## Row {height=130px}
+
+```{python}
+#| content: valuebox
+#| title: "Latest price ($/t)"
+dict(color="light", value=nombre(r["dernier"]) + (" (provisional)" if r["provisoire"] else ""))
+```
+
+```{python}
+#| content: valuebox
+#| title: "Change on the session"
+dict(color="light", value=pct(r["variation_pct"], 2, signe=True))
+```
+
+```{python}
+#| content: valuebox
+#| title: "Expected turbulence, next 5 sessions"
+dict(color="light", value=pct(har["5"]["prevision"] * 100))
+```
+
+```{python}
+#| content: valuebox
+#| title: "Expected turbulence, next 20 sessions"
+dict(color="light", value=pct(har["20"]["prevision"] * 100))
+```
+
+```{python}
+#| content: valuebox
+#| title: "Market state"
+dict(color="light", value="Turbulent" if etat["regime_agite"] else "Calm")
+```
+
+## Row {height=120px}
+
+```{python}
+Markdown(f"Session of **{date_cours}**: open {nombre(r['ouverture'])}, high {nombre(r['haut'])}, low {nombre(r['bas'])}, "
+         f"close {nombre(r['dernier'])} $/t, volume {nombre(r['volume'])} contracts. Over one year, the price ranged from {nombre(r['bas_52s'])} "
+         f"to {nombre(r['haut_52s'])} $/t ({pct(r['variation_1an_pct'], signe=True)}). "
+         f"**Expected turbulence** is annualised volatility: {pct(har['20']['prevision'] * 100)} means that the price moves "
+         f"on average by about {pct(har['20']['prevision'] * 100 / 252 ** 0.5, 1)} per day. Source: Yahoo Finance, delayed data.")
+```
+
+## Row {height=640px}
+
+```{python}
+#| title: "Price since 2005 and moving averages"
+fig = go.Figure()
+_ = fig.add_candlestick(x=h.index, open=h["Open"], high=h["High"], low=h["Low"], close=h["Close"], name="CC=F",
+                        increasing=dict(line=dict(color=SERIE[2], width=1)), decreasing=dict(line=dict(color=SERIE[7], width=1)))
+for k, n in ((0, 60), (1, 120)):
+    _ = fig.add_scatter(x=h.index, y=h[f"mm{n}"], mode="lines", name=f"MA{n}", line=dict(width=2, color=[SERIE[0], SERIE[6]][k]),
+                        hovertemplate=f"Average of the last {n} sessions: %{{y:,.0f}} $/t<extra></extra>")
+# Each button sets the period AND the vertical scale, otherwise a year of prices would be flattened by the 2024 peak.
+boutons = []
+fin = h.index[-1]
+for nom, debut in (("6 months", fin - pd.DateOffset(months=6)), ("1 year", fin - pd.DateOffset(years=1)),
+                   ("5 years", fin - pd.DateOffset(years=5)), ("Since 2005", h.index[0])):
+    z = h.loc[debut:, ["Low", "High", "mm60", "mm120"]]
+    bas, haut = z.min().min(), z.max().max()
+    marge = (haut - bas) * 0.05
+    boutons.append(dict(label=nom, method="relayout",
+                        args=[{"xaxis.range": [debut, fin + pd.Timedelta(days=3)], "yaxis.range": [bas - marge, haut + marge]}]))
+_ = fig.update_layout(MISE_EN_PAGE, xaxis_rangeslider_visible=False, yaxis_title="$/t",
+                      xaxis_range=boutons[1]["args"][0]["xaxis.range"], yaxis_range=boutons[1]["args"][0]["yaxis.range"],
+                      updatemenus=[dict(type="buttons", direction="right", x=0, y=1.08, xanchor="left", yanchor="bottom",
+                                        showactive=True, active=1, buttons=boutons, bgcolor="white", bordercolor="#c3c2b7",
+                                        font=dict(size=11))])
+afficher(fig, 470, premier=True, explication=
+    "Each candle summarises a session: green body if the price closes higher than it opened, red otherwise; the thin lines show the high "
+    "and the low. <b>MA60</b> is the average of the last 60 closes (about 3 months of sessions), <b>MA120</b> that of the last 120 (about 6 months). "
+    "They smooth out daily noise: a price above its average signals a recent rise, below it a recent fall. "
+    "The buttons change the period shown.")
+```
+
+```{python}
+#| title: "News (Google News)"
+lignes = []
+for a in nouvelles["articles"][:16]:
+    d = datetime.fromisoformat(a["date"]).strftime("%d/%m") if a["date"] else ""
+    titre = a["titre"].replace("<", "&lt;")
+    lignes.append(f'<li style="margin-bottom:.55em"><a href="{a["lien"]}" target="_blank" rel="noopener">{titre}</a>'
+                  f'<br><span style="color:{MUET};font-size:.85em">{a["source"]} · {d} · {a["langue"].upper()}</span></li>')
+HTML(note("Latest articles on cocoa, in French and in English. Only the headline, the source and the link are shown: "
+          "click to read the article on the original site.")
+     + '<ul style="list-style:none;padding-left:0;font-size:.92em;margin-top:.8em">' + "".join(lignes) + "</ul>"
+     + f'<p style="color:{MUET};font-size:.8em">Read on {pd.Timestamp(etat["maj"]).strftime("%d/%m/%Y at %H:%M")}.</p>')
+```
+
+## Row {height=580px}
+
+```{python}
+#| title: "Gap between the price and its moving averages, 2 years"
+deux_ans = h.loc[h.index > h.index[-1] - pd.Timedelta(days=730)]
+fig = go.Figure()
+for k, n in ((0, 60), (1, 120)):
+    _ = fig.add_scatter(x=deux_ans.index, y=deux_ans[f"ecart_mm{n}_pct"], mode="lines", name=f"MA{n}",
+                        line=dict(width=2, color=[SERIE[0], SERIE[6]][k]),
+                        hovertemplate=f"%{{x|%d/%m/%Y}}<br>Gap to MA{n}: %{{y:+.1f}}%<extra></extra>")
+_ = fig.add_hline(y=0, line=dict(color=MUET, width=1))
+_ = fig.update_layout(MISE_EN_PAGE, yaxis_title="% above (+) or below (−)", margin=dict(t=10, b=40, l=60, r=95))
+afficher(fig, 360, explication=
+    f"How far the price is above or below its average. Today: {pct(etat['ecart_mm60_pct'], 1, signe=True)} "
+    f"against MA60, {pct(etat['ecart_mm120_pct'], 1, signe=True)} against MA120. A very positive gap shows a recent surge, "
+    "a very negative gap a recent fall. It is a description, not a forecast: in the project, this gap tends to shrink, "
+    "but mainly because the average catches up with the price with a lag.")
+```
+
+```{python}
+#| title: "Market state: turbulence over 60 sessions, 2 years"
+fig = go.Figure()
+_ = fig.add_scatter(x=deux_ans.index, y=deux_ans["vol60"], mode="lines", name="Turbulence", line=dict(width=2, color=SERIE[0]),
+                    hovertemplate="%{x|%d/%m/%Y}<br>60-session volatility: %{y:.0%}<extra></extra>")
+_ = fig.add_scatter(x=deux_ans.index, y=deux_ans["seuil"], mode="lines", name="Threshold", line=dict(width=2, color=MUET, dash="dash"),
+                    hovertemplate="Threshold: %{y:.0%}<extra></extra>")
+_ = fig.update_layout(MISE_EN_PAGE, yaxis=dict(tickformat=".0%"), margin=dict(t=10, b=40, l=60, r=95))
+afficher(fig, 360, explication=
+    f"The blue line measures turbulence over the last 60 sessions (annualised volatility, today {pct(etat['vol60'] * 100)}). "
+    f"The dashed line is the threshold of the 20% most turbulent periods since 2005 ({pct(etat['seuil_regime'] * 100)}). "
+    "Above the threshold, the market is called <b>turbulent</b>. Since 2024 it has been there almost permanently, against about one session in eight before.")
+```
+
+## Row {height=900px}
+
+```{python}
+#| title: "21 years of prices: did the expected turbulence keep its promises?"
+from plotly.subplots import make_subplots
+
+M = RACINE / "outputs" / "metriques"
+tun = pd.read_parquet(M / "tunnel_har20.parquet").dropna(subset=["date_vise"]).set_index("date_vise")
+couv = pd.read_csv(M / "tunnel_couverture.csv").set_index("periode")
+proba = pd.read_parquet(M / "modele_predictions.parquet")["sens_20_brute_gradient_boosting"].dropna()
+cours = pd.read_parquet(RACINE / "data" / "processed" / "dataset_quotidien.parquet", columns=["cacao_close"])["cacao_close"]
+ev = events_en(pd.read_csv(RACINE / "config" / "evenements.csv", parse_dates=["date"]))
+
+fig = make_subplots(rows=2, cols=1, shared_xaxes=True, row_heights=[0.76, 0.24], vertical_spacing=0.05)
+_ = fig.add_vrect(x0="2024-01-01", x1=cours.index[-1], fillcolor=SERIE[1], opacity=0.06, line_width=0)
+for k, nom in (("haut_1", "Top of the tunnel"), ("bas_1", "Bottom of the tunnel")):
+    _ = fig.add_scatter(x=tun.index, y=tun[k], mode="lines", line=dict(width=1.2, color=SERIE[1], dash="dot"), name=nom,
+                        hovertemplate=f"{nom} forecast 20 sessions earlier: %{{y:,.0f}} $/t<extra></extra>", row=1, col=1)
+_ = fig.add_scatter(x=cours.index, y=cours, mode="lines", line=dict(width=1.6, color=SERIE[0]), name="Price",
+                    hovertemplate="%{x|%d/%m/%Y}<br>Price: %{y:,.0f} $/t<extra></extra>", row=1, col=1)
+for i, e in ev.reset_index(drop=True).iterrows():
+    j = cours.index.get_indexer([e["date"]], method="nearest")[0]
+    _ = fig.add_scatter(x=[cours.index[j]], y=[cours.iloc[j]], mode="markers+text", text=[str(i + 1)], textposition="top center",
+                        textfont=dict(size=11, color=ENCRE_2), marker=dict(size=9, color=SERIE[1], line=dict(width=2, color="white")),
+                        hovertemplate=f"<b>{i + 1}. {e['date']:%d/%m/%Y}</b><br>{e['evenement']}<extra></extra>", row=1, col=1)
+_ = fig.add_scatter(x=proba.index, y=proba, mode="lines", line=dict(width=1.2, color=SERIE[6]), name="Probability of a rise",
+                    hovertemplate="%{x|%d/%m/%Y}<br>Probability of a rise over 20 sessions: %{y:.2f}<extra></extra>", row=2, col=1)
+_ = fig.add_hline(y=0.5, line=dict(color=MUET, width=1, dash="dash"), row=2, col=1)
+_ = fig.add_annotation(x="2024-01-01", y=1, yref="y domain", text="2024-2026 crisis", showarrow=False, xanchor="left",
+                       yanchor="top", font=dict(color=ENCRE_2, size=12))
+_ = fig.update_yaxes(type="log", title_text="$/t (log scale)", tickvals=[1000, 1500, 2000, 3000, 5000, 8000, 12000], row=1, col=1)
+_ = fig.update_yaxes(title_text="Prob. of rise", range=[0, 1], tickvals=[0, 0.5, 1], row=2, col=1)
+_ = fig.update_layout(MISE_EN_PAGE, margin=dict(t=10, b=40, l=70, r=20), hovermode="x unified")
+afficher(fig, 700, etiquettes=False, explication=
+    f"<b>Top</b>: the blue line is the actual price. The orange dotted lines form the <b>tunnel</b>: the range where the price was expected to be "
+    f"20 sessions later, according to the turbulence forecast by the HAR model, estimated each year on the past only (out-of-sample forecast, since 2010). "
+    f"The range corresponds to ±1 standard deviation: the price should fall inside it about 68% of the time. "
+    f"<b>Result:</b> from 2010 to 2023, it fell inside <b>{couv.loc['2010-2023', 'couverture_1_ecart_type']:.0%}</b> of the time, in line with expectations. "
+    f"During the 2024-2026 crisis, only <b>{couv.loc['2024-2026', 'couverture_1_ecart_type']:.0%}</b>, even though the tunnel had already widened "
+    f"(±{couv.loc['2024-2026', 'largeur_moyenne_1_pct']:.0f}% on average, against ±{couv.loc['2010-2023', 'largeur_moyenne_1_pct']:.0f}% before). "
+    f"The shocks therefore exceeded what past turbulence suggested. The numbered points are the verified events from the Data page. "
+    f"<b>Bottom</b>: the probability of a rise over 20 sessions given by the factor model. It is often <b>very clear-cut</b> "
+    f"(from {proba.min():.2f} to {proba.max():.2f}, half of the values outside 0.34-0.71), as if the model were sure of itself. Yet it does not forecast "
+    f"the price direction better than chance (balanced accuracy of 0.51 over 2010-2026, Results page): it is an <b>overconfident</b> model, "
+    f"which learned past regimes that do not repeat. The model does not predict a price level, hence the absence of a \"forecast price curve\".")
+```
+
+## Row {height=150px}
+
+```{python}
+Markdown(
+    f"**Where does the expected turbulence come from?** From a simple model called **HAR**: it forecasts turbulence over the coming weeks from that "
+    f"of the last 5, 20 and 60 sessions, re-estimated every evening on the whole history. It is the best model tested in the project: "
+    f"adding weather, investor positions or news does not improve it ([Exploratory leads](exploratoire.qmd) page). "
+    f"For comparison, the turbulence actually observed over the last 5 sessions is {pct(har['5']['vol_recente'] * 100)}, "
+    f"and {pct(har['20']['vol_recente'] * 100)} over the last 20. Indicators computed at the session of {date_ind}.")
+```

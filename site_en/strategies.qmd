@@ -1,0 +1,99 @@
+---
+title: "Strategies and the futures curve"
+subtitle: "Can cocoa futures be traded profitably? Tests on Bloomberg data, 2006-2026"
+---
+
+::: {.callout-note}
+## What this page shows
+
+Futures prices come from Bloomberg. These data are licensed: **only computed results are published here**, never the prices themselves. All rules (strategies, costs, validation criteria) were written into the protocol **before the first computation** (points 15 to 18, [Method](methode.qmd) page). These are model results on past data, **not investment advice**.
+:::
+
+```{python}
+#| echo: false
+from _common_en import lire, tableau, tuiles, strategies_sharpe, figure_periodes, courbe_tableau, figure_echeances
+
+inf = lire("pt15_inference.csv")
+r1 = lire("pt15_resultats.csv").query("strategie == 'R1' and taille == 'har' and couts == 'base' and stop == 'sans' and periode == 'ensemble'").set_index("marche")["sharpe"]
+val = lire("pt15_validation.csv")
+tuiles([
+    (f"{len(inf)}", "combinations tested"),
+    (f"{int(val['validee'].sum())}", "strategies validated"),
+    (f"{(inf['ecart_vs_R1'] > 0).sum()}", "combinations above buy-and-hold"),
+    (f"{r1['ny']:.2f} / {r1['ldn']:.2f}", "buy-and-hold Sharpe, New York / London"),
+])
+```
+
+## How the tests work
+
+- **A series that can actually be held.** We follow one specific contract and roll to the next one 10 sessions before its first notice day (or its last trading day, if earlier). This avoids the false price jumps of the "front" contract at expiries.
+- **Reference: buy-and-hold (R1).** Always long, with the same sizing rule as the strategies.
+- **Strategies tested:**
+  - **trend** over 20, 60, 120 and 250 sessions, and their average (TC): long if the price rose over the period, short otherwise;
+  - **carry** (C1): long when the near contract is more expensive than the next one (backwardation), short otherwise;
+  - the combination of the two (TC+C1);
+  - **London – New York spread** (L-NY): bet on a return to normal when the gap between the two markets moves far from its average.
+- **Variants:** New York and London, two sizing rules (volatility forecast by HAR, or past 60-session volatility), with or without a stop, normal or doubled costs. Execution the day after the signal.
+- **To be validated**, a strategy must meet 5 conditions: beat R1 with a 99% confidence interval and after correction for multiple testing, make money both in calm and in crisis periods, stay positive with doubled costs, work in the same direction in New York and London, and lose less than R1 at its worst point.
+
+## Result: no strategy beats buy-and-hold
+
+```{python}
+lab = {"strategie": "Strategy",
+       "noms": {"R1": "R1: buy-and-hold", "T20": "Trend 20 sessions", "T60": "Trend 60 sessions",
+                "T120": "Trend 120 sessions", "T250": "Trend 250 sessions", "TC": "Average trend (TC)",
+                "C1": "Carry (C1)", "TC+C1": "Trend + carry", "L-NY": "London – New York spread"},
+       "colonnes": {("ny", "sans"): "New York", ("ny", "avec"): "New York, with stop",
+                    ("ldn", "sans"): "London", ("ldn", "avec"): "London, with stop",
+                    ("ldn-ny", "sans"): "London – New York"}}
+t = strategies_sharpe(lab)
+tableau(t, 2)
+```
+
+*Sharpe ratio net of costs, 2006-2026, size set by HAR. Higher = better. The London – New York spread has a single column: it is one position across both markets, without a stop.*
+
+- None of the combinations has a higher Sharpe than buy-and-hold, and none survives the correction for multiple testing.
+- The best one is carry in London (Sharpe of about 0.15 to 0.19), far behind buy-and-hold (0.45).
+- In New York, almost everything is negative.
+
+## Calm versus crisis: a single episode drives the whole result
+
+```{python}
+figure_periodes({"marches": ["New York", "London"], "periodes": {"calme": "Calm 2006-2023", "crise": "Crisis 2024-2026"},
+                 "titre": "Sharpe by period, without stop"})
+```
+
+From 2006 to 2023, **all** trend and carry strategies lose money, while buy-and-hold makes money. During the 2024-2026 crisis, almost all of them gain a lot, thanks to the exceptional price move. Three years of crisis are not enough to make up for eighteen years of losses: a strategy that only works during one unique episode is not a reliable rule.
+
+## Does the futures curve forecast the price?
+
+The price quoted today for a future expiry could serve as a forecast: when distant contracts are more expensive (contango), the curve "announces" a rise; when they are cheaper (backwardation), a fall. We compare this forecast with the random walk ("the price does not move") over 2010-2026.
+
+```{python}
+courbe = courbe_tableau({"marche": "Market", "horizon": "Horizon (sessions)", "ratio": "Curve error / random walk",
+                         "ic": "99% CI of the error gap", "biais": "Mean bias (%)", "sens": "Correct direction (%)",
+                         "meilleure": "Curve better?", "oui": "Yes", "non": "No",
+                         "noms_marches": {"ny": "New York", "ldn": "London"}})
+tableau(courbe, 4)
+```
+
+*A ratio below 1 means the curve makes smaller errors than the random walk. "Curve better" requires both an entirely negative interval and passing the correction for multiple testing.*
+
+At first sight, the curve wins at 1 session in both markets. But this gain comes **entirely from expiry days**:
+
+```{python}
+figure_echeances({"fenetres": {"avec echeance": "An expiry falls between t and t+h", "sans echeance": "No expiry"},
+                  "noms_marches": {"ny": "New York", "ldn": "London"},
+                  "titre": "Curve error / random-walk error", "axe_x": "Horizon (sessions)",
+                  "axe_y": "Ratio (1 = equally good)"})
+```
+
+When no contract expires before the target date, the curve forecasts **exactly** like the random walk (ratio of 1). Its advantage only comes from the moment the "front" price switches from one contract to the next: it already knows the price of that next contract. It therefore brings **no information about the evolution of a price that can be bought or sold**. This breakdown was done after the first results: it is exploratory.
+
+The mean bias is positive: at 60 and 120 sessions, the price ended on average 1 to 3.5% above what the curve announced. This bias is present in calm periods as well as during the crisis.
+
+## Takeaways
+
+Known trading rules (trend, carry, spread between markets) and the futures curve give no lasting edge on cocoa once costs and uncertainty are taken into account. This is consistent with the rest of the project: public information seems to be already in the price.
+
+**Limits.** A single asset and a single major crisis; costs are estimated (15 dollars in New York, 15 pounds in London, per contract and per side); no certified stocks for London; the rules are simple, and other rules might do better, but testing them all would increase the risk of finding a result by chance.

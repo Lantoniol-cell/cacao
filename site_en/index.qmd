@@ -1,0 +1,86 @@
+---
+title: "Which factor weighs most on the price of cocoa?"
+subtitle: "Forecasting the direction and volatility of the cocoa futures contract (CC=F), 2005-2026"
+---
+
+```{python}
+#| echo: false
+from _common_en import lire, tuiles, graphique_prix, DATASET
+import pandas as pd
+
+gb = lire("modele_horizons.csv").query("modele == 'gradient_boosting' and lecture == 'brute'")
+record = pd.read_parquet(DATASET, columns=["cacao_close"])["cacao_close"]
+tuiles([
+    (f"{len(lire('inventaire_donnees.csv'))}", "datasets, in 8 families"),
+    (f"{len(lire('dictionnaire_variables.csv'))}", "variables tested every day"),
+    (f"{int(gb['bat_benchmark'].sum())} / {len(gb)}", "targets where factors beat the model without factors"),
+    (f"{int(lire('pt15_validation.csv')['validee'].sum())} / {len(lire('pt15_inference.csv'))}",
+     "futures strategies validated against buy-and-hold"),
+    (f"{record.max():,.0f} $/t", f"record close, on {record.idxmax():%d %b %Y}"),
+])
+```
+
+```{python}
+#| echo: false
+graphique_prix("Cocoa futures price (CC=F), 2005-2026", "2024-2026 crisis")
+```
+
+## Background
+
+Cocoa is grown mainly in West Africa: among the 9 countries tracked here, Côte d'Ivoire and Ghana account for about half of production (FAOSTAT). It trades on futures markets in New York and London. Its price therefore depends on the weather in growing areas, tree diseases, the policies of producing countries, costs, demand from chocolate makers and investors' bets.
+
+## The question
+
+In 2024 cocoa went through a historic crisis: the futures contract passed 10,000 dollars per tonne for the first time on 26 March 2024 ([Bloomberg](https://www.bloomberg.com/news/articles/2024-03-26/cocoa-soars-past-10-000-pummeling-chocolate-and-candy-makers)). This project asks which family of factors brings the most information for forecasting cocoa, **out of sample**:
+
+- the direction of the price over 1, 5, 20, 60 and 120 sessions;
+- its volatility over 5, 20, 60 and 120 sessions.
+
+Eight families are tested: climate, geopolitics, biodiversity, production costs, production and supply, market and finance, investors and biases, demand and substitutes.
+
+## The short answer
+
+::: {.callout-important}
+## No factor family beats a model without factors.
+
+Over 2010-2026, with chronological validation, the factor model (Gradient Boosting) does better than the best model without factors **on none of the 9 targets**. The protocol rule, set before the results, applies: **no ranking of the families is presented as a result.**
+:::
+
+```{python}
+from _common_en import lire, tableau, YES_NO
+
+c = lire("modele_horizons.csv")
+c = c[(c["modele"] == "gradient_boosting") & (c["lecture"] == "brute")].copy()
+c["Target"] = c["cible"].map({"sens": "Price direction", "vol": "Volatility"})
+sens = c["cible"] == "sens"
+c["Factor model"] = c["score_2010-2026"].where(sens, -c["score_2010-2026"])
+c["Best without factors"] = c["benchmark_2010-2026"].where(sens, -c["benchmark_2010-2026"])
+c["Measure"] = sens.map({True: "Balanced accuracy (higher = better)", False: "RMSE (lower = better)"})
+c["Beats the benchmark?"] = c["bat_benchmark"].map(YES_NO)
+tableau(c[["Target", "horizon", "Measure", "Factor model", "Best without factors", "Beats the benchmark?"]]
+        .rename(columns={"horizon": "Horizon (sessions)"}))
+```
+
+This result holds with another rainfall source, without the 2024-2026 crisis, with another model, and even with **perfect weather** for the week ahead ([Results](resultats.qmd) page).
+
+## Takeaways
+
+1. **The past price already contains the information.** What public factors say is already in the price at the time of the forecast. The market seems to absorb available information quickly.
+2. **Volatility is predictable, but from its own past.** Turbulent periods last. A model that only looks at past volatility (HAR) beats the factor model at every horizon.
+3. **SHAP can mislead.** It attributes 18 to 27% of contributions to climate for the price direction. Yet removing climate does not worsen the forecasts, and even improves them at 60 sessions ([Families](familles.qmd) page).
+4. **A single lead, exploratory:** in crisis periods, the volume of news articles on cocoa helps the model forecast volatility at 60 sessions. The model nonetheless remains worse than past volatility alone ([Exploratory leads](exploratoire.qmd) page).
+5. **Known trading rules do no better.** Using Bloomberg futures prices, none of the 116 strategy combinations (trend, carry, London-New York spread) beats buy-and-hold after costs. The futures curve forecasts no better than the random walk, apart from contract rolls ([Strategies and curve](strategies.qmd) page).
+
+## How to read this site
+
+| Page | Content |
+|---|---|
+| [Today's market](marche.qmd) | Dashboard updated every evening: price, expected turbulence, market state, news |
+| [Data](donnees.qmd) | Prices, verified events, weather, inventory of the 28 datasets |
+| [Results](resultats.qmd) | Model versus benchmark, by horizon, and robustness tests |
+| [Factor families](familles.qmd) | Family removal and SHAP, to be read as exploratory |
+| [Exploratory leads](exploratoire.qmd) | Deviation from trend, volatility beyond HAR, crisis regime |
+| [Strategies and curve](strategies.qmd) | Futures strategies and the futures curve (Bloomberg data) |
+| [Method and limits](methode.qmd) | Protocol set in advance, sources, limits, use of AI |
+
+*The site was written in French; this English version is a translation of the same pages, built from the same results files.*

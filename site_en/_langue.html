@@ -1,0 +1,9 @@
+<script>
+// Bouton de langue : pointe vers la meme page dans la version francaise (dossier parent).
+(function () {
+  var page = location.pathname.split('/').pop() || 'index.html';
+  document.querySelectorAll('a.nav-link').forEach(function (a) {
+    if (a.textContent.trim() === 'Français') { a.href = '../' + page + location.hash; a.setAttribute('hreflang', 'fr'); }
+  });
+})();
+</script>

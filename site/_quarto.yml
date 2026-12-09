@@ -1,11 +1,16 @@
 project:
   type: website
   output-dir: ../docs  # dossier publie par GitHub Pages (branche main, dossier /docs)
+  # Phase 2 gardee hors du site public jusqu'a l'arrivee des donnees Bloomberg (decision du 2026-11-09).
+  # Pour la publier : retirer la ligne "!prevision.qmd" et remettre l'entree du menu ci-dessous.
+  render:
+    - "*.qmd"
+    - "!prevision.qmd"
 
 lang: fr
 
 website:
-  title: "Cacao : quels facteurs pèsent sur le prix ?"
+  title: "Cacao"
   navbar:
     left:
       - href: index.qmd
@@ -18,16 +23,27 @@ website:
             text: Vue d'ensemble et familles
           - href: dictionnaire.qmd
             text: Dictionnaire des 328 variables
-      - href: resultats.qmd
-        text: Résultats
-      - href: familles.qmd
-        text: Familles de facteurs
-      - href: exploratoire.qmd
-        text: Pistes exploratoires
-      - href: impact.qmd
-        text: Météo et production
+          - href: impact.qmd
+            text: Météo et production
+      - text: Résultats
+        menu:
+          - href: resultats.qmd
+            text: Modèle face au benchmark
+          - href: familles.qmd
+            text: Familles de facteurs
+          - href: exploratoire.qmd
+            text: Pistes exploratoires
+          - href: strategies.qmd
+            text: Stratégies et courbe des futures
+      # - href: prevision.qmd          # phase 2, masquee pour l'instant
+      #   text: Prévision (phase 2)
       - href: methode.qmd
         text: Méthode et limites
+    right:
+      # Bouton de langue : le script de _langue.html le fait pointer vers la meme page en anglais (site_en/).
+      - href: https://lantoniol-cell.github.io/cacao/en/
+        text: "English"
+        aria-label: "English version"
   page-footer:
     center: "Projet individuel, cours de machine learning en finance (emlyon). Analyse menée avec l'aide de Claude Code ; détails dans la page Méthode."
 
@@ -38,6 +54,7 @@ format:
     code-fold: true
     code-summary: "Voir le code"
     fig-responsive: true
+    include-after-body: _langue.html
 
 execute:
   freeze: auto

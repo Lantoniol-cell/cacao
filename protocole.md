@@ -187,3 +187,295 @@ Analyse demandée par l'utilisatrice le 2026-11-08. Elle est exploratoire, car d
 - Lecture de contrôle : sans fenêtres de passage d'échéance jusqu'à 20 séances. À 60 et 120 séances, rendement recalculé avec les jours de saut mis à zéro.
 
 **Affichage.** La courbe de prix prévu, P(t) × (1 + R̂), n'est tracée sur le site **que si** le benchmark est battu.
+
+## 14. Phase 2 expérimentale : système de prévision du prix — règles fixées le 2026-11-08, avant calcul
+
+Demandée par l'utilisatrice le 2026-11-08. **Le protocole initial (points 1 à 10) et ses résultats restent intacts et servent de référence.** Tout ce qui suit est une nouvelle phase, exploratoire, présentée séparément.
+
+**Cadre commun, identique au point 4.**
+- Validation annuelle 2010-2026, entraînement sur le passé, purge de h séances.
+- Mêmes variables `construire(d, h)` et mêmes délais de disponibilité.
+- Horizons h : 1, 5, 20, 60 et 120 séances.
+
+**Cible ajoutée : le prix en $/t à t+h.**
+- (a) Prévision du log-rendement, puis prix reconstruit : P̂ = P(t) × exp(r̂).
+- (b) Prévision directe du niveau P(t+h) par Gradient Boosting, avec P(t) parmi les variables. Les arbres ne savent pas extrapoler au-delà des prix déjà vus, d'où une faiblesse attendue au-dessus des anciens records.
+- (c) Prévision probabiliste :
+  - quantiles 5, 25, 50, 75 et 95 % du log-rendement par Gradient Boosting (perte quantile) ;
+  - intervalle log-normal tiré de la volatilité prévue par le HAR.
+
+**Benchmarks du prix.**
+- Marche aléatoire, P̂ = P(t) (référence principale).
+- Dérive : moyenne passée des rendements.
+- **Courbe des futures** (contrats proches et suivants, écarts, pente, contango et backwardation) : prévue, mais **non disponible**. Yahoo ne garde pas les contrats expirés. Elle sera ajoutée si l'utilisatrice exporte un historique depuis Bloomberg (contrats génériques CC1 à CC6, ou contrats datés).
+
+**Modèles.**
+- Gradient Boosting et Random Forest, avec les réglages du point 4.
+- AR : régression linéaire sur les seuls rendements et volatilités passés du cacao.
+- ARX régularisé : Ridge sur toutes les variables.
+- Elastic Net.
+- Ridge et Elastic Net : intensité de régularisation choisie **uniquement sur l'entraînement**, par validation chronologique interne (4 découpes, écart de h séances).
+- Les modèles qui exigent une installation (GARCH, Markov Switching, LightGBM, XGBoost, CatBoost) viendront dans une étape suivante, seulement s'ils sont justifiés.
+
+**Fenêtres d'entraînement**, pour le Gradient Boosting et le Ridge :
+- tout l'historique (référence) ;
+- fenêtre glissante de 5 ans (1 260 séances) ;
+- 3 dernières années (756 séances) ;
+- pondération adaptative, avec des poids qui décroissent de moitié tous les 2 ans ;
+- modèle par régime : un modèle pour la haute volatilité, un pour la basse. Le régime est défini comme au point 11 C (volatilité 60 séances au-dessus du 80e centile de son passé strict), et le modèle est choisi selon le régime connu à la date de prévision.
+
+**Volatilité.** HAR (référence) sur les mêmes fenêtres.
+
+**Mesures.**
+- Prix : MAE et RMSE en $/t, erreur absolue en pourcentage (le prix ne s'approche jamais de zéro), RMSE du log-rendement (mesure principale) et erreur directionnelle.
+- Sens, déduit du signe de r̂ : exactitude, exactitude équilibrée, précision, rappel, F1 et matrice de confusion.
+- Volatilité : MAE, RMSE, et erreur sur les 10 % de périodes les plus agitées.
+- Intervalles : couverture empirique à 50 % et 90 %, largeur moyenne, calibration (couverture observée pour chaque niveau nominal).
+- **Analyses par situation :** calme (2010-2023), crise (2024-2026), fortes hausses (10 % des rendements futurs les plus hauts), fortes baisses (10 % les plus bas), retournements (le rendement futur sur h est de signe opposé au rendement passé sur h).
+
+**Inférence.** Écart de RMSE du log-rendement face à la marche aléatoire, bootstrap par blocs de max(20, h) séances, intervalle à 99 %. En plus, contrôle du taux de fausses découvertes (Benjamini-Hochberg, 5 %) sur l'ensemble des comparaisons, car elles sont nombreuses. Une configuration n'est dite meilleure que si les deux critères sont remplis.
+
+**Règles.**
+- Aucun réglage n'est fait sur les années de test.
+- Aucune configuration n'est retenue a posteriori comme « le » modèle sans être présentée parmi toutes les autres.
+- Les résultats négatifs sont publiés.
+- Une prévision de prix n'est affichée comme utilisable que si elle bat la marche aléatoire selon la règle ci-dessus.
+
+## 15. Outil de positionnement sur les futures cacao (New York et Londres) — règles fixées le 2026-11-08, avant calcul, validées par l'utilisatrice le 2026-11-08
+
+Demandé par l'utilisatrice le 2026-11-08 : un outil quantitatif pour prendre des positions en swing trading ou à moyen terme. **Le système recommande, l'utilisatrice décide.** Exploratoire, présenté à part. Les points 1 à 14 et leurs résultats ne changent pas.
+
+**Statut des sorties.** Ce sont des résultats de modèle testés sur le passé, pas un conseil en investissement. La décision, la taille réelle des positions et le risque en argent réel restent à l'utilisatrice.
+
+**Point de départ, tiré de la phase 2.**
+- Aucun modèle ne prévoit la direction mieux que la marche aléatoire (0 comparaison sur 80). Les modèles à facteurs ne servent donc **pas** de signal d'entrée.
+- Le HAR prévoit correctement la volatilité. Il sert à **dimensionner** les positions et à placer les stops.
+- Les signaux testés sont des règles fixées à l'avance et connues de la littérature sur les futures de matières premières. Elles n'ont rien à ajuster, donc rien ne peut être réglé sur la période de test.
+
+### 15.1 Données
+
+| Donnée | Source | Statut |
+|---|---|---|
+| CC1 à CC6 Comdty (New York, $/t) : ouverture, plus haut, plus bas, clôture, volume, intérêt ouvert, contrat réel (FUT_CUR_GEN_TICKER) | Export Bloomberg de l'utilisatrice | En attente |
+| Générique de Londres, 1 à 6 (£/t, ticker à confirmer sur le terminal), mêmes champs | Export Bloomberg | En attente |
+| GBPUSD Curncy, clôture | Export Bloomberg | En attente |
+| Premier jour de notification et dernier jour de cotation de chaque contrat | Bloomberg (DES ou CT) | En attente |
+| Volatilité implicite à la monnaie à 30 jours, contrat proche | Bloomberg (champ à identifier avec FLDS) | En attente, facultative |
+| Stocks certifiés ICE | Bloomberg | En attente, facultative |
+| COT de l'ICE Futures Europe (Londres) | Site de l'ICE, gratuit | À collecter |
+| Fiches techniques des contrats (taille, échelon de cotation) et marges initiales actuelles | Site de l'ICE | À collecter |
+| COT de la CFTC, taux court américain (IRX) | Déjà dans le dataset | Disponible |
+| Suivi quotidien après l'export | Contrats vivants sur Yahoo pour New York ; source gratuite pour Londres **à trouver**, sinon mise à jour Bloomberg à la main | À vérifier |
+
+- Aucune donnée manquante n'est inventée.
+- Un bloc absent (Londres, échéances, volatilité implicite) entraîne l'abandon des stratégies qui en dépendent. L'abandon est signalé, sans substitut.
+- Les fichiers bruts restent dans `data/raw/` et ne vont pas sur GitHub.
+
+### 15.2 Série négociable
+
+- **Position simulée sur un contrat réel**, jamais sur le générique brut, dont les passages d'échéance créent des sauts de prix qui ne sont pas des gains.
+- **Passage au contrat suivant 10 séances avant le premier jour de notification.** Ces dates sont connues à l'avance, donc il n'y a pas de regard vers le futur.
+- **Rendement quotidien** = variation du contrat détenu. Le jour du passage, la position est clôturée sur l'ancien contrat et ouverte sur le nouveau, au même cours de clôture, et le coût d'un aller-retour est compté.
+- **Exécution** : signal calculé à la clôture t, ordre exécuté à la clôture t+1.
+- **Rendement en excès** : le rendement d'un future est déjà un rendement en excès, car seule la marge est immobilisée. Les intérêts du capital au taux court (IRX) sont comptés à part et ne servent pas à juger les stratégies.
+
+### 15.3 Stratégies, liste fermée
+
+**Références**
+- R0 : aucune position.
+- R1 : acheteur en permanence, avec passages d'échéance.
+
+**Tendance (time-series momentum, Moskowitz, Ooi et Pedersen, 2012)**
+- T20, T60, T120, T250 : acheteur si le rendement des L dernières séances est positif, vendeur sinon.
+- TC : moyenne des 4 signaux (exposition de −1 à +1).
+
+**Carry (Koijen, Moskowitz, Pedersen et Vrugt, 2018)**
+- C1 : acheteur en backwardation, vendeur en contango. Pente = log(2e contrat) − log(1er contrat), ramenée à l'année avec l'écart d'échéance.
+
+**Combinaison**
+- TC+C1 : moyenne des deux signaux.
+
+**Écart entre Londres et New York**
+- L-NY : Londres converti en $/t avec GBPUSD, écart en log face à New York.
+- Score z de l'écart sur les 250 séances strictement passées.
+- Au-delà de +2 : vendeur de l'écart (Londres vendu, New York acheté). En deçà de −2 : acheteur de l'écart. Sortie quand le score repasse 0.
+- Mise en garde : les deux contrats n'ont pas les mêmes origines livrables. L'écart peut donc dériver durablement, sans revenir à zéro.
+
+**Hors de la liste, et pourquoi**
+- Signal tiré des modèles à facteurs ou du Gradient Boosting : la phase 2 n'a montré aucune capacité de prévision de la direction.
+- Toute stratégie ajoutée après coup sera rangée à part, en plus de cette liste, avec ses règles écrites avant le calcul.
+
+Toutes les stratégies sont testées sur New York et sur Londres (sauf L-NY, qui utilise les deux marchés).
+
+### 15.4 Taille des positions, stops, fréquence
+
+**Taille**
+- Exposition = signal × min(15 % / σ̂, 1,5), où σ̂ est la volatilité annualisée prévue par le HAR à 20 séances. L'exposition est la valeur des contrats rapportée au capital.
+- Le HAR est réajusté chaque année sur le passé seulement, comme au point 14.
+- Contrôle : même règle avec la volatilité passée sur 60 séances, pour mesurer l'apport du HAR.
+
+**Stops**
+- Version principale : sans stop.
+- Variante : stop suiveur à 3 fois l'étendue moyenne sur 20 séances, calculée avec les plus hauts et les plus bas, et sortie jusqu'au signal suivant.
+
+**Fréquence de révision**
+- Swing : révision chaque séance, pour T20, T60 et L-NY.
+- Moyen terme : révision toutes les 5 séances, pour T120, T250, TC, C1 et TC+C1.
+
+### 15.5 Coûts
+
+- **Hypothèse de base** : 1 échelon de cotation de glissement par côté (10 $ par contrat à New York, 10 £ à Londres, à confirmer sur les fiches de l'ICE), plus 5 $ (ou 5 £) de commission par côté et par contrat.
+- **Sensibilité** : coûts doublés.
+- Si l'utilisatrice donne les frais réels de son courtier, ils remplacent l'hypothèse de base, et l'hypothèse doublée est gardée comme contrôle.
+
+### 15.6 Périodes et mesures
+
+**Périodes**
+- Ensemble : de la première date où toutes les données utiles existent (après 250 séances de démarrage) jusqu'en 2026.
+- Calme : jusqu'à fin 2023.
+- Crise : 2024 à 2026.
+
+**Mesures, nettes de coûts**
+- Rendement et volatilité annualisés, ratio de Sharpe calculé sur le rendement des futures (déjà en excès du taux court).
+- Perte maximale depuis un sommet, ratio de Calmar, pire mois.
+- Part des séances gagnantes, durée moyenne de détention.
+- Rotation annuelle et part des coûts dans le résultat brut.
+
+### 15.7 Inférence et critère de validation
+
+- **Comparaison** : écart de ratio de Sharpe face à R0 (Sharpe nul) et face à R1. Bootstrap par blocs de 60 séances, intervalle à **99 %**.
+- **Correction** : Benjamini-Hochberg à 5 % sur l'ensemble des combinaisons (stratégie × marché × taille × stop × coûts).
+- **Complément** : Sharpe dégonflé (Bailey et López de Prado, 2014), qui tient compte du nombre de stratégies essayées.
+
+**Une stratégie est dite validée seulement si les cinq conditions sont réunies :**
+1. Sharpe net de coûts supérieur à celui de R1, avec un intervalle à 99 % qui exclut zéro, et retenue par Benjamini-Hochberg.
+2. Sharpe positif à la fois sur la période calme et sur la période de crise.
+3. Résultat toujours positif avec les coûts doublés.
+4. Résultat du même signe sur New York et sur Londres (sauf L-NY).
+5. Perte maximale inférieure à celle de R1.
+
+### 15.8 L'outil
+
+Mis à jour après chaque clôture par le script quotidien.
+
+**Pour chaque marché**
+- État de la courbe : pente, contango ou backwardation.
+- Volatilité prévue par le HAR et intervalle à 90 %.
+- Signal de chaque stratégie de la liste, avec son historique et ses performances nettes.
+
+**Pour les stratégies validées seulement**
+- Recommandation : acheteur, vendeur ou neutre.
+- Exposition conseillée par la règle, et nombre de contrats pour un capital saisi par l'utilisatrice.
+- Niveau du stop de la variante.
+- Rappel de la marge initiale actuelle de l'ICE.
+
+**Si aucune stratégie n'est validée**
+- L'outil affiche « aucune règle validée ».
+- Il montre les indicateurs, sans recommandation.
+
+Sur le site public, seuls des résultats calculés sont montrés. Les séries brutes de Bloomberg, qui sont sous licence, ne sont pas publiées.
+
+### 15.9 Règles
+
+- Aucun paramètre n'est modifié après avoir vu un résultat : fenêtres, seuils, cible de volatilité, plafond, stop, coûts.
+- Toutes les stratégies de la liste sont présentées, y compris les perdantes.
+- Les résultats négatifs sont publiés.
+- Aucun calcul sur les rendements de stratégie avant la validation de ce point par l'utilisatrice (validé le 2026-11-08, sans modification).
+
+## 16. Amendement du 2026-12-09 : date de passage au contrat suivant (point 15.2), validé par l'utilisatrice le 2026-12-09, avant calcul
+
+**Constat sur les données, avant tout calcul de rendement.** L'export Bloomberg du 2026-12-08 donne, pour chaque contrat, le premier jour de notification (`FUT_NOTICE_FIRST`) et le dernier jour de cotation (`LAST_TRADEABLE_DT`).
+- À Londres, le premier jour de notification tombe après le dernier jour de cotation pour 145 contrats sur 199.
+- Appliquée telle quelle à Londres, la règle du point 15.2 (« 10 séances avant le premier jour de notification ») pourrait donc placer le passage au contrat suivant après la fin de la cotation.
+
+**Règle modifiée, pour New York et Londres.** Le passage au contrat suivant a lieu **10 séances avant la plus proche des deux dates** : le premier jour de notification ou le dernier jour de cotation.
+- Les deux dates sont connues à l'avance, donc il n'y a toujours pas de regard vers le futur.
+- À New York, où le premier jour de notification vient avant la fin de la cotation, la règle ne change rien.
+- Le reste du point 15.2 est inchangé : exécution, coût d'un aller-retour au passage, rendement en excès.
+
+**Nettoyage de l'export, fixé avant calcul.** La ligne du jour de l'extraction (2026-12-08) est exclue de toutes les séries Bloomberg, car elle a pu être relevée en cours de séance.
+
+**Ce que l'amendement ne change pas.** Les points 1 à 15, leurs réglages et leurs résultats déjà calculés restent tels quels.
+
+## 17. Précisions d'implémentation du point 15, écrites le 2026-12-09 avant le premier calcul de stratégie
+
+Ces précisions ne changent aucun paramètre du point 15 (fenêtres, seuils, cible de 15 %, plafond de 1,5, stop à 3 fois l'étendue moyenne, coûts). Elles tranchent ce que le texte laissait ouvert. Elles sont écrites avant de voir le moindre résultat, et l'utilisatrice peut les contester.
+
+**Séries et calendrier**
+- Rendements : ceux de la série négociable (`data/processed/bbg_serie_negociable.parquet`).
+- Chaque marché suit ses propres séances. Pour L-NY, seules les séances communes aux deux marchés sont utilisées.
+- Un rendement absent compte pour 0 dans les cumuls de signal. Le jour même, il ne rapporte rien.
+
+**Exécution et coûts**
+- Signal et taille sont calculés à la clôture t. L'exposition est prise à la clôture t+1 et rapporte à partir de t+2.
+- Coût par côté et par contrat de 10 tonnes : 15 (1 échelon de 10, plus 5 de commission), en $ à New York et en £ à Londres. Il est rapporté à la valeur d'un contrat (10 × prix).
+- Coût d'un jour = |variation d'exposition| × coût unitaire. Un jour de passage, la position est fermée sur l'ancien contrat et ouverte sur le nouveau : le coût est (|exposition d'avant| + |exposition d'après|) × coût unitaire.
+- Le prix qui sert à rapporter le coût à la valeur d'un contrat est le dernier prix connu du contrat détenu. Il ne sert qu'à ce calcul.
+- Les montants restent en monnaie locale : le rendement d'un future de Londres est pris en £, sans couverture de change.
+
+**Signaux**
+- Tendance T_L : signe du rendement cumulé de la série négociable sur les L séances jusqu'à t.
+- Carry C1 : on compare le prix du contrat détenu (1er) à celui du contrat suivant de la table (2e), le même jour. Signal +1 si 1er > 2e (backwardation), −1 sinon. La pente annualisée est enregistrée pour l'outil, avec l'écart entre leurs derniers jours de cotation. Si l'un des deux prix manque, le signal de la veille est gardé.
+- L-NY : Londres en $/t = prix du contrat détenu × GBPUSD. Écart = log(Londres $) − log(New York). Le score z utilise la moyenne et l'écart-type des 250 séances communes strictement passées.
+  - Si z > 2 : position −1 sur l'écart, c'est-à-dire Londres vendu et New York acheté.
+  - Si z < −2 : position +1.
+  - Sortie quand z repasse 0.
+  - Rendement de l'écart = rendement de Londres − rendement de New York, chacun en monnaie locale. Le coût est compté sur les deux jambes.
+- Fréquence de révision : pour la tendance longue et le carry, signal et taille ne sont révisés que toutes les 5 séances, à partir de la première séance de la période d'essai.
+
+**Taille**
+- σ̂ (HAR à 20 séances) est calculé sur les rendements de la série négociable de chaque marché, avec les variables de volatilité à 5, 20 et 60 séances.
+- Le HAR est réestimé le 1er janvier de chaque année, sur les seules dates dont la cible (les 20 séances suivantes) est entièrement connue avant cette date.
+- Pour L-NY, σ̂ est le HAR appliqué au rendement de l'écart.
+- Contrôle : volatilité réalisée des 60 dernières séances.
+
+**Stop (variante)**
+- Étendue vraie de chaque jour, en % du cours de la veille, calculée sur le contrat détenu. Moyenne sur 20 séances.
+- Le niveau suit le plus haut (position acheteuse) ou le plus bas (position vendeuse) de l'indice de la série négociable depuis l'entrée. Le stop est à 3 étendues moyennes, en %, de ce niveau.
+- Une fois le stop touché à la clôture t, la position revient à 0 à t+1, et y reste tant que le signe du signal ne change pas.
+- L-NY n'a pas de stop : le texte du point 15.4 vise des prix, pas un écart.
+
+**Références et comparaisons**
+- R1 est acheteur permanent avec la même règle de taille que la stratégie comparée, sans stop, avec les mêmes coûts.
+- Pour L-NY, la référence R1 est celle de New York.
+- Combinaisons testées : 15 stratégies-marchés (7 stratégies × 2 marchés, plus L-NY) × 2 tailles × 2 stops × 2 coûts.
+- Bootstrap par blocs mobiles de 60 séances, 2 000 tirages, graine 42, mêmes blocs pour la stratégie et R1. On en tire l'écart de Sharpe et l'intervalle à 99 %.
+- La valeur p unilatérale est la part des tirages où l'écart est inférieur ou égal à 0. Benjamini-Hochberg à 5 % est appliqué sur toutes les combinaisons.
+- Sharpe dégonflé : il utilise le nombre de combinaisons, la variance de leurs Sharpe, l'asymétrie et l'aplatissement des rendements.
+- Les cinq conditions du point 15.7 sont jugées sur la version taille HAR. Elles sont données avec et sans stop ; la condition 3 utilise la même combinaison avec coûts doublés.
+
+**Mesures**
+- Rendements annualisés sur 252 séances.
+- Perte maximale sur la valeur composée.
+- Pire mois : somme des rendements du mois civil.
+- Part des séances gagnantes : parmi les séances où une position est détenue.
+- Durée moyenne de détention : longueur moyenne des suites de séances de même signe non nul.
+- Rotation annuelle : somme des |variations d'exposition| par an.
+
+## 18. Benchmark de la courbe des futures (point 14) — règles écrites le 2026-12-09, avant calcul, à valider par l'utilisatrice
+
+**Question.** Le prix à terme coté aujourd'hui prévoit-il le prix futur mieux que la marche aléatoire ? C'est le benchmark « courbe des futures » prévu au point 14, resté non disponible jusqu'à l'export Bloomberg.
+
+**Cible.** Le prix du contrat de tête, à New York (CC1) et à Londres (QC1), tous deux issus de Bloomberg, à t+h séances, pour h = 1, 5, 20, 60 et 120. On note r = log(P(t+h)) − log(P(t)). Pour New York, la même mesure est aussi calculée avec CC=F de Yahoo comme cible, par cohérence avec le point 14.
+
+**Prévision par la courbe (aucun paramètre, rien à estimer).**
+- Le contrat de tête à une date d est le premier contrat dont le dernier jour de cotation est ≥ d. C'est la règle du générique Bloomberg ; elle est vérifiée sur l'historique avant calcul.
+- À la date t, on repère le contrat qui sera en tête à la date t+h. Comme le calendrier des séances futures n'est pas connu à t, on compte h jours ouvrés après t.
+- Prévision : r̂ = log(prix de ce contrat à t) − log(P(t)). Si ce prix manque à t, la prévision manque aussi, et la date est retirée des deux côtés de la comparaison.
+- Lecture : quand la courbe est en contango, elle annonce une hausse du prix de tête ; en backwardation, une baisse.
+
+**Référence.** Marche aléatoire : r̂ = 0.
+
+**Période.** 2010-2026, comme au point 14, avec deux sous-périodes : calme (2010-2023) et crise (2024-2026). La dernière cible connue fixe la fin de l'échantillon.
+
+**Mesures.**
+- RMSE du log-rendement (mesure principale).
+- Biais moyen (rendement observé − prévu). Un biais non nul indique une prime de risque.
+- Part des signes justes, sur les dates où r̂ ≠ 0.
+
+**Inférence (identique au point 14).**
+- Écart de RMSE face à la marche aléatoire, bootstrap par blocs de max(20, h) séances, 2 000 tirages, graine 42, intervalle à 99 %.
+- Benjamini-Hochberg à 5 % sur les 10 comparaisons principales (2 marchés × 5 horizons, cibles Bloomberg).
+- La courbe n'est dite meilleure que la marche aléatoire que si les deux critères sont remplis.
+
+**Ce que ce point ne fait pas.** Il n'ajoute pas les variables de la courbe aux modèles de la phase 2. Ce serait une autre expérience, avec ses propres règles écrites avant calcul.

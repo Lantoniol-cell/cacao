@@ -1,0 +1,125 @@
+---
+title: "Impact of weather on production"
+---
+
+::: {.callout-note}
+## A complementary, exploratory analysis
+
+The main question of the project concerns the **price**. This page asks another question: does the weather affect the cocoa **harvest**? The rules were written in the protocol (point 12) before any computation.
+:::
+
+```{python}
+import pandas as pd
+import plotly.graph_objects as go
+from _common_en import RACINE, SERIE, MUET, ENCRE_2, lire, tableau
+
+panel = pd.read_parquet(RACINE / "data" / "processed" / "impact_panel.parquet")
+coef = lire("impact_coefficients.csv")
+perm = lire("impact_permutation.csv")
+k = lire("impact_courbe.csv")
+NOMS = {"pluie_N": "Rainfall in the year", "pluie_N2": "Rainfall in the year, squared", "pluie_N1": "Rainfall in the previous year",
+        "pluie_N12": "Rainfall in the previous year, squared", "pluie_lead": "Rainfall in the following year (placebo)",
+        "pluie_lead2": "Rainfall in the following year, squared (placebo)", "tmax_N": "Max. temperature in the year",
+        "tmax_N1": "Max. temperature in the previous year"}
+```
+
+## Why this question
+
+The project showed that the weather does not help forecast the **price**: the market seems to absorb the information before we do. But a cocoa tree does not read the markets. If rainfall and heat matter, their effect should show directly in the **quantities harvested**. And since the weather does not depend on production, a measured link between the two can be read, with caution, as a **cause-and-effect** relationship.
+
+## The data
+
+- **Production:** tonnes of beans per country and per year, from 1991 to 2024, in the 9 countries tracked (FAOSTAT).
+- **Rainfall:** annual CHIRPS total in each country's cocoa areas, with points weighted by the MapSPAM crop map, from 1991 to 2025.
+- **Temperature:** annual mean of daily maximums (NASA POWER), only since 2005.
+
+**Why production and not yield?** Yield per hectare seemed the natural target. But in Côte d'Ivoire, FAO **estimates it itself** in 29 years out of 34: it stays frozen around 500 kg/ha. It therefore contains almost no information about the weather. Production, on the other hand, is official in 9 cases out of 10.
+
+```{python}
+f = pd.read_csv(RACINE / "data" / "raw" / "t3_offre" / "faostat_cacao.csv")
+civ = f[(f["Area"] == "Côte d'Ivoire") & (f["Year"] >= 1991)].pivot(index="Year", columns="Element", values="Value")
+fig = go.Figure()
+fig.add_scatter(x=civ.index, y=civ["Production"] / civ["Production"].iloc[0] * 100, mode="lines", name="Production",
+                line=dict(width=2, color=SERIE[0]), hovertemplate="%{x}: production %{y:.0f} (1991 = 100)<extra></extra>")
+fig.add_scatter(x=civ.index, y=civ["Yield"] / civ["Yield"].iloc[0] * 100, mode="lines", name="Yield per hectare",
+                line=dict(width=2, color=SERIE[1]), hovertemplate="%{x}: yield %{y:.0f} (1991 = 100)<extra></extra>")
+fig.update_layout(title="Côte d'Ivoire: FAOSTAT production and yield, 1991 = 100", height=360,
+                  yaxis_title="Index (1991 = 100)")
+fig.show()
+```
+
+Production varies from one year to the next, while the published yield is almost flat: a sign of an estimated value, not a measured one.
+
+## The method, in plain terms
+
+Each country is compared **with itself**:
+
+- does a year drier or wetter than usual in that country give a harvest below that country's trend?
+- shocks that hit all countries in the same year, such as world demand or prices, are removed;
+- each country's long-term growth, linked to the expansion of plantations, is removed as well.
+
+Rainfall is measured as **deviations from the country's normal**: 0 is a normal year, −1.5 a clearly dry year, +1.5 a clearly wet year. Rainfall in the year and in the previous year are both tested, because harvest calendars do not follow the calendar year. A "squared" term captures the possibility that too much water may be as harmful as too little.
+
+**With only 9 countries**, the usual tests are too optimistic. We therefore use:
+
+- a **wild bootstrap**: the estimate is redone by randomly flipping the sign of each country's deviations, over the 512 possible combinations;
+- a **permutation**: weather years are shuffled within each country, 2,000 times, to see whether the true link does better than chance.
+
+## Results
+
+```{python}
+p = perm.copy()
+p["modele"] = p["modele"].map({"principal": "Rainfall (main model)", "sans_tendances": "Rainfall, without country trends",
+                               "temperature_seule": "Temperature, on top of rainfall (2006-2024)"})
+p["Significant at 5%?"] = (p["p_permutation"] < 0.05).map({True: "Yes", False: "No"})
+tableau(p[["modele", "gain_r2_intra", "seuil_95_permutations", "p_permutation", "Significant at 5%?"]].rename(columns={
+    "modele": "What is tested", "gain_r2_intra": "Share of variation explained", "seuil_95_permutations": "Chance threshold (95%)",
+    "p_permutation": "p-value"}))
+```
+
+::: {.callout-important}
+## No effect demonstrated
+
+In the main model, rainfall explains **2.6%** of each country's own production variation. With randomly drawn years, as much or more is obtained in **16%** of cases (p = 0.16). The effect of annual rainfall is therefore **indistinguishable from chance**, and neither is temperature.
+:::
+
+```{python}
+fig = go.Figure()
+for i, (a, nom) in enumerate((("N", "Rainfall in the year"), ("N-1", "Rainfall in the previous year"))):
+    x = k[k["annee_pluie"] == a]
+    fig.add_scatter(x=x["z"], y=x["effet_pct"], mode="lines", name=nom, line=dict(width=2, color=SERIE[i]),
+                    hovertemplate=f"{nom}<br>Rainfall deviation %{{x:+.1f}}<br>Estimated effect %{{y:+.1f}}%<extra></extra>")
+fig.add_hline(y=0, line=dict(color=MUET, width=1))
+fig.add_vline(x=0, line=dict(color=MUET, width=1, dash="dot"))
+fig.update_layout(title="Estimated effect on production by rainfall deviation (not significant)", height=380,
+                  xaxis_title="Rainfall deviation from the country's normal (standard deviations)", yaxis_title="Effect on production (%)")
+fig.show()
+```
+
+The curves give the **estimated** effect: for example about −4% of production for a clearly wet year (+1.5). None of these effects pass the tests. They are orders of magnitude, not results.
+
+### Detailed coefficients and checks
+
+```{python}
+c = coef.copy()
+c["Variable"] = c["variable"].map(NOMS)
+c["Model"] = c["modele"].map({"principal": "Main", "placebo_N+1": "Placebo (following year)",
+                              "officiel_seulement": "Official data only", "sans_indonesie": "Without Indonesia",
+                              "sans_tendances": "Without country trends", "temperature_2006_2024": "With temperature (2006-2024)"})
+tableau(c[["Model", "Variable", "coef", "se_cr1", "p_bootstrap", "n"]].rename(columns={
+    "coef": "Coefficient", "se_cr1": "Standard error", "p_bootstrap": "p-value (bootstrap)", "n": "Observations"}), 3)
+```
+
+- **Placebo:** rainfall in the following year does not "explain" the harvest (p = 0.74 and 0.36). This is expected, and reassuring about the method.
+- **The only near signal** is rainfall in the previous year, squared (p between 0.05 and 0.07 depending on the variant): a very dry or very wet previous year would go with a slightly larger harvest. It is not significant at 5%, and the direction has no simple agronomic explanation. We do not interpret it.
+
+## Why a null result, and what it would take to go further
+
+A null result does not prove that the weather has no effect. It says that **these data do not allow it to be measured**. Four likely reasons:
+
+1. **Annual, national rainfall is too coarse.** What matters for the cocoa tree is how rain is spread through the year, in particular the length of the dry season, not the total.
+2. **FAOSTAT production is imperfect.** It is often revised and sometimes taken from other bodies. It does not follow the harvest season, which runs from October to September.
+3. **Few independent observations:** 9 countries, about 33 years.
+4. **Other factors dominate:** diseases (swollen shoot), ageing orchards, prices paid to farmers, smuggling between neighbouring countries.
+
+**Possible extensions:** seasonal indicators (dry-season rainfall, number of deficit days), production data by region or by season (bean arrivals at Ivorian ports, ICCO quarterly figures), and extreme temperatures rather than averages. These analyses would be decided after this first result: they would have to be presented as exploratory.

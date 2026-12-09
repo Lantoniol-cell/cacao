@@ -1,0 +1,578 @@
+---
+title: "Data"
+---
+
+```{python}
+import numpy as np
+import pandas as pd
+import plotly.graph_objects as go
+from IPython.display import HTML, Markdown
+from _common_en import DATASET, RACINE, SERIE, MUET, ENCRE_2, FAMILIES, events_en, lire, tableau
+from _traduction import traduire
+
+d = pd.read_parquet(DATASET)
+ev = events_en(pd.read_csv(RACINE / "config" / "evenements.csv", parse_dates=["date"]))
+part = pd.read_csv(RACINE / "outputs" / "metriques" / "t2_poids_pays.csv", index_col=0)
+dico = lire("dictionnaire_variables.csv")
+asso = lire("association_variables.csv")
+retrait = lire("retrait_familles.csv")
+qual = lire("qualite_sources.csv")
+ctrl = lire("controles_colonnes.csv")
+for col in ["source", "frequence_native", "decalage"]:
+    dico[col + "_en"] = dico[col].map(traduire)
+
+
+def tuiles(elements):
+    """Key-figure tiles, in simple responsive HTML."""
+    cases = "".join(f'<div style="flex:1 1 150px;border:1px solid #e1e0d9;border-radius:6px;padding:.7em .9em;background:#fcfcfb">'
+                    f'<div style="font-size:1.5em;font-weight:600;color:#0b0b0b">{v}</div>'
+                    f'<div style="font-size:.85em;color:#52514e">{t}</div></div>' for v, t in elements)
+    return HTML(f'<div style="display:flex;flex-wrap:wrap;gap:.6em;margin:.5em 0 1em">{cases}</div>')
+```
+
+This page presents the main series used to explain the price of cocoa. The project has 28 in total, grouped into 8 families. All are aligned on cocoa trading days, from 3 January 2005 to 3 November 2026, i.e. 5,489 sessions.
+
+**Basic rule:** a data point is used only **after its publication**. For example, October rainfall is only published at the end of November: the model only sees it from that date. Without this rule, the model would "cheat" by using information that nobody knew yet.
+
+**What this page is for.** The aim of the project is to **anticipate the future price of cocoa**. This page helps understand each data source: what it measures, when it becomes available, through which mechanism it could affect the price, and what the tests actually showed. Details of the 328 columns are in the [dictionary of variables](dictionnaire.qmd).
+
+## Overview of the dataset
+
+```{python}
+modele = dico[dico["role"] == "variable"]
+n_sources = 12  # Yahoo, World Bank, NASA POWER, ERA5, CHIRPS, NOAA, NASA FIRMS, FAOSTAT, CFTC, Google Trends, GDELT, Caldara-Iacoviello
+tuiles([("28", "source datasets"), ("8", "factor families"), (f"{d.shape[1]}", "columns in the dataset"),
+        (f"{len(d):,}", "trading sessions"), (f"{d.index[0]:%Y}-{d.index[-1]:%Y}", f"from {d.index[0]:%d/%m/%Y} to {d.index[-1]:%d/%m/%Y}"),
+        (str(n_sources), "source organisations"), (f"{modele['completude_dans_periode'].mean():.0%}", "average completeness of the variables, over their period")])
+```
+
+```{python}
+r = dico["role"].map({"variable": "Model variable", "robustesse": "Robustness tests", "cible": "Target to forecast",
+                      "prix_cible": "Price (basis of the targets)", "controle": "Quality control"})
+t = pd.crosstab(dico["famille"].map(FAMILIES).fillna("Targets and controls"), r)
+fig = go.Figure()
+for k, col in enumerate([c for c in ["Model variable", "Robustness tests", "Price (basis of the targets)", "Target to forecast", "Quality control"] if c in t]):
+    fig.add_bar(y=t.index, x=t[col], orientation="h", name=col, marker_color=SERIE[k], hovertemplate=f"%{{y}}<br>{col}: %{{x}}<extra></extra>")
+fig.update_layout(title="The 328 columns by family and by role", barmode="stack", height=400, yaxis=dict(categoryorder="total ascending", automargin=True),
+                  xaxis_title="Number of columns")
+fig.show()
+```
+
+A raw column is not always a model variable. The climate family has 181 columns, but many are used for robustness tests (NASA rainfall, GEFS forecasts) or concern countries that were not retained. The models receive about 140 transformed variables, computed from these columns ([Families](familles.qmd) page).
+
+```{python}
+f = dico.assign(debut=pd.to_datetime(dico["premiere_date"]), fin=pd.to_datetime(dico["derniere_date"]))
+f = f[f["role"] == "variable"].groupby("famille").agg(debut=("debut", "min"), fin=("fin", "max"), debut_med=("debut", "median"), n=("variable", "size"))
+f = f.sort_values("debut", ascending=False)
+fig = go.Figure()
+for i, (fam, x) in enumerate(f.iterrows()):
+    fig.add_scatter(x=[x["debut"], x["fin"]], y=[FAMILIES[fam]] * 2, mode="lines", line=dict(width=10, color=SERIE[0]), showlegend=False,
+                    hovertemplate=f"{FAMILIES[fam]}<br>Available from {x['debut']:%m/%Y} to {x['fin']:%m/%Y}<br>{x['n']} columns<extra></extra>")
+    fig.add_scatter(x=[x["debut_med"]], y=[FAMILIES[fam]], mode="markers", marker=dict(size=9, color=SERIE[1], symbol="line-ns-open", line=dict(width=3)),
+                    showlegend=False, hovertemplate=f"Half of the columns available from %{{x|%m/%Y}}<extra></extra>")
+fig.add_vline(x="2010-01-01", line=dict(color=MUET, dash="dot"))
+fig.add_annotation(x="2010-01-01", y=1.02, yref="paper", text="Start of the tests (2010)", showarrow=False, xanchor="left", font=dict(color=ENCRE_2, size=11))
+fig.update_layout(title="Historical availability of the model variables, by family", height=360, yaxis=dict(automargin=True))
+fig.show()
+```
+
+The blue bar runs from the family's first to last data point. The orange mark shows the date from which half of its columns are available. Some series start late: GDELT news in 2017, ERA5 anomalies in 2008 (3 years of history are needed). The first models, trained before 2010, therefore have fewer of them.
+
+```{python}
+fr = dico[dico["role"].isin(["variable", "robustesse"])]["frequence_native"].str.extract(r"^(\w+)")[0].map(traduire).value_counts()
+Markdown("**Native frequency of the variables** (before alignment on sessions): " + ", ".join(f"{k.lower()} {v}" for k, v in fr.items()) + ".")
+```
+
+## The 8 data families
+
+For each family: what it measures, through which **channel** it could affect the price, with what **lag**, and what the tests showed. Channels and lags are **economic hypotheses**, not demonstrated causal links.
+
+- **Channels:** direct supply and demand, production costs (indirect), investor expectations (financial), shocks and regime changes.
+- **Lags:** immediate (days), delayed (months), structural (years).
+
+```{python}
+INFOS = {
+    "climat": ("Direct supply; climate shocks (El Niño)", "Delayed: a season's weather affects the harvest of the following months",
+               "Abnormal rainfall or heat in growing areas could reduce the coming harvest; the market would react as soon as it anticipates it.",
+               "CHIRPS_ANOM3M_MONDE", "World rainfall over 3 months, deviation from normal (standard deviations)"),
+    "geopolitique": ("Shocks and regime changes", "Immediate, for an export blockage or a political crisis",
+                     "A crisis in a producing country can interrupt exports or change the rules of the domestic market.",
+                     "GPR_GPRD", "Global geopolitical risk index (GPR)"),
+    "biodiversite": ("Direct supply, long term", "Structural: the state of soils and forests acts over several years",
+                     "Fires, soil depletion or lower input use could reduce future yields.",
+                     "FEUX_CIV", "Vegetation fires detected in Côte d'Ivoire, per day"),
+    "couts_production": ("Production costs (indirect)", "Delayed: input and transport costs",
+                         "Energy, fertilisers and currencies change what it costs to produce and export, and what farmers earn.",
+                         "PRIX_UREE", "World urea price (logarithm)"),
+    "production_offre": ("Direct supply", "Delayed and stale: annual production is only known at N+2",
+                         "Less cocoa harvested should push the price up, but the official figure arrives long after the market.",
+                         "FAO_PRODUCTION_CIV", "Côte d'Ivoire production (t), FAOSTAT"),
+    "marche_finance": ("Expectations and market dynamics", "Immediate",
+                       "The recent past of the price, its volatility, the dollar and rates guide the decisions of buyers and speculators.",
+                       "cacao_close", "Cocoa volatility over 60 sessions (annualised)"),
+    "investisseurs_biais": ("Investor expectations; amplification of shocks", "Immediate",
+                            "Funds can amplify moves; public and media attention accompanies excesses.",
+                            "CFTC_NET_FONDS", "Net position of managed money (share of open interest)"),
+    "demande_substituts": ("Direct demand and related products", "Delayed",
+                           "Chocolate makers are the final buyers; sugar, palm oil and coffee share regions, costs or uses.",
+                           "PRIX_SUCRE", "World sugar price (logarithm)"),
+}
+```
+
+::: {.panel-tabset}
+
+```{python}
+#| output: asis
+for fam, (canal, delai, mecanisme, serie, titre) in INFOS.items():
+    sous = dico[(dico["famille"] == fam) & (dico["role"] == "variable")]
+    sources = sorted(set(sous["source_en"].str.split(r" \(| via | :|: ").str[0]))
+    freq = sorted(set(sous["frequence_native"].str.extract(r"^(\w+)")[0].dropna().map(traduire)))
+    debut, fin = pd.to_datetime(sous["premiere_date"]).min(), pd.to_datetime(sous["derniere_date"]).max()
+    a = asso[asso["famille"] == fam]
+    b_rend = int(a[a["cible"] == "rendement"]["retenue_fdr_5pct"].sum())
+    b_vol = int(a[a["cible"] == "vol"]["retenue_fdr_5pct"].sum())
+    n_mod = a["variable"].nunique()
+    rr = retrait[retrait["famille"] == fam]
+    aide = rr[rr["ic_bas"] > 0]
+    nuit = rr[rr["ic_haut"] < 0]
+    aide_txt = ", ".join(f"{'direction' if c == 'sens' else 'volatility'} {h}" for c, h in zip(aide["cible"], aide["horizon"])) or "no target"
+    nuit_txt = ", ".join(f"{'direction' if c == 'sens' else 'volatility'} {h}" for c, h in zip(nuit["cible"], nuit["horizon"]))
+    print(f"\n### {FAMILIES[fam]}\n")
+    print(f"**Assumed mechanism.** {mecanisme}\n")
+    print(f"| Item | Content |\n|---|---|\n| Channel | {canal} |\n| Assumed lag of effect | {delai} |"
+          f"\n| Dataset columns | {len(sous)} raw columns (all countries), giving {n_mod} transformed variables in the model; details in the [dictionary](dictionnaire.qmd) |"
+          f"\n| Sources | {', '.join(sources)} |\n| Native frequency | {', '.join(f.lower() for f in freq)} |"
+          f"\n| Publication lag applied | {'; '.join(sorted(set(sous['decalage_en'])))[:300]} |"
+          f"\n| Period available | {debut:%m/%Y} to {fin:%m/%Y} |\n")
+    print("**What the tests showed.**\n")
+    print(f"- **A. Economic relevance:** plausible mechanism (hypothesis above), not demonstrated.")
+    print(f"- **B. Statistical information** (association in the 2010-2026 sample, multiple-testing correction): "
+          f"{b_rend} association retained out of {n_mod * 5} with the **future return**, {b_vol} out of {n_mod * 4} with **future volatility**.")
+    print(f"- **C. Out-of-sample predictive power:** removing it clearly worsens the model for: {aide_txt}."
+          + (f" Removing it **improves** it for: {nuit_txt}." if nuit_txt else "")
+          + " But no factor model beats the benchmark: the family brings **no demonstrated gain** over a model without factors.\n")
+    print(f"\n```{{=html}}\n<div id='apercu-{fam}'></div>\n```\n")
+```
+
+:::
+
+```{python}
+# Previews: one representative series per family, drawn in the corresponding tab.
+import json, plotly.io as pio
+figs = {}
+for fam, (_, _, _, serie, titre) in INFOS.items():
+    s = d[serie]
+    if serie == "cacao_close":
+        s = np.log(s).diff().rolling(60).std() * np.sqrt(252)
+    elif serie.startswith("PRIX_"):
+        s = np.exp(s)
+    elif serie == "FEUX_CIV":
+        s = s.rolling(30).sum()
+        titre = "Vegetation fires in Côte d'Ivoire, 30-day total"
+    elif serie == "GPR_GPRD":
+        s = s.rolling(20).mean()
+        titre += ", 20-session average"
+    s = s.dropna()
+    g = go.Figure(go.Scatter(x=s.index, y=s, mode="lines", line=dict(width=1.6, color=SERIE[0]), hovertemplate="%{x|%d/%m/%Y}: %{y:,.2f}<extra></extra>"))
+    g.update_layout(title=dict(text=titre, font=dict(size=13)), height=260, margin=dict(t=40, b=30, l=55, r=15), showlegend=False)
+    figs[fam] = json.loads(pio.to_json(g, validate=False))
+HTML("<script>window.APERCUS=" + json.dumps(figs) + ";(function(){function dessiner(){if(!window.Plotly){return setTimeout(dessiner,300);} "
+     "for(const k in window.APERCUS){const el=document.getElementById('apercu-'+k);if(el&&!el.dataset.ok){const f=window.APERCUS[k];"
+     "Plotly.newPlot(el,f.data,f.layout,{responsive:true,displaylogo:false});el.dataset.ok=1;}}} "
+     "document.addEventListener('shown.bs.tab',()=>{for(const k in window.APERCUS){const el=document.getElementById('apercu-'+k);if(el&&el.dataset.ok){Plotly.Plots.resize(el);}}});"
+     "window.addEventListener('load',dessiner);})();</script>")
+```
+
+## From data to forecasts
+
+A data source can make strong economic sense without improving the price forecast. Three measures must be distinguished, and none proves causality:
+
+| Measure | Question | Where it is computed |
+|---|---|---|
+| **Importance in the model** (SHAP) | What does the model rely on? | [Families](familles.qmd) page |
+| **Statistical association** | Does the variable move with the future price, in sample? | Below |
+| **Marginal out-of-sample contribution** (family removal) | Does the model forecast worse without it? | [Families](familles.qmd) page |
+
+```{python}
+lignes = []
+for fam in FAMILIES:
+    a = asso[asso["famille"] == fam]
+    rr = retrait[retrait["famille"] == fam]
+    for cible, h in [("rendement", h) for h in (1, 5, 20, 60, 120)] + [("vol", h) for h in (5, 20, 60, 120)]:
+        x = a[(a["cible"] == cible) & (a["horizon"] == h)]
+        y = rr[(rr["cible"] == ("sens" if cible == "rendement" else "vol")) & (rr["horizon"] == h)]
+        lignes.append({"famille": FAMILIES[fam], "cible": f"{'Dir.' if cible == 'rendement' else 'Vol.'} {h}",
+                       "assoc": int(x["retenue_fdr_5pct"].sum()), "n": len(x),
+                       "perte": float(y["perte"].iloc[0]) if len(y) else np.nan, "sig": bool(len(y) and (y["ic_bas"].iloc[0] > 0 or y["ic_haut"].iloc[0] < 0))})
+t = pd.DataFrame(lignes)
+ordre = [f"Dir. {h}" for h in (1, 5, 20, 60, 120)] + [f"Vol. {h}" for h in (5, 20, 60, 120)]
+m = t.pivot(index="famille", columns="cible", values="assoc").reindex(columns=ordre)
+txt = t.assign(v=t["assoc"].astype(str) + "/" + t["n"].astype(str)).pivot(index="famille", columns="cible", values="v").reindex(columns=ordre)
+fig = go.Figure(go.Heatmap(z=m.to_numpy(), x=ordre, y=m.index, colorscale=[[0, "#f0efec"], [1, "#2a78d6"]], text=txt.to_numpy(),
+                           texttemplate="%{text}", xgap=2, ygap=2, colorbar=dict(thickness=10, title="Variables"),
+                           hovertemplate="%{y}<br>%{x}<br>Associations retained: %{text}<extra></extra>"))
+fig.update_layout(title="Statistical information: variables associated with the future target (multiple-testing correction)", height=400,
+                  xaxis=dict(side="top"), yaxis=dict(automargin=True, autorange="reversed"), margin=dict(t=110))
+fig.show()
+```
+
+**What this table shows.**
+
+- **Future return:** 2 associations out of 710 trials (direction at 5 sessions: change in producers' positions; direction at 120 sessions: nitrogen in Côte d'Ivoire). This is barely more than chance would produce, and it did not translate into better out-of-sample forecasts.
+- **Future volatility:** many variables are associated with it, especially past cocoa volatility, geopolitical risk and news. But part of these associations simply reflects the crisis period, when everything is turbulent at the same time. Out of sample, the HAR model, which only uses past volatility, remains the best.
+- **Overall reading:** the data contain information on the **size** of moves, already captured by the past price. They contain almost none on their **direction**. This is why no family beats the models without factors ([Results](resultats.qmd) and [Exploratory leads](exploratoire.qmd) pages).
+
+## The price of cocoa
+
+**What we look at.** The cocoa futures contract listed in New York (ICE, Yahoo symbol CC=F), in dollars per tonne. A futures contract is a commitment to buy or sell cocoa at a future date. Its price reflects what the market expects about supply and demand.
+
+**Why it is interesting.** For almost twenty years the price stayed between 2,000 and 4,000 $/t, then it passed 10,000 $/t in 2024. The project seeks to know whether factors such as weather, costs, investors or geopolitics made it possible to anticipate these moves.
+
+```{python}
+fin = d.index[-1]
+fig = go.Figure()
+fig.add_scatter(x=d.index, y=d["cacao_close"], mode="lines", line=dict(width=2, color=SERIE[0]), name="CC=F",
+                hovertemplate="%{x|%d/%m/%Y}<br>%{y:,.0f} $/t<extra></extra>")
+for i, e in ev.reset_index(drop=True).iterrows():
+    proche = d.index[d.index.get_indexer([e["date"]], method="nearest")[0]]
+    y = d.loc[proche, "cacao_close"]
+    fig.add_scatter(x=[proche], y=[y], mode="markers+text", text=[str(i + 1)], textposition="top center",
+                    textfont=dict(color=ENCRE_2, size=12), marker=dict(size=11, color=SERIE[1], line=dict(width=2, color="white")),
+                    showlegend=False, hovertemplate=f"<b>{i + 1}. {e['date']:%d/%m/%Y}</b><br>{e['evenement']}<extra></extra>")
+boutons = []
+for nom, debut in (("Since 2005", d.index[0]), ("5 years", fin - pd.DateOffset(years=5)), ("2 years", fin - pd.DateOffset(years=2))):
+    z = d.loc[debut:, "cacao_close"]
+    boutons.append(dict(label=nom, method="relayout", args=[{"xaxis.range": [debut, fin], "yaxis.range": [0, z.max() * 1.1]}]))
+fig.update_layout(title="Cocoa futures contract (CC=F), in dollars per tonne", showlegend=False, height=460,
+                  yaxis=dict(range=[0, d["cacao_close"].max() * 1.1], title="$/t"),
+                  updatemenus=[dict(type="buttons", direction="right", x=0, y=1.0, xanchor="left", yanchor="bottom",
+                                    active=0, buttons=boutons, bgcolor="white", bordercolor="#c3c2b7", font=dict(size=11))],
+                  margin=dict(t=100))
+fig.show()
+```
+
+The numbered points are events verified against first-tier sources. Hover over them for details, or see the table below.
+
+```{python}
+t = ev.reset_index(drop=True).assign(n=lambda x: x.index + 1, date=lambda x: x["date"].dt.strftime("%d/%m/%Y"))
+t["statut"] = t["statut"].map({"date_confirmee_par_url": "Date confirmed", "mois_confirme_jour_a_verifier": "Month confirmed, day to be checked",
+                               "date_confirmee_par_source_officielle": "Date confirmed (official source)",
+                               "date_confirmee_niveau_repris_en_septembre_par_bloomberg": "Date confirmed"}).fillna(t["statut"])
+tableau(t[["n", "date", "evenement", "source", "statut"]].rename(columns={"n": "No.", "date": "Date", "evenement": "Event",
+                                                                          "source": "Source", "statut": "Verification"}))
+```
+
+**A technical trap.** CC=F chains contracts together: when a contract expires, Yahoo switches to the next one, and the price can jump without any real market move, by up to 30% in 2024. The models account for this through a **control reading**, which removes these jumps ([Method](methode.qmd) page).
+
+### Quality of the CC=F series, the models' target
+
+**How Yahoo builds CC=F.** CC=F follows a single contract at a time, the front month, then switches to the next. Prices are not spliced (no back-adjustment): at each switch, the price gap between the two contracts shows up as a spurious return.
+
+**How the project detects the switches** (`scripts/03` and `src/cacao/grille.py`):
+
+1. Before expiry, Yahoo stays on the expiring contract while trading has already moved to the next one: volume collapses. A roll is detected when volume rises back above 1,000 contracts after 3 sessions below 100.
+2. The jump day is the day with the largest absolute return between that day and the next.
+3. **Treatment:** no corrected series is published. The models are also judged in the **control reading**: windows without a roll up to 20 sessions, jump-day return set to zero at 60 and 120 sessions.
+
+**Limit:** this detection is done after the fact (it uses the next day's volume and return). It is only used for evaluation, never as a variable.
+
+```{python}
+cr = lire("ccf_resume.csv")
+n_sauts = int(d["saut_echeance"].sum())
+tuiles([(str(n_sauts), "contract rolls detected since 2005"), (f"{cr.loc[cr['seuil_pct'] == 5, 'n_extremes'].iloc[0]}", "sessions with a move of more than 5%"),
+        (f"{cr.loc[cr['seuil_pct'] == 5, 'part_saut'].iloc[0]:.0%}", "of these sessions are roll days"),
+        (f"{cr.loc[cr['seuil_pct'] == 10, 'part_saut'].iloc[0]:.0%}", "of sessions with more than 10%")])
+```
+
+**Comparison with individual contracts.** Yahoo only keeps contracts **still listed**: no expired contract is available, which prevents rebuilding a clean historical series. No corrected series is therefore produced. The three active contracts (December 2026, March and May 2027) nonetheless make it possible to check the latest roll.
+
+```{python}
+c = lire("ccf_contrats.csv").rename(columns={"Unnamed: 0": "date"}).assign(date=lambda x: pd.to_datetime(x["date"])).set_index("date").loc["2026-06-01":]
+fig = go.Figure()
+for k, (col, nom) in enumerate((("CC=F", "CC=F (Yahoo)"), ("CCZ26", "December 2026 contract"), ("CCH27", "March 2027 contract"))):
+    if col in c:
+        fig.add_scatter(x=c.index, y=c[col], mode="lines", name=nom, line=dict(width=2 if k == 0 else 1.5, color=SERIE[k], dash=None if k == 0 else "dot"),
+                        hovertemplate=f"{nom}: %{{y:,.0f}} $/t<extra></extra>")
+bascule = c.index[c["contrat_suivi"].eq("CCZ26")].min()
+fig.add_vline(x=bascule, line=dict(color=MUET, dash="dash"))
+fig.add_annotation(x=bascule, y=1, yref="paper", text=f"CC=F follows December from {bascule:%d/%m/%Y}", showarrow=False, xanchor="left", font=dict(color=ENCRE_2, size=11))
+fig.update_layout(title="CC=F and the individual contracts still listed, since June 2026", height=380, hovermode="x unified", yaxis_title="$/t")
+fig.show()
+```
+
+- Until 15 September 2026, CC=F follows the September contract, absent from Yahoo, **below** the December contract. The gap closes as expiry approaches.
+- CC=F becomes identical to the December contract on **16 September 2026**. Volume-based detection had dated this roll to **15 September**: one day apart. It is the only roll that can be checked against individual contracts.
+- The gap between March 2027 and December 2026 ranges from −3.1% to +2.4% depending on the day: this is the order of magnitude of the spurious return at the next roll, in the current market.
+
+```{python}
+rd = pd.read_parquet(RACINE / "outputs" / "metriques" / "ccf_rendements.parquet")
+fig = go.Figure()
+x = rd["r_brut"].dropna() * 100
+fig.add_histogram(x=x[~rd.loc[x.index, "saut"]], name="Ordinary sessions", marker_color=SERIE[0], xbins=dict(size=0.5), opacity=0.85)
+fig.add_histogram(x=x[rd.loc[x.index, "saut"]], name="Contract roll days", marker_color=SERIE[1], xbins=dict(size=0.5), opacity=0.95)
+fig.update_layout(title="Distribution of CC=F daily returns (%), log scale", barmode="overlay", height=360,
+                  yaxis=dict(type="log", title="Number of sessions"), xaxis=dict(title="Daily return (%)", range=[-20, 20]))
+fig.show()
+```
+
+Roll days (106 sessions, 2% of the total) weigh heavily in the tails: they represent 10% of sessions with moves above 5% and 20% of those above 10%.
+
+```{python}
+fig = go.Figure()
+fig.add_scatter(x=d.index, y=d["cacao_close"], mode="lines", name="Raw CC=F", line=dict(width=1.6, color=SERIE[0]),
+                hovertemplate="Raw: %{y:,.0f}<extra></extra>")
+fig.add_scatter(x=rd.index, y=rd["prix_neutre"], mode="lines", name="Jump-day returns set to zero", line=dict(width=1.6, color=SERIE[1], dash="dot"),
+                hovertemplate="Without jumps: %{y:,.0f}<extra></extra>")
+fig.update_layout(title="Raw price and price rebuilt without contract roll jumps (indicative)", height=380, yaxis=dict(type="log", title="$/t (log scale)"),
+                  hovermode="x unified")
+fig.show()
+```
+
+The jump-free series **drifts** away from the actual price as rolls accumulate. It is therefore useful for measuring returns, not as a price level. Against the World Bank monthly price (ICCO), raw CC=F is in fact closer (correlation 0.993) than the jump-free version (0.935). This is why the project keeps raw CC=F as the reference and tests robustness in the control reading.
+
+**Do the artefacts degrade the forecasts?**
+
+```{python}
+cq = lire("ccf_consequences.csv")
+v = cq.pivot(index="horizon", columns="serie", values=["vol_moyenne", "rmse_persistance", "rmse_har"]).round(3)
+v.columns = [f"{a} ({b})" for a, b in v.columns]
+v = v.rename(columns=lambda s: s.replace("vol_moyenne", "Average volatility").replace("rmse_persistance", "Persistence error")
+             .replace("rmse_har", "HAR error").replace("sans_sauts", "without jumps").replace("brute", "raw"))
+tableau(v.reset_index().rename(columns={"horizon": "Horizon (sessions)"}))
+```
+
+- **Volatility:** jumps inflate measured volatility by about 0.01 (1 point) and the forecast error by about 10%. But the ranking does not change: HAR beats persistence with or without jumps.
+- **Price direction:** the main model's results are given in both readings, raw and control ([Results](resultats.qmd) page). No model beats the benchmark in either. The CC=F artefacts therefore do not explain the absence of signal.
+
+## Rainfall in Côte d'Ivoire and Ghana
+
+**Why rainfall.** Cocoa comes mainly from West Africa. Among the 9 countries tracked, Côte d'Ivoire and Ghana together account for about half of production (FAOSTAT, weights used in the project). The cocoa tree needs regular rainfall:
+
+- a **drought** reduces flowering and bean size;
+- **excess moisture** favours diseases, such as black pod rot.
+
+A poor rainy season can therefore reduce the harvest of the following months, and push the price up if the market had not anticipated it.
+
+```{python}
+dernier = part.iloc[-1]
+print(f"Weight in the production of the 9 countries tracked ({part.index[-1]}): Côte d'Ivoire {dernier['CIV']:.0%}, Ghana {dernier['GHA']:.0%}, "
+      f"Indonesia {dernier['IDN']:.0%}, Ecuador {dernier['ECU']:.0%}.")
+```
+
+**How to read the chart.** Each line compares rainfall over the last 3 months with the normal for the same months over 1991-2004. The gap is expressed in **standard deviations**, a measure of the usual gap from one year to the next.
+
+- **0**: normal rainfall;
+- **+1**: clearly more rain than usual;
+- **−1**: clearly less;
+- beyond **±2**: rare situation.
+
+```{python}
+fig = go.Figure()
+for i, (pays, nom) in enumerate([("CIV", "Côte d'Ivoire"), ("GHA", "Ghana")]):
+    s = d[f"CHIRPS_ANOM3M_{pays}"]
+    fig.add_scatter(x=s.index, y=s, mode="lines", name=nom, line=dict(width=2, color=SERIE[i]),
+                    hovertemplate=f"{nom}<br>%{{x|%m/%Y}}: %{{y:.2f}} standard deviations<extra></extra>")
+fig.add_hrect(y0=0, y1=6, fillcolor=SERIE[0], opacity=0.04, line_width=0)
+fig.add_annotation(x=d.index[60], y=4.6, text="Wetter than normal", showarrow=False, xanchor="left", font=dict(color=ENCRE_2))
+fig.add_annotation(x=d.index[60], y=-2.6, text="Drier than normal", showarrow=False, xanchor="left", font=dict(color=ENCRE_2))
+fig.add_hline(y=0, line=dict(color=MUET, width=1))
+fig.update_layout(title="Rainfall over the last 3 months, deviation from normal (source: CHIRPS)", height=400,
+                  yaxis=dict(title="Standard deviations", range=[-3, 5.2]))
+fig.show()
+```
+
+**What we observe.**
+
+- The two countries often move together, since they are neighbours.
+- Early 2026 is far above normal, between +3 and +4.7 standard deviations. Note, however, that December to March is the dry season. Normal rainfall is low then, so a few showers are enough to produce a large deviation.
+- **What the project concludes:** these rainfall deviations did not improve the price forecast ([Results](resultats.qmd) page). Either the information is already absorbed by the market when it is published, or the effect on the harvest is too indirect to be captured.
+
+### Rainfall in millimetres and seasons
+
+A standard deviation does not say how much it rained. The charts below give actual monthly rainfall in cocoa areas (CHIRPS, points weighted by the crop map), compared with its normal.
+
+```{python}
+SAISONS = {"Grande saison sèche": "Main dry season", "Grande saison des pluies": "Main rainy season",
+           "Petite saison sèche": "Short dry season", "Petite saison des pluies": "Short rainy season"}
+pm = lire("pluie_mensuelle_pays.csv").assign(mois=lambda x: pd.to_datetime(x["mois"]))
+pm["saison"] = pm["saison"].map(SAISONS).fillna(pm["saison"])
+clim = pm[(pm["mois"].dt.year >= 1991) & (pm["mois"].dt.year <= 2020)].groupby(["pays", pm["mois"].dt.month])["pluie_mm"].mean().unstack(0)
+noms_mois = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+fig = go.Figure()
+for k, (p, nom) in enumerate((("CIV", "Côte d'Ivoire"), ("GHA", "Ghana"))):
+    fig.add_bar(x=noms_mois, y=clim[p], name=nom, marker_color=SERIE[k], hovertemplate=f"{nom}<br>%{{x}}: %{{y:.0f}} mm<extra></extra>")
+for x0, x1, txt in ((-0.5, 1.5, "Main dry season"), (1.5, 5.5, "Main rainy season"), (5.5, 7.5, "Short dry season"),
+                    (7.5, 9.5, "Short rainy season"), (9.5, 11.5, "Main dry season")):
+    fig.add_vrect(x0=x0, x1=x1, fillcolor=SERIE[0] if "rainy" in txt else SERIE[3], opacity=0.06, line_width=0)
+    fig.add_annotation(x=(x0 + x1) / 2, y=1.04, yref="paper", text=txt, showarrow=False, font=dict(size=10, color=ENCRE_2))
+fig.update_layout(title="Normal monthly rainfall in cocoa areas, 1991-2020 (mm)", barmode="group", bargap=0.25, height=380,
+                  yaxis_title="mm per month", margin=dict(t=80))
+fig.show()
+```
+
+The seasons are **inferred from this climatology**: main rainy season from March to June (peak in June, over 200 mm), short dry season in July-August, short rainy season in September-October, main dry season from November to February (less than 60 mm per month in December-February). Both countries share the same rhythm, Ghana slightly more contrasted.
+
+```{python}
+from plotly.subplots import make_subplots
+fig = make_subplots(rows=2, cols=1, shared_xaxes=True, subplot_titles=("Côte d'Ivoire", "Ghana"), vertical_spacing=0.1)
+for i, p in enumerate(("CIV", "GHA"), start=1):
+    x = pm[(pm["pays"] == p) & (pm["mois"] >= "2021-01-01")]
+    fig.add_bar(x=x["mois"], y=x["pluie_mm"], name="Observed rainfall", marker_color=SERIE[0], showlegend=i == 1, row=i, col=1,
+                customdata=np.stack([x["normale_1991_2020_mm"], x["anomalie_ecarts_types"], x["saison"]], axis=1),
+                hovertemplate="%{x|%m/%Y}<br>Observed: %{y:.0f} mm<br>Normal: %{customdata[0]:.0f} mm<br>Deviation: %{customdata[1]:+.1f} standard deviations<br>%{customdata[2]}<extra></extra>")
+    fig.add_scatter(x=x["mois"], y=x["normale_1991_2020_mm"], mode="lines", name="1991-2020 normal", line=dict(color=SERIE[1], width=2),
+                    showlegend=i == 1, row=i, col=1, hoverinfo="skip")
+fig.update_layout(title="Observed and normal monthly rainfall since 2021 (mm)", height=520, hovermode="x unified")
+fig.update_yaxes(title_text="mm")
+fig.show()
+```
+
+Hover over a month to see observed rainfall, the normal, the deviation in standard deviations and the season. The models' standard deviations use the **1991-2004** normal, prior to the sample, so that no future information enters it. The chart shows the 1991-2020 normal, the usual climatological reference, which is easier to read.
+
+### From climate to market: what lags?
+
+The assumed chain is long. At each link, the table shows what the project was able to measure.
+
+| Step | Assumed lag | What the project measured |
+|---|---|---|
+| 1. Climate conditions | Observed to the day; published from 3 days (NASA) to 3-4 weeks (CHIRPS) | Data collected, cross-checked between 3 sources |
+| 2. Crop development | Several months between flowering and harvest (agronomic lag not quantified here) | Not measured: no flowering or pod data |
+| 3. Yields | Following season | FAOSTAT yield unusable, estimated by FAO ([Weather and production](impact.qmd) page) |
+| 4. Production | October-to-September season | No demonstrated effect of annual rainfall (p = 0.16) |
+| 5. World supply | Known from market estimates, then from FAOSTAT at N+2 | FAOSTAT production: information too late for the market |
+| 6. Market reaction | As soon as the information is anticipated | No improvement in out-of-sample forecasts |
+
+To look for a **lag** between rainfall and price, we measure the correlation between the 3-month rainfall deviation, at the time it is published, and the cocoa return over the 3 months starting 0 to 12 months later.
+
+```{python}
+dl = lire("climat_delais.csv")
+fig = go.Figure()
+for k, (p, nom) in enumerate((("CIV", "Côte d'Ivoire"), ("GHA", "Ghana"))):
+    x = dl[dl["pays"] == p]
+    fig.add_scatter(x=x["delai_mois"] + (k - 0.5) * 0.18, y=x["rho"], mode="markers", name=nom, marker=dict(size=9, color=SERIE[k], line=dict(width=2, color="white")),
+                    error_y=dict(type="data", symmetric=False, array=x["ic_haut"] - x["rho"], arrayminus=x["rho"] - x["ic_bas"], color=SERIE[k], thickness=2, width=3),
+                    customdata=np.stack([x["delai_mois"], x["ic_bas"], x["ic_haut"]], axis=1),
+                    hovertemplate=f"{nom}<br>Lag %{{customdata[0]}} months<br>Correlation %{{y:+.2f}}<br>95% CI: %{{customdata[1]:+.2f}} to %{{customdata[2]:+.2f}}<extra></extra>")
+fig.add_hline(y=0, line=dict(color=MUET, dash="dot"))
+fig.update_layout(title="Published rainfall and cocoa return 3 months later, by lag (rank correlation)", height=380,
+                  xaxis=dict(title="Lag between rainfall publication and the start of the return window (months)", dtick=1),
+                  yaxis_title="Correlation")
+fig.show()
+```
+
+- Correlations are weak (−0.07 to +0.19) and almost all compatible with zero.
+- Only one out of 26 has an interval excluding zero: Ghana at 12 months (+0.17). With 26 trials, such an exception is expected by chance, and it does not survive a multiple-testing correction.
+- Correlations become slightly positive at 10-12 months: more rain would go with a price rise a year later, the opposite of the intuition "more rain, more supply". This is a **lead**, not a result. One hypothesis would be excess moisture and diseases.
+- **Conclusion:** no climate lag emerges as usable for forecasting the price with these data. This is consistent with the model results.
+
+## El Niño
+
+**What it is.** El Niño is a periodic warming of the tropical Pacific Ocean, recurring roughly every 2 to 7 years. It disrupts the weather in many regions. It is often associated with a more pronounced dry season in West Africa. **La Niña** is the opposite phenomenon: a cooling of the Pacific.
+
+**How to read the chart.** NOAA's ONI index measures the ocean temperature anomaly, in degrees.
+
+- **Above +0.5 °C:** El Niño episode.
+- **Below −0.5 °C:** La Niña episode.
+
+According to our data, the strongest episodes since 2005 are those of 2015-2016, with a peak of +2.6 °C, and 2023-2024, with about +2.0 °C. A new strong episode appears in 2026.
+
+```{python}
+s = d["ONI"]
+fig = go.Figure()
+fig.add_scatter(x=s.index, y=s, mode="lines", line=dict(width=2, color=SERIE[0]), name="ONI",
+                hovertemplate="%{x|%m/%Y}: %{y:+.2f} °C<extra></extra>")
+fig.add_hrect(y0=0.5, y1=3, fillcolor=SERIE[1], opacity=0.08, line_width=0)
+fig.add_hrect(y0=-3, y1=-0.5, fillcolor=SERIE[0], opacity=0.08, line_width=0)
+fig.add_annotation(x=s.index[30], y=2.6, text="El Niño zone (above +0.5 °C)", showarrow=False, font=dict(color=ENCRE_2), xanchor="left")
+fig.add_annotation(x=s.index[30], y=-2.6, text="La Niña zone (below −0.5 °C)", showarrow=False, font=dict(color=ENCRE_2), xanchor="left")
+fig.update_layout(title="Oceanic Niño Index (ONI, NOAA), in °C", height=380, showlegend=False,
+                  yaxis=dict(range=[-3, 3], title="°C"))
+fig.show()
+```
+
+**What the project concludes:** as with rainfall, the El Niño index did not improve the price forecast. Episodes are announced months in advance by weather agencies: the market probably anticipates them.
+
+## Data quality control
+
+**Status definitions:**
+
+- **COMPLETE**: all expected observations are present.
+- **SURPLUS**: more observations than expected.
+- **INCOMPLETE**: some observations are missing.
+- **NOT APPLICABLE**: source not queried or period not concerned.
+
+**A missing data point is not necessarily an error**: days without a file in GDELT, series that start later, countries without a GPR index.
+
+```{python}
+SOURCES = {"Yahoo Finance (19 séries)": "Yahoo Finance (19 series)", "Banque mondiale, Pink Sheet": "World Bank, Pink Sheet",
+           "NASA POWER, 7 variables": "NASA POWER, 7 variables", "NASA POWER, rayonnement et vent": "NASA POWER, radiation and wind",
+           "ERA5 pluie (Open-Meteo)": "ERA5 rainfall (Open-Meteo)", "ERA5 contrôle, 14 points": "ERA5 control, 14 points",
+           "CHIRPS, points": "CHIRPS, points", "NOAA GEFS pluie": "NOAA GEFS rainfall", "NOAA GEFS Tmax": "NOAA GEFS Tmax",
+           "FAOSTAT pesticides et azote": "FAOSTAT pesticides and nitrogen", "FAOSTAT cacao": "FAOSTAT cocoa", "CFTC (2 rapports)": "CFTC (2 reports)",
+           "GDELT presse cacao (API)": "GDELT cocoa news (API)", "GPR quotidien et mensuel": "Daily and monthly GPR",
+           "GDELT événements bruts": "GDELT raw events"}
+NOTES = {"dont 2 non utilisées par les modèles (réal, sol) et EUR/XOF de contrôle": "including 2 not used by the models (real, sol) and EUR/XOF as a control",
+         "2 points indonésiens sans donnée (IDN_008, IDN_013) : fichiers présents mais vides": "2 Indonesian points without data (IDN_008, IDN_013): files present but empty",
+         "une échéance absente (2020-08-28, jour 7), période écartée": "one missing run (2020-08-28, day 7), period excluded",
+         "clé d'accès gratuite non créée : source non interrogée": "free access key not created: source not queried",
+         "2 séries de tensions par mots-clés abandonnées (blocage 429), couvertes par les fichiers bruts":
+             "2 keyword-based tension series dropped (429 blocking), covered by the raw files",
+         "annuel 2005, mensuel 2006 à mars 2013, quotidien ensuite ; un jour absent n'est pas une erreur (trous connus de GDELT)":
+             "annual 2005, monthly 2006 to March 2013, daily afterwards; a missing day is not an error (known GDELT gaps)"}
+STATUTS = {"COMPLET": "COMPLETE", "INCOMPLET": "INCOMPLETE", "NON APPLICABLE": "NOT APPLICABLE", "EXCÉDENTAIRE": "SURPLUS"}
+q = qual.copy()
+q["completude"] = (q["completude"] * 100).round(1).astype(str) + "%"
+q["famille"] = q["famille"].map(FAMILIES)
+q["source"] = q["source"].map(SOURCES).fillna(q["source"])
+q["note"] = q["note"].map(NOTES).fillna(q["note"])
+q["statut"] = q["statut"].map(STATUTS).fillna(q["statut"])
+tableau(q[["famille", "source", "attendu", "recu", "valide", "manquant", "completude", "derniere_recuperation", "derniere_date_couverte", "statut", "note"]].rename(columns={
+    "famille": "Family", "source": "Source", "attendu": "Expected", "recu": "Received", "valide": "Valid", "manquant": "Missing", "completude": "Completeness",
+    "derniere_recuperation": "Retrieved on", "derniere_date_couverte": "Covers until", "statut": "Status", "note": "Note"}))
+```
+
+These figures are computed by `scripts/45_dictionnaire_qualite.py` from the raw files. The days missing from GDELT events correspond to files missing from the public archive itself, not to a collection failure. The 2 Indonesian CHIRPS points without data are counted as present, because their files exist but are empty.
+
+**Automatic checks on the 328 columns of the dataset:**
+
+```{python}
+decl = dico.set_index("variable")["frequence_native"].str.extract(r"^(\w+)")[0]
+obs = ctrl.set_index("variable")["frequence_observee"]
+coherent = (decl.str.lower() == obs.str.lower()).reindex(ctrl["variable"]).to_numpy()
+evt = decl.reindex(ctrl["variable"]).isin(["Événementielle"]).to_numpy()
+lignes = [("Duplicate dates in the dataset", int(d.index.duplicated().sum()), "None"),
+          ("Columns with extreme values (more than 8 median absolute deviations)", int((ctrl["valeurs_extremes_8mad"] > 0).sum()),
+           "To be examined, not necessarily errors: mostly fires (very marked dry season), naira devaluations, the 2024 crisis"),
+          ("Columns with a gap of more than 20 sessions within their period", int((ctrl["plus_long_trou_seances"] > 20).sum()),
+           "The GEFS columns: January 2020 to January 2021 excluded (old model, then 3 months of correction)"),
+          ("Columns whose observed frequency differs from the declared frequency", int((~coherent & ~evt).sum()),
+           "Often a smoothed monthly series or a rolling average that changes every day"),
+          ("Constant columns", int(ctrl["constante"].fillna(False).sum()), "Indicators without any event over the period")]
+tableau(pd.DataFrame(lignes, columns=["Check", "Columns concerned", "Reading"]))
+```
+
+Details by column (period, completeness, longest gap, extreme values, observed frequency) are in the [dictionary of variables](dictionnaire.qmd).
+
+### File inventory
+
+The script `scripts/34_inventaire_donnees.py` checks that each expected file is present and complete.
+
+```{python}
+DONNEES = {"Marches Yahoo": "Yahoo markets", "Prix Banque mondiale": "World Bank prices", "NASA POWER 7 variables": "NASA POWER 7 variables",
+           "NASA rayonnement et vent": "NASA radiation and wind", "ERA5 pluie": "ERA5 rainfall", "ERA5 controle": "ERA5 control",
+           "CHIRPS points": "CHIRPS points", "ENSO ONI": "ENSO ONI", "GEFS pluie": "GEFS rainfall", "GEFS temperature maximale": "GEFS maximum temperature",
+           "Indices GEFS corriges": "Corrected GEFS indices", "Incendies FIRMS 2005-2025": "FIRMS fires 2005-2025", "Incendies FIRMS 2026": "FIRMS fires 2026",
+           "Pesticides FAOSTAT": "FAOSTAT pesticides", "Azote FAOSTAT": "FAOSTAT nitrogen", "FAOSTAT cacao": "FAOSTAT cocoa",
+           "ICCO editions (sensibilite)": "ICCO editions (sensitivity)", "CFTC historique": "CFTC legacy", "CFTC desagrege": "CFTC disaggregated",
+           "Google Trends": "Google Trends", "GDELT presse cacao": "GDELT cocoa news", "GPR quotidien": "Daily GPR", "GPR mensuel": "Monthly GPR",
+           "GDELT evenements": "GDELT events", "Base d'evenements": "Event database", "Points meteo": "Weather points", "Poids FAOSTAT": "FAOSTAT weights",
+           "Dataset quotidien": "Daily dataset"}
+inv = lire("inventaire_donnees.csv")
+inv["famille"] = inv["famille"].map(FAMILIES | {"reference": "reference", "traite": "processed"}).fillna(inv["famille"])
+inv["donnee"] = inv["donnee"].map(DONNEES).fillna(inv["donnee"])
+inv["etat"] = inv["etat"].map({"complet": "complete", "incomplet": "incomplete"}).fillna(inv["etat"])
+tableau(inv[["famille", "donnee", "attendu", "present", "etat"]].rename(columns={
+    "famille": "Family", "donnee": "Data", "attendu": "Expected", "present": "Present", "etat": "Status"}))
+```
+
+Only the 2026 fires are missing, for lack of a free access key to NASA's FIRMS database. The final dataset has 328 columns.

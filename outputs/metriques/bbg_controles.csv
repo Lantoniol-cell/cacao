@@ -1,0 +1,30 @@
+bourse,controle,valeur
+ny,seances,5517
+ny,lignes sans contrat identifie (brut),483
+ny,contrats deduits (meme contrat avant et apres),31
+ny,lignes avec prix mais sans contrat apres deduction,0
+ny,contrats des generiques absents de la table,0
+ny,passages de contrat,110
+ny,jours sans prix du contrat detenu,1
+ny,rendements absents,3
+ny,max |rendement| (%),19.4
+ny,date du max |rendement|,2024-05-13
+ldn,seances,5595
+ldn,lignes sans contrat identifie (brut),756
+ldn,contrats deduits (meme contrat avant et apres),424
+ldn,lignes avec prix mais sans contrat apres deduction,0
+ldn,contrats des generiques absents de la table,0
+ldn,passages de contrat,110
+ldn,jours sans prix du contrat detenu,2
+ldn,rendements absents,5
+ldn,max |rendement| (%),20.69
+ldn,date du max |rendement|,2024-05-13
+ny,CC=F vs CC1 : jours communs,5511
+ny,"CC=F vs CC1 : part des jours a moins de 0,5 % (%)",100.0
+ny,CC=F vs CC1 : correlation des rendements,0.9996
+ny,CC=F vs CC1 : ecart max (%),3.0
+ny,CC=F vs CC1 : date de l'ecart max,2009-09-02
+ny,max |rendement| CC=F (%),22.9
+ny,max |rendement| serie negociable (%),19.4
+ny,jours ou |rendement CC=F| > 10 %,16
+ny,jours ou |rendement serie negociable| > 10 %,12

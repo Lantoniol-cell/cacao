@@ -1,0 +1,9 @@
+<script>
+// Bouton de langue : pointe vers la meme page dans la version anglaise (dossier en/).
+(function () {
+  var page = location.pathname.split('/').pop() || 'index.html';
+  document.querySelectorAll('a.nav-link').forEach(function (a) {
+    if (a.textContent.trim() === 'English') { a.href = 'en/' + page + location.hash; a.setAttribute('hreflang', 'en'); }
+  });
+})();
+</script>

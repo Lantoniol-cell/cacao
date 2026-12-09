@@ -1,0 +1,19 @@
+marche,horizon,fenetre,n,ratio_rmse
+ny,1,avec echeance,84,0.4075237782219805
+ny,1,sans echeance,4177,1.0
+ny,5,avec echeance,420,0.8006025987649892
+ny,5,sans echeance,3837,1.0
+ny,20,avec echeance,1610,0.958823755706068
+ny,20,sans echeance,2631,1.0
+ny,60,avec echeance,4043,1.004687126731619
+ny,60,sans echeance,158,1.0
+ny,120,avec echeance,4141,1.000797501641406
+ldn,1,avec echeance,84,0.4615895311873712
+ldn,1,sans echeance,4230,1.0
+ldn,5,avec echeance,420,0.8150983325324244
+ldn,5,sans echeance,3890,1.0
+ldn,20,avec echeance,1652,0.9386299633899962
+ldn,20,sans echeance,2643,1.0
+ldn,60,avec echeance,4099,0.990341215700675
+ldn,60,sans echeance,156,1.0
+ldn,120,avec echeance,4195,1.0196730562525027

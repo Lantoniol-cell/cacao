@@ -4,6 +4,7 @@ format:
   dashboard:
     orientation: rows
     scrolling: true
+    include-after-body: _langue.html
 execute:
   freeze: false
 ---
