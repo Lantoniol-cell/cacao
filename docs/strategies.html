@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Stratégies et courbe des futures – Cacao</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-48eea8e06ff06eb442a2daacfce5ac08.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Pas de résultats",
+    "search-matching-documents-text": "documents trouvés",
+    "search-copy-link-title": "Copier le lien vers la recherche",
+    "search-hide-matches-text": "Cacher les correspondances additionnelles",
+    "search-more-match-text": "correspondance de plus dans ce document",
+    "search-more-matches-text": "correspondances de plus dans ce document",
+    "search-clear-button-title": "Effacer",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Annuler",
+    "search-submit-button-title": "Envoyer",
+    "search-label": "Recherche"
+  }
+}</script>
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+<script>
+window.PlotlyConfig = {MathJaxConfig: 'local'};
+if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.MathJax.Hub.Config({SVG: {font: "STIX-Web"}});}
+</script>
+<script type="module">import "https://cdn.plot.ly/plotly-4.1.1.min"</script>
+
+
+
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Aller au contenu principal</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site web">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Cacao</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Basculer la navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Accueil</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./marche.html"> 
+<span class="menu-text">Marché du jour</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-données" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Données</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-données">    
+        <li>
+    <a class="dropdown-item" href="./donnees.html">
+ <span class="dropdown-text">Vue d’ensemble et familles</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./dictionnaire.html">
+ <span class="dropdown-text">Dictionnaire des 328 variables</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./impact.html">
+ <span class="dropdown-text">Météo et production</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-résultats" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Résultats</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-résultats">    
+        <li>
+    <a class="dropdown-item" href="./resultats.html">
+ <span class="dropdown-text">Modèle face au benchmark</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./familles.html">
+ <span class="dropdown-text">Familles de facteurs</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./exploratoire.html">
+ <span class="dropdown-text">Pistes exploratoires</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./strategies.html">
+ <span class="dropdown-text">Stratégies et courbe des futures</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="./methode.html"> 
+<span class="menu-text">Méthode et limites</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://lantoniol-cell.github.io/cacao/en/"> 
+<span class="menu-text">English</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Recherche"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Sur cette page</h2>
+   
+  <ul>
+  <li><a href="#comment-on-teste" id="toc-comment-on-teste" class="nav-link active" data-scroll-target="#comment-on-teste">Comment on teste</a></li>
+  <li><a href="#résultat-aucune-stratégie-ne-bat-lachat-permanent" id="toc-résultat-aucune-stratégie-ne-bat-lachat-permanent" class="nav-link" data-scroll-target="#résultat-aucune-stratégie-ne-bat-lachat-permanent">Résultat : aucune stratégie ne bat l’achat permanent</a></li>
+  <li><a href="#calme-contre-crise-un-seul-épisode-fait-tout-le-résultat" id="toc-calme-contre-crise-un-seul-épisode-fait-tout-le-résultat" class="nav-link" data-scroll-target="#calme-contre-crise-un-seul-épisode-fait-tout-le-résultat">Calme contre crise : un seul épisode fait tout le résultat</a></li>
+  <li><a href="#la-courbe-des-futures-prévoit-elle-le-prix" id="toc-la-courbe-des-futures-prévoit-elle-le-prix" class="nav-link" data-scroll-target="#la-courbe-des-futures-prévoit-elle-le-prix">La courbe des futures prévoit-elle le prix ?</a></li>
+  <li><a href="#ce-quon-en-retient" id="toc-ce-quon-en-retient" class="nav-link" data-scroll-target="#ce-quon-en-retient">Ce qu’on en retient</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Stratégies et courbe des futures</h1>
+<p class="subtitle lead">Peut-on tirer parti des contrats à terme de cacao ? Tests sur données Bloomberg, 2006-2026</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Ce que montre cette page
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Les prix des contrats à terme viennent de Bloomberg. Ces données sont sous licence : <strong>seuls des résultats calculés sont publiés ici</strong>, jamais les prix eux-mêmes. Toutes les règles (stratégies, coûts, critères de validation) ont été écrites dans le protocole <strong>avant le premier calcul</strong> (points 15 à 18, page <a href="./methode.html">Méthode</a>). Ce sont des résultats de modèles sur le passé, <strong>pas des conseils d’investissement</strong>.</p>
+</div>
+</div>
+<div id="c60d1203" class="cell" data-execution_count="1">
+<div class="cell-output cell-output-display" data-execution_count="1">
+<div style="display:flex;flex-wrap:wrap;gap:10px;margin:0.5rem 0 1.2rem"><div style="flex:1 1 150px;border:1px solid #e1e0d9;border-radius:8px;padding:12px 14px;background:#fcfcfb"><div style="font-size:1.7rem;font-weight:600;color:#0b0b0b;line-height:1.1">116</div><div style="font-size:0.85rem;color:#52514e;margin-top:4px">combinaisons testées</div></div><div style="flex:1 1 150px;border:1px solid #e1e0d9;border-radius:8px;padding:12px 14px;background:#fcfcfb"><div style="font-size:1.7rem;font-weight:600;color:#0b0b0b;line-height:1.1">0</div><div style="font-size:0.85rem;color:#52514e;margin-top:4px">stratégie validée</div></div><div style="flex:1 1 150px;border:1px solid #e1e0d9;border-radius:8px;padding:12px 14px;background:#fcfcfb"><div style="font-size:1.7rem;font-weight:600;color:#0b0b0b;line-height:1.1">0</div><div style="font-size:0.85rem;color:#52514e;margin-top:4px">combinaisons au-dessus de l'achat permanent</div></div><div style="flex:1 1 150px;border:1px solid #e1e0d9;border-radius:8px;padding:12px 14px;background:#fcfcfb"><div style="font-size:1.7rem;font-weight:600;color:#0b0b0b;line-height:1.1">0,32 / 0,45</div><div style="font-size:0.85rem;color:#52514e;margin-top:4px">Sharpe de l'achat permanent, New York / Londres</div></div></div>
+</div>
+</div>
+<section id="comment-on-teste" class="level2">
+<h2 class="anchored" data-anchor-id="comment-on-teste">Comment on teste</h2>
+<ul>
+<li><strong>Une série qu’on peut vraiment détenir.</strong> On suit un contrat précis et on passe au suivant 10 séances avant son premier jour de notification (ou son dernier jour de cotation, s’il vient avant). Ça évite les faux sauts de prix du contrat « de tête » au moment des échéances.</li>
+<li><strong>Référence : l’achat permanent (R1).</strong> On reste acheteur tout le temps, avec la même règle de taille que les stratégies.</li>
+<li><strong>Stratégies testées :</strong>
+<ul>
+<li><strong>tendance</strong> sur 20, 60, 120 et 250 séances, et leur moyenne (TC) : on achète si le prix a monté sur la période, on vend sinon ;</li>
+<li><strong>carry</strong> (C1) : on achète quand le contrat proche est plus cher que le suivant (backwardation), on vend sinon ;</li>
+<li>la combinaison des deux (TC+C1) ;</li>
+<li><strong>écart Londres – New York</strong> (L-NY) : on parie sur le retour à la normale quand l’écart entre les deux marchés s’éloigne beaucoup de sa moyenne.</li>
+</ul></li>
+<li><strong>Variantes :</strong> New York et Londres, deux règles de taille (volatilité prévue par le HAR ou volatilité passée sur 60 séances), avec ou sans stop, coûts normaux ou doublés. Exécution le lendemain du signal.</li>
+<li><strong>Pour être validée</strong>, une stratégie doit remplir 5 conditions : battre R1 avec un intervalle de confiance à 99 % et après correction pour tests multiples, gagner en période calme comme en crise, rester positive avec des coûts doublés, marcher dans le même sens à New York et à Londres, et perdre moins que R1 dans son pire moment.</li>
+</ul>
+</section>
+<section id="résultat-aucune-stratégie-ne-bat-lachat-permanent" class="level2">
+<h2 class="anchored" data-anchor-id="résultat-aucune-stratégie-ne-bat-lachat-permanent">Résultat : aucune stratégie ne bat l’achat permanent</h2>
+<div id="ddf0c4c9" class="cell" data-execution_count="2">
+<details class="code-fold">
+<summary>Voir le code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>lab <span class="op">=</span> {<span class="st">"strategie"</span>: <span class="st">"Stratégie"</span>,</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>       <span class="st">"noms"</span>: {<span class="st">"R1"</span>: <span class="st">"R1 : achat permanent"</span>, <span class="st">"T20"</span>: <span class="st">"Tendance 20 séances"</span>, <span class="st">"T60"</span>: <span class="st">"Tendance 60 séances"</span>,</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>                <span class="st">"T120"</span>: <span class="st">"Tendance 120 séances"</span>, <span class="st">"T250"</span>: <span class="st">"Tendance 250 séances"</span>, <span class="st">"TC"</span>: <span class="st">"Tendance moyenne (TC)"</span>,</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>                <span class="st">"C1"</span>: <span class="st">"Carry (C1)"</span>, <span class="st">"TC+C1"</span>: <span class="st">"Tendance + carry"</span>, <span class="st">"L-NY"</span>: <span class="st">"Écart Londres – New York"</span>},</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>       <span class="st">"colonnes"</span>: {(<span class="st">"ny"</span>, <span class="st">"sans"</span>): <span class="st">"New York"</span>, (<span class="st">"ny"</span>, <span class="st">"avec"</span>): <span class="st">"New York, avec stop"</span>,</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>                    (<span class="st">"ldn"</span>, <span class="st">"sans"</span>): <span class="st">"Londres"</span>, (<span class="st">"ldn"</span>, <span class="st">"avec"</span>): <span class="st">"Londres, avec stop"</span>,</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>                    (<span class="st">"ldn-ny"</span>, <span class="st">"sans"</span>): <span class="st">"Londres – New York"</span>}}</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> strategies_sharpe(lab)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>tableau(t, <span class="dv">2</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="2">
+<table class="dataframe table table-sm table-striped caption-top small">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Stratégie</th>
+<th data-quarto-table-cell-role="th">New York</th>
+<th data-quarto-table-cell-role="th">New York, avec stop</th>
+<th data-quarto-table-cell-role="th">Londres</th>
+<th data-quarto-table-cell-role="th">Londres, avec stop</th>
+<th data-quarto-table-cell-role="th">Londres – New York</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>R1 : achat permanent</td>
+<td>0.32</td>
+<td></td>
+<td>0.45</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Tendance 20 séances</td>
+<td>-0.23</td>
+<td>-0.17</td>
+<td>-0.09</td>
+<td>-0.03</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Tendance 60 séances</td>
+<td>-0.11</td>
+<td>0.00</td>
+<td>-0.14</td>
+<td>-0.24</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Tendance 120 séances</td>
+<td>-0.04</td>
+<td>-0.16</td>
+<td>0.01</td>
+<td>-0.09</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Tendance 250 séances</td>
+<td>-0.24</td>
+<td>-0.28</td>
+<td>0.07</td>
+<td>-0.32</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Tendance moyenne (TC)</td>
+<td>-0.27</td>
+<td>-0.47</td>
+<td>0.02</td>
+<td>-0.31</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Carry (C1)</td>
+<td>-0.09</td>
+<td>0.05</td>
+<td>0.15</td>
+<td>0.19</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Tendance + carry</td>
+<td>-0.20</td>
+<td>-0.06</td>
+<td>0.12</td>
+<td>0.06</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Écart Londres – New York</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>-0.08</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p><em>Ratio de Sharpe net de coûts, 2006-2026, taille fixée par le HAR. Plus haut = mieux. L’écart Londres – New York n’a qu’une colonne : c’est une seule position sur les deux marchés, sans stop.</em></p>
+<ul>
+<li>Aucune des combinaisons n’a un Sharpe supérieur à celui de l’achat permanent, et aucune n’est retenue après correction pour tests multiples.</li>
+<li>La meilleure est le carry à Londres (Sharpe d’environ 0,15 à 0,19), loin derrière l’achat permanent (0,45).</li>
+<li>À New York, presque tout est négatif.</li>
+</ul>
+</section>
+<section id="calme-contre-crise-un-seul-épisode-fait-tout-le-résultat" class="level2">
+<h2 class="anchored" data-anchor-id="calme-contre-crise-un-seul-épisode-fait-tout-le-résultat">Calme contre crise : un seul épisode fait tout le résultat</h2>
+<div id="871b32d5" class="cell" data-execution_count="3">
+<details class="code-fold">
+<summary>Voir le code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>figure_periodes({<span class="st">"marches"</span>: [<span class="st">"New York"</span>, <span class="st">"Londres"</span>], <span class="st">"periodes"</span>: {<span class="st">"calme"</span>: <span class="st">"Calme 2006-2023"</span>, <span class="st">"crise"</span>: <span class="st">"Crise 2024-2026"</span>},</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"titre"</span>: <span class="st">"Sharpe par période, sans stop"</span>})</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div style="height:400px; width:100%;">            <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script><script>if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.MathJax.Hub.Config({SVG: {font: "STIX-Web"}});}</script>                <script>window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-4.1.1.min.js" integrity="sha256-O24V1F27f8pb0glCkelh3cVHLNiHAJ5gCaVtq2aNch8=" crossorigin="anonymous"></script>                <div id="56a112cc-c5e3-4718-9cd4-88f82caff9df" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("56a112cc-c5e3-4718-9cd4-88f82caff9df")) {                    Plotly.newPlot(                        "56a112cc-c5e3-4718-9cd4-88f82caff9df",                        [{"hovertemplate":"%{x} : %{y:.2f}\u003cextra\u003eCalme 2006-2023\u003c\u002fextra\u003e","marker":{"color":"#2a78d6"},"name":"Calme 2006-2023","showlegend":true,"x":["R1","T20","T60","T120","T250","TC","C1","TC+C1"],"y":{"dtype":"f8","bdata":"TslEiUsayT93Q0l4A+bcv9V7xfgrqtW\u002ft+J\u002f9lpu0b8il5AGdyThv1olAw9TBOW\u002fKryLMoMC1b\u002f4t8QqoMvjvw=="},"type":"bar","xaxis":"x","yaxis":"y"},{"hovertemplate":"%{x} : %{y:.2f}\u003cextra\u003eCrise 2024-2026\u003c\u002fextra\u003e","marker":{"color":"#eb6834"},"name":"Crise 2024-2026","showlegend":true,"x":["R1","T20","T60","T120","T250","TC","C1","TC+C1"],"y":{"dtype":"f8","bdata":"5oJhSlru7z8Uz3ZVSwDuP0dvskekPPI\u002fM6OsKbBU8z8rCIoVhOH0P77oA2CuNfo\u002f6h7bRjqs8j+jfasLDDH3Pw=="},"type":"bar","xaxis":"x","yaxis":"y"},{"hovertemplate":"%{x} : %{y:.2f}\u003cextra\u003eCalme 2006-2023\u003c\u002fextra\u003e","marker":{"color":"#2a78d6"},"name":"Calme 2006-2023","showlegend":false,"x":["R1","T20","T60","T120","T250","TC","C1","TC+C1"],"y":{"dtype":"f8","bdata":"oY7wJ50K2D\u002fhPVgriYrWv8YYMm8ufNe\u002fW6d0Fd4zzr8r89wzyj3Dv5DKpjikfdO\u002fUvCInU3Ysr+A\u002fD\u002f4Wd7Hvw=="},"type":"bar","xaxis":"x2","yaxis":"y2"},{"hovertemplate":"%{x} : %{y:.2f}\u003cextra\u003eCrise 2024-2026\u003c\u002fextra\u003e","marker":{"color":"#eb6834"},"name":"Crise 2024-2026","showlegend":false,"x":["R1","T20","T60","T120","T250","TC","C1","TC+C1"],"y":{"dtype":"f8","bdata":"kTGN1q9F6z+embcJVo7zP4Nl4712ye8\u002fJNL1dHHo8z\u002f8Ddi\u002f64TyP+hYFUOIkPg\u002fr\u002fEpCau\u002f8z8FBnYITC\u002f4Pw=="},"type":"bar","xaxis":"x2","yaxis":"y2"}],                        {"template":{"layout":{"colorway":["#2a78d6","#eb6834","#1baf7a","#eda100","#e87ba4","#008300","#6250d6","#e34948"],"font":{"color":"#52514e","family":"system-ui, -apple-system, \"Segoe UI\", sans-serif","size":13},"hoverlabel":{"bgcolor":"white","bordercolor":"#c3c2b7","font":{"color":"#0b0b0b"}},"legend":{"orientation":"h","title":{"text":""},"x":0,"y":1.02,"yanchor":"bottom"},"margin":{"b":50,"l":60,"r":20,"t":100},"paper_bgcolor":"#fcfcfb","plot_bgcolor":"#fcfcfb","separators":", ","title":{"font":{"color":"#0b0b0b","size":16},"x":0,"xanchor":"left","y":0.98,"yanchor":"top"},"xaxis":{"gridcolor":"#e1e0d9","linecolor":"#c3c2b7","tickfont":{"color":"#898781"},"zerolinecolor":"#c3c2b7"},"yaxis":{"gridcolor":"#e1e0d9","linecolor":"#c3c2b7","tickfont":{"color":"#898781"},"zerolinecolor":"#c3c2b7"}}},"xaxis":{"anchor":"y","domain":[0.0,0.47]},"yaxis":{"anchor":"x","domain":[0.0,1.0],"title":{"text":"Sharpe"},"zeroline":true},"xaxis2":{"anchor":"y2","domain":[0.53,1.0]},"yaxis2":{"anchor":"x2","domain":[0.0,1.0],"matches":"y","showticklabels":false},"annotations":[{"font":{"size":16},"showarrow":false,"text":"New York","x":0.235,"xanchor":"center","xref":"paper","y":1.0,"yanchor":"bottom","yref":"paper"},{"font":{"size":16},"showarrow":false,"text":"Londres","x":0.765,"xanchor":"center","xref":"paper","y":1.0,"yanchor":"bottom","yref":"paper"}],"legend":{"orientation":"h","yanchor":"top","y":-0.12,"x":0},"margin":{"t":70,"b":80},"title":{"text":"Sharpe par p\u00e9riode, sans stop"},"barmode":"group","height":400,"bargap":0.25,"bargroupgap":0.08},                        {"responsive": true}                    ).then(function(){
+                            
+var gd = document.getElementById('56a112cc-c5e3-4718-9cd4-88f82caff9df');
+var x = new MutationObserver(function (mutations, observer) {{
+        var display = window.getComputedStyle(gd).display;
+        if (!display || display === 'none') {{
+            console.log([gd, 'removed!']);
+            Plotly.purge(gd);
+            observer.disconnect();
+        }}
+}});
+
+// Listen for the removal of the full notebook cells
+var notebookContainer = gd.closest('#notebook-container');
+if (notebookContainer) {{
+    x.observe(notebookContainer, {childList: true});
+}}
+
+// Listen for the clearing of the current output cell
+var outputEl = gd.closest('.output');
+if (outputEl) {{
+    x.observe(outputEl, {childList: true});
+}}
+
+                        })                };            </script>        </div>
+</div>
+</div>
+<p>De 2006 à 2023, <strong>toutes</strong> les stratégies de tendance et de carry perdent, alors que l’achat permanent gagne. Pendant la crise de 2024-2026, presque toutes gagnent beaucoup, grâce au mouvement exceptionnel du prix. Trois ans de crise ne suffisent pas à rattraper dix-huit ans de pertes : une stratégie qui ne marche que pendant un épisode unique n’est pas une règle fiable.</p>
+</section>
+<section id="la-courbe-des-futures-prévoit-elle-le-prix" class="level2">
+<h2 class="anchored" data-anchor-id="la-courbe-des-futures-prévoit-elle-le-prix">La courbe des futures prévoit-elle le prix ?</h2>
+<p>Le prix coté aujourd’hui pour une échéance future pourrait servir de prévision : quand les contrats lointains sont plus chers (contango), la courbe « annonce » une hausse ; quand ils sont moins chers (backwardation), une baisse. On compare cette prévision à la marche aléatoire (« le prix ne bouge pas ») sur 2010-2026.</p>
+<div id="aa61a5b9" class="cell" data-execution_count="4">
+<details class="code-fold">
+<summary>Voir le code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>courbe <span class="op">=</span> courbe_tableau({<span class="st">"marche"</span>: <span class="st">"Marché"</span>, <span class="st">"horizon"</span>: <span class="st">"Horizon (séances)"</span>, <span class="st">"ratio"</span>: <span class="st">"Erreur courbe / marche aléatoire"</span>,</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>                         <span class="st">"ic"</span>: <span class="st">"IC 99 </span><span class="sc">% d</span><span class="st">e l'écart d'erreur"</span>, <span class="st">"biais"</span>: <span class="st">"Biais moyen (%)"</span>, <span class="st">"sens"</span>: <span class="st">"Sens justes (%)"</span>,</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>                         <span class="st">"meilleure"</span>: <span class="st">"Courbe meilleure ?"</span>, <span class="st">"oui"</span>: <span class="st">"Oui"</span>, <span class="st">"non"</span>: <span class="st">"Non"</span>,</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>                         <span class="st">"noms_marches"</span>: {<span class="st">"ny"</span>: <span class="st">"New York"</span>, <span class="st">"ldn"</span>: <span class="st">"Londres"</span>}})</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>tableau(courbe, <span class="dv">4</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="4">
+<table class="dataframe table table-sm table-striped caption-top small">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Marché</th>
+<th data-quarto-table-cell-role="th">Horizon (séances)</th>
+<th data-quarto-table-cell-role="th">Erreur courbe / marche aléatoire</th>
+<th data-quarto-table-cell-role="th">IC 99 % de l'écart d'erreur</th>
+<th data-quarto-table-cell-role="th">Biais moyen (%)</th>
+<th data-quarto-table-cell-role="th">Sens justes (%)</th>
+<th data-quarto-table-cell-role="th">Courbe meilleure ?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>New York</td>
+<td>1</td>
+<td>0.963</td>
+<td>[-0.0021 ; -0.0002]</td>
+<td>0.0</td>
+<td>74.0</td>
+<td>Oui</td>
+</tr>
+<tr class="even">
+<td>New York</td>
+<td>5</td>
+<td>0.972</td>
+<td>[-0.0038 ; +0.0004]</td>
+<td>0.1</td>
+<td>62.0</td>
+<td>Non</td>
+</tr>
+<tr class="odd">
+<td>New York</td>
+<td>20</td>
+<td>0.985</td>
+<td>[-0.0063 ; +0.0028]</td>
+<td>0.5</td>
+<td>62.0</td>
+<td>Non</td>
+</tr>
+<tr class="even">
+<td>New York</td>
+<td>60</td>
+<td>1.004</td>
+<td>[-0.0074 ; +0.0104]</td>
+<td>1.2</td>
+<td>58.0</td>
+<td>Non</td>
+</tr>
+<tr class="odd">
+<td>New York</td>
+<td>120</td>
+<td>1.001</td>
+<td>[-0.0171 ; +0.0251]</td>
+<td>2.7</td>
+<td>59.0</td>
+<td>Non</td>
+</tr>
+<tr class="even">
+<td>Londres</td>
+<td>1</td>
+<td>0.969</td>
+<td>[-0.0012 ; -0.0002]</td>
+<td>0.0</td>
+<td>81.0</td>
+<td>Oui</td>
+</tr>
+<tr class="odd">
+<td>Londres</td>
+<td>5</td>
+<td>0.976</td>
+<td>[-0.0024 ; +0.0001]</td>
+<td>0.0</td>
+<td>66.0</td>
+<td>Non</td>
+</tr>
+<tr class="even">
+<td>Londres</td>
+<td>20</td>
+<td>0.979</td>
+<td>[-0.0051 ; +0.0012]</td>
+<td>0.3</td>
+<td>63.0</td>
+<td>Non</td>
+</tr>
+<tr class="odd">
+<td>Londres</td>
+<td>60</td>
+<td>0.991</td>
+<td>[-0.0141 ; +0.0084]</td>
+<td>1.5</td>
+<td>59.0</td>
+<td>Non</td>
+</tr>
+<tr class="even">
+<td>Londres</td>
+<td>120</td>
+<td>1.020</td>
+<td>[-0.0163 ; +0.0284]</td>
+<td>3.4</td>
+<td>56.0</td>
+<td>Non</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p><em>Un ratio sous 1 veut dire que la courbe se trompe moins que la marche aléatoire. « Courbe meilleure » demande à la fois un intervalle entièrement négatif et le passage de la correction pour tests multiples.</em></p>
+<p>À première vue, la courbe gagne à 1 séance sur les deux marchés. Mais ce gain vient <strong>entièrement des jours d’échéance</strong> :</p>
+<div id="4730e866" class="cell" data-execution_count="5">
+<details class="code-fold">
+<summary>Voir le code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>figure_echeances({<span class="st">"fenetres"</span>: {<span class="st">"avec echeance"</span>: <span class="st">"Une échéance tombe entre t et t+h"</span>, <span class="st">"sans echeance"</span>: <span class="st">"Pas d'échéance"</span>},</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>                  <span class="st">"noms_marches"</span>: {<span class="st">"ny"</span>: <span class="st">"New York"</span>, <span class="st">"ldn"</span>: <span class="st">"Londres"</span>},</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>                  <span class="st">"titre"</span>: <span class="st">"Erreur de la courbe / erreur de la marche aléatoire"</span>, <span class="st">"axe_x"</span>: <span class="st">"Horizon (séances)"</span>,</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>                  <span class="st">"axe_y"</span>: <span class="st">"Ratio (1 = aussi bien)"</span>})</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div style="height:420px; width:100%;">            <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script><script>if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.MathJax.Hub.Config({SVG: {font: "STIX-Web"}});}</script>                <script>window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-4.1.1.min.js" integrity="sha256-O24V1F27f8pb0glCkelh3cVHLNiHAJ5gCaVtq2aNch8=" crossorigin="anonymous"></script>                <div id="e27263d6-05a3-4dc5-b610-de96eee704fe" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("e27263d6-05a3-4dc5-b610-de96eee704fe")) {                    Plotly.newPlot(                        "e27263d6-05a3-4dc5-b610-de96eee704fe",                        [{"hovertemplate":"h = %{x}\u003cbr\u003e%{y:.3f}\u003cextra\u003eUne \u00e9ch\u00e9ance tombe entre t et t+h (New York)\u003c\u002fextra\u003e","line":{"color":"#2a78d6","dash":"solid","width":2},"marker":{"color":"#2a78d6","line":{"color":"#fcfcfb","width":2},"size":10,"symbol":"circle"},"mode":"markers+lines","name":"Une \u00e9ch\u00e9ance tombe entre t et t+h (New York)","x":["1","5","20"],"y":{"dtype":"f8","bdata":"oJHznN4U2j9AOVlXiZ7pP6dVLCivru4\u002f"},"type":"scatter"},{"hovertemplate":"h = %{x}\u003cbr\u003e%{y:.3f}\u003cextra\u003eUne \u00e9ch\u00e9ance tombe entre t et t+h (Londres)\u003c\u002fextra\u003e","line":{"color":"#2a78d6","dash":"dot","width":2},"marker":{"color":"#2a78d6","line":{"color":"#fcfcfb","width":2},"size":10,"symbol":"diamond"},"mode":"markers+lines","name":"Une \u00e9ch\u00e9ance tombe entre t et t+h (Londres)","x":["1","5","20"],"y":{"dtype":"f8","bdata":"\u002fAso0a6K3T9WBygZSRXqP2LIebRBCe4\u002f"},"type":"scatter"},{"hovertemplate":"h = %{x}\u003cbr\u003e%{y:.3f}\u003cextra\u003ePas d'\u00e9ch\u00e9ance (New York)\u003c\u002fextra\u003e","line":{"color":"#eb6834","dash":"solid","width":2},"marker":{"color":"#eb6834","line":{"color":"#fcfcfb","width":2},"size":10,"symbol":"circle"},"mode":"markers+lines","name":"Pas d'\u00e9ch\u00e9ance (New York)","x":["1","5","20"],"y":{"dtype":"f8","bdata":"AAAAAAAA8D8AAAAAAADwPwAAAAAAAPA\u002f"},"type":"scatter"},{"hovertemplate":"h = %{x}\u003cbr\u003e%{y:.3f}\u003cextra\u003ePas d'\u00e9ch\u00e9ance (Londres)\u003c\u002fextra\u003e","line":{"color":"#eb6834","dash":"dot","width":2},"marker":{"color":"#eb6834","line":{"color":"#fcfcfb","width":2},"size":10,"symbol":"diamond"},"mode":"markers+lines","name":"Pas d'\u00e9ch\u00e9ance (Londres)","x":["1","5","20"],"y":{"dtype":"f8","bdata":"AAAAAAAA8D8AAAAAAADwPwAAAAAAAPA\u002f"},"type":"scatter"}],                        {"template":{"layout":{"colorway":["#2a78d6","#eb6834","#1baf7a","#eda100","#e87ba4","#008300","#6250d6","#e34948"],"font":{"color":"#52514e","family":"system-ui, -apple-system, \"Segoe UI\", sans-serif","size":13},"hoverlabel":{"bgcolor":"white","bordercolor":"#c3c2b7","font":{"color":"#0b0b0b"}},"legend":{"orientation":"h","title":{"text":""},"x":0,"y":1.02,"yanchor":"bottom"},"margin":{"b":50,"l":60,"r":20,"t":100},"paper_bgcolor":"#fcfcfb","plot_bgcolor":"#fcfcfb","separators":", ","title":{"font":{"color":"#0b0b0b","size":16},"x":0,"xanchor":"left","y":0.98,"yanchor":"top"},"xaxis":{"gridcolor":"#e1e0d9","linecolor":"#c3c2b7","tickfont":{"color":"#898781"},"zerolinecolor":"#c3c2b7"},"yaxis":{"gridcolor":"#e1e0d9","linecolor":"#c3c2b7","tickfont":{"color":"#898781"},"zerolinecolor":"#c3c2b7"}}},"shapes":[{"line":{"color":"#898781","dash":"dash","width":1},"type":"line","x0":0,"x1":1,"xref":"x domain","y0":1,"y1":1,"yref":"y"}],"xaxis":{"title":{"text":"Horizon (s\u00e9ances)"},"type":"category"},"yaxis":{"title":{"text":"Ratio (1 = aussi bien)"},"range":[0,1.1]},"margin":{"t":60,"b":130},"legend":{"orientation":"h","yanchor":"top","y":-0.22,"x":0},"title":{"text":"Erreur de la courbe \u002f erreur de la marche al\u00e9atoire"},"height":420},                        {"responsive": true}                    ).then(function(){
+                            
+var gd = document.getElementById('e27263d6-05a3-4dc5-b610-de96eee704fe');
+var x = new MutationObserver(function (mutations, observer) {{
+        var display = window.getComputedStyle(gd).display;
+        if (!display || display === 'none') {{
+            console.log([gd, 'removed!']);
+            Plotly.purge(gd);
+            observer.disconnect();
+        }}
+}});
+
+// Listen for the removal of the full notebook cells
+var notebookContainer = gd.closest('#notebook-container');
+if (notebookContainer) {{
+    x.observe(notebookContainer, {childList: true});
+}}
+
+// Listen for the clearing of the current output cell
+var outputEl = gd.closest('.output');
+if (outputEl) {{
+    x.observe(outputEl, {childList: true});
+}}
+
+                        })                };            </script>        </div>
+</div>
+</div>
+<p>Quand aucun contrat n’expire avant la date visée, la courbe prévoit <strong>exactement</strong> comme la marche aléatoire (ratio de 1). Son avantage vient seulement du moment où le prix « de tête » passe d’un contrat au suivant : elle connaît déjà le prix de ce contrat suivant. Elle n’apporte donc <strong>aucune information sur l’évolution d’un prix qu’on peut acheter ou vendre</strong>. Cette décomposition a été faite après les premiers résultats : elle est exploratoire.</p>
+<p>Le biais moyen est positif : à 60 et 120 séances, le prix a fini en moyenne 1 à 3,5 % au-dessus de ce qu’annonçait la courbe. Ce biais existe en période calme comme pendant la crise.</p>
+</section>
+<section id="ce-quon-en-retient" class="level2">
+<h2 class="anchored" data-anchor-id="ce-quon-en-retient">Ce qu’on en retient</h2>
+<p>Les règles de trading connues (tendance, carry, écart entre marchés) et la courbe des futures ne donnent pas d’avantage durable sur le cacao, une fois les coûts et l’incertitude pris en compte. C’est cohérent avec le reste du projet : l’information publique semble déjà dans le prix.</p>
+<p><strong>Limites.</strong> Un seul actif et une seule crise majeure ; les coûts sont estimés (15 dollars à New York, 15 livres à Londres, par contrat et par sens) ; pas de stocks certifiés à Londres ; les règles sont simples, et d’autres règles pourraient faire mieux, mais les tester toutes augmenterait le risque de trouver un résultat par hasard.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script>
+// Bouton de langue : pointe vers la meme page dans la version anglaise (dossier en/).
+(function () {
+  var page = location.pathname.split('/').pop() || 'index.html';
+  document.querySelectorAll('a.nav-link').forEach(function (a) {
+    if (a.textContent.trim() === 'English') { a.href = 'en/' + page + location.hash; a.setAttribute('hreflang', 'en'); }
+  });
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copié");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copié");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Code défilable","output":"Sortie défilable"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Projet individuel, cours de machine learning en finance (emlyon). Analyse menée avec l’aide de Claude Code ; détails dans la page Méthode.</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

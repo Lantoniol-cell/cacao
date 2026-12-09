@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Method and limits – Cocoa: which factors drive the price?</title>
+<title>Method and limits – Cocoa</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -86,7 +86,7 @@ ul.task-list li input[type="checkbox"] {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">Cocoa: which factors drive the price?</span>
+    <span class="navbar-title">Cocoa</span>
     </a>
   </div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
@@ -115,24 +115,35 @@ ul.task-list li input[type="checkbox"] {
     <a class="dropdown-item" href="./dictionnaire.html">
  <span class="dropdown-text">Dictionary of the 328 variables</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="./impact.html">
+ <span class="dropdown-text">Weather and production</span></a>
+  </li>  
     </ul>
   </li>
-  <li class="nav-item">
-    <a class="nav-link" href="./resultats.html"> 
-<span class="menu-text">Results</span></a>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-results" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Results</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-results">    
+        <li>
+    <a class="dropdown-item" href="./resultats.html">
+ <span class="dropdown-text">Model versus benchmark</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./familles.html"> 
-<span class="menu-text">Factor families</span></a>
+        <li>
+    <a class="dropdown-item" href="./familles.html">
+ <span class="dropdown-text">Factor families</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./exploratoire.html"> 
-<span class="menu-text">Exploratory leads</span></a>
+        <li>
+    <a class="dropdown-item" href="./exploratoire.html">
+ <span class="dropdown-text">Exploratory leads</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./impact.html"> 
-<span class="menu-text">Weather and production</span></a>
+        <li>
+    <a class="dropdown-item" href="./strategies.html">
+ <span class="dropdown-text">Strategies and futures curve</span></a>
   </li>  
+    </ul>
+  </li>
   <li class="nav-item">
     <a class="nav-link active" href="./methode.html" aria-current="page"> 
 <span class="menu-text">Method and limits</span></a>
@@ -314,14 +325,15 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>Revised data.</strong> FAOSTAT is taken in its current vintage, not the one known at the time. The 2005-2019 GEFS reforecasts were produced after the fact.</li>
 <li><strong>Imperfect weather sources.</strong> NASA rainfall has a wet bias in 2020-2023, and ERA5 drifts against CHIRPS in West Africa. The GEFS temperature correction inherits the NASA bias.</li>
 <li><strong>Publication lags</strong> partly assumed (FIRMS, ONI, Google Trends).</li>
-<li><strong>Missing data.</strong> No stocks series: ICE certified stocks are paid, or available through Bloomberg. Nothing either on soil poisoning, swollen shoot or illegal gold mining. 2026 fires are missing.</li>
+<li><strong>Missing data.</strong> No usable stocks series: on Bloomberg, New York certified stocks only go back to 2023, and London ones could not be found (ICE sells them separately). Nothing either on soil poisoning, swollen shoot or illegal gold mining. 2026 fires are missing.</li>
 <li><strong>Price only.</strong> The conclusion concerns forecasting price and volatility, not the causal effect of the factors on production.</li>
 </ul>
 </section>
 <section id="extensions" class="level2">
 <h2 class="anchored" data-anchor-id="extensions">Extensions</h2>
 <ul>
-<li>ICE certified stocks, to be exported from Bloomberg.</li>
+<li>ICE certified stocks over a long period (paid source).</li>
+<li>Add futures-curve variables to the forecasting models, with rules written before computation.</li>
 <li>Corrected MapSPAM 2020 weights and ICCO weights.</li>
 <li>Seasonal forecasts instead of 10-day forecasts.</li>
 <li>Finer positioning data and options data for implied volatility.</li>
