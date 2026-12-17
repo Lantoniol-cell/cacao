@@ -68,7 +68,7 @@ def main() -> None:
     if "--sans-rendu" not in sys.argv:
         env = os.environ | {"QUARTO_PYTHON": sys.executable}
         # Le site francais d'abord (il reconstruit docs/), puis la version anglaise dans docs/en/.
-        for dossier, sortie in (("site", "docs/"), ("site_en", "docs/en/")):
+        for dossier, sortie in (("site_v2", "docs/"), ("site_v2_en", "docs/en/")):
             res = subprocess.run([str(QUARTO), "render", str(ROOT / dossier)], env=env, capture_output=True, text=True)
             if res.returncode != 0:
                 raise RuntimeError(f"Rendu Quarto en echec ({dossier}) : " + res.stderr[-500:])

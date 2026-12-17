@@ -1,0 +1,5 @@
+serie,mois,n_lwz,n_bic,rupture,moyenne_avant,moyenne_apres,reperee_fin,retard_mois
+log-volatilite,262,3,5,2012-11,-1.2272951257256837,-1.730354520858141,2014-07,20.0
+log-volatilite,262,3,5,2016-01,-1.730354520858141,-1.309552331184051,2017-09,20.0
+log-volatilite,262,3,5,2024-02,-1.309552331184051,-0.528815214295468,2025-10,20.0
+rendement moyen,262,0,0,,,,,

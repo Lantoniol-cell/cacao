@@ -1,0 +1,131 @@
+---
+title: "Sélection des variables par LASSO"
+subtitle: "Quelles variables survivent, et est-ce plus que du hasard ?"
+---
+
+```{python}
+#| include: false
+import sys
+sys.path.insert(0, '../site_v2')
+import _lib as L
+import _lib2 as V
+L.langue('fr')
+F = L.faits()
+G = V.faits()
+```
+
+Avec 287 variables, une régression classique trouverait toujours des liens, même dans du bruit. Le LASSO ajoute une **pénalité λ** : chaque variable doit « payer » sa place. Plus λ est fort, plus les coefficients tombent à zéro. On choisit λ en testant sur des années postérieures à celles d’entraînement, jamais par un tirage au hasard.
+
+## Combien de variables sont retenues ?
+
+```{python}
+L.montrer(L.fig_nombre())
+```
+
+::: {.legende}
+Sur 287 candidates, dont 273 passent au moins une fois les filtres de qualité. Zéro veut dire que la meilleure prévision trouvée est la simple moyenne du passé.
+:::
+
+Pour le rendement à une séance, le LASSO ne garde **jamais** aucune variable. Quand il en garde à 60 ou 120 séances, leur nombre change fortement d’une année à l’autre. Une relation économique solide devrait être plus constante.
+
+## Le choix de la pénalité
+
+La première courbe montre l’erreur de validation pour chaque λ ; la seconde, l’entrée progressive des variables quand λ baisse. Ces graphiques utilisent tout l’échantillon et servent d’illustration.
+
+::: {.panel-tabset}
+
+### Rendement 20
+
+```{python}
+L.montrer(L.fig_lambda('rendement', 20))
+```
+
+```{python}
+L.montrer(L.fig_chemin('rendement', 20))
+```
+
+### Rendement 60
+
+```{python}
+L.montrer(L.fig_lambda('rendement', 60))
+```
+
+```{python}
+L.montrer(L.fig_chemin('rendement', 60))
+```
+
+### Volatilité 5
+
+```{python}
+L.montrer(L.fig_lambda('volatilite', 5))
+```
+
+```{python}
+L.montrer(L.fig_chemin('volatilite', 5))
+```
+
+### Volatilité 20
+
+```{python}
+L.montrer(L.fig_lambda('volatilite', 20))
+```
+
+```{python}
+L.montrer(L.fig_chemin('volatilite', 20))
+```
+
+:::
+
+## Quelles variables reviennent le plus souvent ?
+
+Le LASSO est relancé pour chaque année de test, de 2010 à 2026. Une variable est **stable** si elle est retenue au moins 80 % du temps. On la compare aussi à un **seuil de bruit** : la même procédure avec une cible décalée dans le temps, qui n’a plus de lien avec les variables. Une barre foncée dépasse ce seuil.
+
+::: {.panel-tabset}
+
+### Rendements (principal)
+
+```{python}
+L.montrer(L.fig_frequence('rendement'))
+```
+
+### Volatilité
+
+```{python}
+L.montrer(L.fig_frequence('volatilite'))
+```
+
+:::
+
+## Et si le LASSO choisissait entre des variables jumelles ?
+
+Être sélectionnée ne veut pas dire être importante. Entre des variables très corrélées, le LASSO en garde souvent une seule, un peu au hasard : chacune peut alors paraître instable alors que le facteur qu’elles partagent ne l’est pas. On refait donc le calcul par **groupe** de variables corrélées à 70 % ou plus. Un groupe compte comme retenu dès qu’un de ses membres l’est.
+
+On change aussi les fenêtres. Les fenêtres **croissantes** gardent tout le passé et se ressemblent donc beaucoup ; les fenêtres **glissantes** de 10 ans se recouvrent moins.
+
+```{python}
+L.tab_groupes()
+```
+
+::: {.legende}
+Pour chaque cible, les trois groupes les plus souvent retenus. Analyse complémentaire, ajoutée après les premiers résultats.
+:::
+
+Le regroupement ne change pas la conclusion : pour les rendements, **aucun groupe n’est stable**. Le choix entre variables jumelles n’explique donc pas l’instabilité observée. Les taux courts et l’action Lindt reviennent même moins souvent avec des fenêtres glissantes. Pour la volatilité, la volatilité passée du cacao reste stable à 5 séances dans les deux cas.
+
+## Répartition entre familles
+
+Le climat compte 132 variables, la production 9 : comparer des nombres bruts avantagerait le climat. On compare donc la **part des variables retenues** dans chaque famille.
+
+```{python}
+L.montrer(L.fig_familles())
+```
+
+::: {.legende}
+Un point brun à gauche du point gris signifie que la famille est retenue moins souvent que si la cible était du bruit.
+:::
+
+## Comparaison complète avec le bruit
+
+```{python}
+L.tab_bruit()
+```

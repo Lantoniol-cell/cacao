@@ -479,3 +479,229 @@ Ces précisions ne changent aucun paramètre du point 15 (fenêtres, seuils, cib
 - La courbe n'est dite meilleure que la marche aléatoire que si les deux critères sont remplis.
 
 **Ce que ce point ne fait pas.** Il n'ajoute pas les variables de la courbe aux modèles de la phase 2. Ce serait une autre expérience, avec ses propres règles écrites avant calcul.
+
+## 19. Refonte : LASSO puis régression linéaire — règles écrites le 2026-12-17, avant le premier calcul
+
+Demandée par l'utilisatrice le 2026-12-17. Cette méthode **remplace** le Gradient Boosting dans la présentation principale. Les points 1 à 18 et leurs résultats restent intacts, comme historique. La refonte est décidée **après** avoir vu les résultats précédents (aucun signal pour les rendements, volatilité prévisible par son passé) : elle n'est donc pas une confirmation indépendante.
+
+**Question.** Quels facteurs économiques, financiers, climatiques, géopolitiques et agricoles expliquent le prix du cacao et aident à le prévoir ?
+
+**Trois objectifs, jamais mélangés.**
+- A. Rendement logarithmique futur de CC=F à 1, 5, 20, 60 et 120 séances : LASSO puis OLS.
+- B. Sens (hausse ou non) aux mêmes horizons : régression logistique avec pénalité L1, séparée.
+- C. Volatilité réalisée future à 5, 20, 60 et 120 séances, en logarithme (toujours positive, effets lus en %) : LASSO puis OLS.
+
+Soit 14 modèles prédictifs. En complément, D : une analyse **contemporaine**, descriptive (voir plus bas).
+
+**Variables candidates.**
+- Le dataset compte 328 colonnes : 251 explicatives, 19 cibles, 8 contrôles et 50 séries de robustesse (40 prévisions GEFS, 10 pluies NASA). Seules les 251 colonnes explicatives sont candidates. Les GEFS restent dehors : reconstituées après coup pour 2005-2019, elles n'étaient pas réellement disponibles.
+- Ces 251 colonnes donnent 287 variables candidates après transformation (plusieurs fenêtres pour les prix).
+- Transformations fixes, identiques pour tous les horizons, calculées sur le passé : variations sur 20 et 60 séances pour les marchés ; anomalies saisonnières à 30 jours pour la NASA et les incendies ; variations sur 21 et 63 séances pour les prix mensuels ; variation annuelle pour FAOSTAT ; niveau et variation sur 20 séances pour la CFTC ; rendements (1, 5, 20, 60, 120) et volatilités (5, 20, 60) passés du cacao.
+- Une variable entre dans un pli si au moins 70 % de ses valeurs sont présentes dans l'entraînement et si elle n'est pas constante.
+
+**Prétraitement, appris sur l'entraînement seul, à chaque découpe (interne comprise).** Bornes aux centiles 0,5 et 99,5 ; médiane pour les manquants ; centrage-réduction ; parmi deux variables corrélées à plus de 0,95 en valeur absolue, la première dans l'ordre fixe des colonnes est gardée.
+
+**LASSO.** Grille de 60 valeurs de lambda, de lambda max à lambda max/100. Lambda choisi par validation chronologique interne : 5 découpes à fenêtre croissante, écart de h séances, erreur quadratique minimale.
+
+**OLS après LASSO.** Moindres carrés sur les variables retenues, dans les mêmes unités réduites : un coefficient est l'effet d'un écart-type. **C'est le modèle principal** ; le LASSO seul est aussi rapporté. Si rien n'est retenu, la prévision est la moyenne de l'entraînement.
+
+**Validation externe.** Une année de test à la fois, fenêtre croissante, écart de h séances.
+- Développement : 2010-2021.
+- **Période finale : 2022 au 2026-11-03.** Elle n'est lue qu'une fois, avec ces règles. Elle n'est pas vierge au sens strict, car les modèles précédents y ont déjà été évalués.
+
+**Benchmarks.**
+- A : marche aléatoire (rendement nul) et moyenne historique.
+- B : fréquence historique des hausses.
+- C : moyenne historique, volatilité passée sur h séances, et HAR (OLS sur les volatilités à 5, 20 et 60 séances).
+
+**Mesures.** A et C : RMSE (principale), MAE, R² hors échantillon face à chaque benchmark. B : perte logarithmique (principale), AUC, exactitude équilibrée.
+
+**Critère de réussite.** Sur la période finale, battre **tous** ses benchmarks : valeur p unilatérale par bootstrap de blocs de max(20, h) séances, 2 000 tirages, graine 42 ; on garde la plus grande valeur p parmi les benchmarks. Correction de Holm à 5 % sur les 14 modèles. Il faut aussi un gain positif en développement. Sinon, le modèle n'est pas dit performant.
+
+**Stabilité.** Fréquence de sélection et constance du signe sur les plis où la variable est candidate (17 au plus, 8 au moins pour être jugée) : les séries qui commencent plus tard ne sont ainsi ni avantagées ni exclues d'office. **Seuil de bruit** : même procédure avec la cible décalée circulairement (50 décalages aléatoires d'au moins 504 séances), ce qui garde l'autocorrélation mais casse le lien. Le seuil d'une variable est le 95e centile de sa fréquence placebo.
+
+**Inférence.**
+- Exploratoire : OLS sur tout l'échantillon après sélection sur ce même échantillon, erreurs de Newey-West (h retards, 5 au moins). Ces valeurs p sont **trop optimistes** et présentées comme telles.
+- Valide après sélection : sélection jusqu'à fin 2015, écart de h séances, puis OLS sur 2016-2026. Student à (n/h − k − 1) degrés de liberté, n/h étant le nombre de fenêtres indépendantes ; s'il y a moins de 10 degrés de liberté, la valeur p n'est pas donnée. Benjamini-Hochberg à 5 % par modèle.
+
+**Résultat « robuste » pour une variable** si les quatre conditions sont remplies : fréquence ≥ 80 % ; fréquence au-dessus de son seuil de bruit ; même signe dans au moins 90 % des sélections ; significative en inférence valide après correction. Sinon « exploratoire ».
+
+**Familles.** Comparaison par **taux de sélection par variable candidate**, pas par nombre brut, car le climat compte bien plus de variables que les autres.
+
+**D. Analyse contemporaine (explication, pas prévision).** Rendement du cacao sur 20 séances, observations sans chevauchement, expliqué par les variations des facteurs sur la même période. Le passé du cacao est exclu des variables. Même LASSO puis OLS, même inférence par découpage. Une association contemporaine n'est ni une prévision ni une cause ; les positions CFTC réagissent elles-mêmes au prix.
+
+**Robustesse, A et C.** (1) lambda à un écart-type du minimum ; (2) fenêtre glissante de 10 ans ; (3) rendements réellement négociables (Bloomberg, point 16) comme cible ; (4) sans le passé du cacao parmi les candidates. Présentées à côté du résultat principal, sans jamais le remplacer.
+
+**Interdits.** Aucun réglage ne change après lecture des résultats. Une erreur de code est corrigée et signalée dans le carnet. Un résultat négatif est publié tel quel.
+
+## 20. Stabilité par groupe de variables corrélées — règles écrites le 2026-12-17, après les résultats du point 19, avant ce calcul
+
+Demandé par l'utilisatrice : entre des variables corrélées, le LASSO peut en choisir une plutôt qu'une autre de façon arbitraire. La fréquence par variable du point 19 peut alors sous-estimer un facteur partagé entre plusieurs variables proches. De plus, les 17 fenêtres croissantes du point 19 se recouvrent beaucoup, ce qui peut surestimer la stabilité. Analyse **complémentaire et exploratoire** : elle ne change ni les modèles, ni les décisions, ni la définition de « robuste » du point 19.
+
+- **Groupes.** Classification hiérarchique à lien complet sur 1 − |corrélation| entre variables candidates, sans utiliser aucune cible. Seuil principal : |corrélation| ≥ 0,7 entre tous les membres d'un groupe. Sensibilité : 0,5.
+- **Fréquence d'un groupe.** Part des années de test où au moins un membre est retenu, parmi les années où au moins un membre est candidat (8 au moins).
+- **Deux jeux de fenêtres.** Croissantes (point 19) et glissantes de 10 ans (2 520 séances), qui se recouvrent moins.
+- **Seuil de bruit.** Mêmes 50 décalages circulaires de la cible qu'au point 19, 95e centile de la fréquence du groupe. Un grand groupe a plus de chances d'être retenu par hasard : ce seuil en tient compte.
+- **Groupe stable** : fréquence ≥ 80 % et au-dessus du seuil de bruit, dans les deux jeux de fenêtres.
+- **Cibles.** Rendements (1, 5, 20, 60, 120) et volatilité (5, 20, 60, 120), séparément.
+
+**Test de puissance (ajouté le même jour, après un premier essai de 20 tirages sur une seule variable).** But : savoir quelle taille de signal le moteur peut détecter. Les vraies variables sont gardées ; seule la cible est **simulée** : un effet linéaire connu d'une variable tirée au hasard, plus un bruit à moyenne mobile de h séances, qui imite le chevauchement des cibles. R² vrai de 1, 2, 5, 10 et 20 %, horizons 5, 20 et 60, 200 tirages, graine 42, entraînement jusqu'à fin 2021 et test sur 2022-2026. Mesures : part des tirages où la variable (ou un membre de son groupe à 0,7) est retenue, et part où l'erreur est plus faible que celle de la moyenne historique. Ces cibles simulées ne servent qu'à tester la méthode et ne sont jamais présentées comme des données du cacao.
+
+## 21. Feuille de route V2, phase 1 : règles sur les données — écrites le 2026-12-17, avant tout modèle V2
+
+L'audit (`rapports_v2/phase_1_audit_donnees.md`) ne calcule aucune prévision. Les règles ci-dessous s'appliquent aux phases suivantes. Les résultats des points 10 à 20 restent tels quels et servent de base de comparaison.
+
+- **Deux dates par valeur** : jour observé et jour de publication (`src/cacao/pit.py`). Une séance ne voit que ce qui a été publié strictement avant elle, dans l'édition connue ce jour-là.
+- **CFTC** : publication le 3e jour ouvré fédéral après le rapport, sauf les retards officiels listés dans `config/cftc_publications_retardees.csv`. Quand la CFTC n'a donné qu'une semaine, la fin de cette semaine est retenue. Le dataset de référence garde l'ancien délai (mardi + 3 jours) et n'est pas réécrit.
+- **ICCO** : seules les valeurs de l'édition publiée sont utilisées, à la plus tardive des deux dates (imprimée ou mise en ligne). Les valeurs révisées après coup sont interdites dans une prévision. Les trimestres sans communiqué restent vides.
+- **ECA** : disponible 25 jours après la fin du trimestre (marge prudente). Valeurs actuelles et non premières éditions : à signaler à chaque usage.
+- **Exclus, faute de source vérifiable ou de droit d'usage** : arrivages aux ports, primes physiques, stocks certifiés ICE, broyages d'Asie et d'Amérique du Nord. Ils n'entreront que si un fichier daté et utilisable est trouvé.
+- **Contrat** : CC=F reste la cible principale, pour rester comparable à la base LASSO + OLS. Chaque résultat V2 sur les rendements est aussi donné sur la série négociable. La série ajustée par différence n'est jamais utilisée pour des rendements.
+- **Données vraiment neuves** : la période 2022–2026 a déjà été évaluée plusieurs fois et n'est plus un test vierge. Seules les séances postérieures au gel des règles de chaque phase le sont. Les deux seront présentées séparément.
+
+## 22. V2, phase 2 : modèles autorégressifs et de volatilité — règles écrites le 2026-12-17, avant le premier calcul
+
+**Question.** Des modèles simples et classiques font-ils mieux que les benchmarks, et mieux que LASSO + OLS ?
+
+**Ce qui était déjà connu en écrivant ces règles.** Aucun modèle ne bat ses benchmarks au point 19 ; la volatilité passée est informative ; la courbe des futures prévoit surtout les changements d'échéance (point 18). La période 2022-2026 a déjà servi. Cette phase est donc une **comparaison**, pas un test vierge.
+
+**Cibles et validation : identiques au point 19**, pour rester comparables. Rendement logarithmique de CC=F et logarithme de la volatilité réalisée, à 5, 20, 60 et 120 séances. Une année de test à la fois, fenêtre croissante, écart de h séances. Développement 2010-2021, période finale 2022 au 2026-11-03. Prévision directe à chaque horizon.
+
+**Rendements.**
+- Benchmarks : marche aléatoire, moyenne historique.
+- **AR** : rendement futur expliqué par les p derniers rendements quotidiens, p parmi 1, 2, 5, 10, 20, choisi par validation chronologique interne (5 découpes, écart de h).
+- **ARX** : mêmes retards, plus trois variables fixées d'avance : pente de la courbe, log(contrat 3 / contrat 1) ; position nette des fonds (CFTC, calendrier corrigé du point 21) ; variation du dollar sur 20 séances.
+
+**Volatilité.**
+- Benchmarks : moyenne historique, volatilité passée sur h séances, HAR actuel (point 19), gardé tel quel.
+- **HAR-RV** : OLS sur le logarithme de la volatilité de Parkinson moyenne sur 1, 5 et 22 séances. Elle vient des plus hauts et plus bas du deuxième contrat (Bloomberg), moins touché par l'échéance. Ceux de Yahoo sont écartés : la clôture sort de leur fourchette dans 11 % des séances.
+- **HAR-RV-X** : HAR-RV, plus trois variables fixées d'avance : log de la volatilité implicite à 30 jours ; pente de la courbe ; rendement sur 20 séances. Une valeur manquante est remplacée par la dernière connue, 10 séances au plus ; au-delà, la prévision du HAR-RV est utilisée.
+- **GARCH(1,1)** et **EGARCH(1,1,1)**, rendements quotidiens, loi de Student, moyenne constante, paramètres estimés sur l'entraînement seul puis filtrés jour par jour. Variance moyenne prévue sur h séances ; pour l'EGARCH, espérance du logarithme de la variance, calculée exactement. Une constante, apprise sur l'entraînement, corrige le biais, car la cible est un logarithme.
+
+**Critère de réussite, inchangé.** Battre tous les benchmarks sur la période finale : plus grande valeur p unilatérale par bootstrap de blocs de max(20, h) séances, 2 000 tirages, graine 42 ; Holm à 5 % sur les **24 modèles** de cette phase (8 de rendement, 16 de volatilité) ; gain positif en développement.
+
+**Compléments, sans effet sur la décision.**
+- Test de Diebold-Mariano (correction de Harvey, Leybourne et Newbold, h − 1 retards) face au benchmark à l'erreur finale la plus faible.
+- Model Confidence Set à 90 % sur la période finale, avec LASSO + OLS et tous les benchmarks.
+- MAE ; pour les rendements, part des signes justes, comparée à celle de « toujours en hausse ».
+- Intervalles à 80 % et 95 % : quantiles des erreurs hors échantillon des années précédentes, connues à la date de prévision (3 ans au moins). Couverture mesurée.
+- Période calme (2010-2023) et crise (2024-2026), découpage descriptif fait après coup.
+
+**Robustesse.** Mêmes modèles sur la série négociable (point 16), cible et retards compris.
+
+**Interdits.** Aucun réglage, variable ou retard ajouté après lecture des résultats. Elastic Net, GAM et modèles à régimes relèvent des phases suivantes. Un résultat négatif est publié tel quel.
+
+## 23. V2, phase 3 : régimes de marché et ruptures — règles écrites le 2026-12-17, avant le premier calcul
+
+**Questions.** (1) Le marché du cacao a-t-il des régimes distincts ? (2) Les reconnaît-on en temps réel, ou seulement après coup ? (3) Aident-ils à prévoir ?
+
+**Ce qui était déjà connu en écrivant ces règles.** La volatilité est bien plus haute depuis 2024. En phase 2, le HAR-RV-X bat le HAR surtout en crise et perd en période calme. Le modèle « mélange » ci-dessous vient de cette observation, faite sur la période finale : son résultat ne sera pas une confirmation indépendante.
+
+**Modèle de régime.** Rendements quotidiens de CC=F, moyenne commune, une volatilité par régime, loi de Student commune, chaîne de Markov. Maximum de vraisemblance avec plusieurs départs fixes. Régimes rangés par volatilité croissante.
+- **Deux ou trois régimes ?** Trois seulement si, sur 2010-2021, le modèle à trois fait mieux sur **deux** critères : BIC sur les données jusqu'à fin 2021, et log-vraisemblance prédictive à une séance, hors échantillon. La période finale ne sert pas à ce choix.
+- **Temps réel** : paramètres réestimés au début de chaque année sur le passé seul, puis probabilité **filtrée**, qui n'utilise que les séances jusqu'à t. Régime agité : probabilité du régime le plus volatil au-dessus de 50 %.
+- **Après coup** : paramètres de tout l'échantillon et probabilité lissée. Montré seulement pour mesurer ce que le temps réel manque. Jamais utilisé dans une prévision.
+- Mesures : part des séances agitées, nombre et durée des épisodes, accord entre temps réel et après coup, retard de détection des épisodes agités d'au moins 20 séances.
+- **Classement simple de comparaison** : règle du point 11 C (volatilité à 60 séances au-dessus du 80e centile de son passé strict).
+
+**Ruptures.** Série mensuelle : logarithme de l'écart-type des rendements quotidiens du mois, et rendement moyen quotidien du mois. Ruptures de moyenne par moindres carrés (Bai et Perron, programmation dynamique), 24 mois au moins par segment, 5 ruptures au plus. Nombre choisi par le critère LWZ, plus sévère ; BIC donné pour information. Puis même calcul chaque mois depuis 2010 avec les données du moment : première date où chaque rupture finale est repérée, à 3 mois près.
+
+**Prévision.** Cibles, plis, périodes, benchmarks et critère identiques au point 22. 16 modèles :
+- Rendements : **MS-AR**, deux régimes, constante et volatilité propres à chaque régime, un coefficient autorégressif commun ; prévision à h séances par les probabilités de transition.
+- Volatilité : **MS-volatilité**, espérance du log de la variance par les probabilités de transition, constante de biais apprise sur l'entraînement, comme pour l'EGARCH.
+- Volatilité : **HAR à régimes**, HAR du point 19 avec des coefficients qui dépendent de la probabilité filtrée d'agitation.
+- Volatilité : **mélange**, HAR pondéré par la probabilité de calme et HAR-RV-X par la probabilité d'agitation.
+
+Pour la prévision, deux régimes dans tous les cas. Probabilités filtrées avec des paramètres appris sur l'entraînement du pli. Holm à 5 % sur les 16 modèles.
+
+**Compléments, sans effet sur la décision.** Erreurs des modèles des phases 2 et 3 selon le régime **connu à la date de prévision** (filtré, pas après coup). Comparaison descriptive aux modèles de la phase 2. Robustesse sur la série négociable.
+
+**Interdits.** Aucun régime défini avec des données futures dans une prévision. Aucun réglage après lecture des résultats. Une probabilité de régime décrit un état de volatilité, pas la cause d'une crise.
+
+## 24. V2, phase 4 : études d'événements — règles écrites le 2026-12-17, avant le premier calcul
+
+**Questions.** (1) Le prix réagit-il nettement autour d'événements datés ? (2) Les publications trimestrielles de l'ICCO portent-elles une information nouvelle ? (3) Que s'est-il passé pendant les quatre épisodes de la feuille de route, et les modèles y ont-ils tenu ?
+
+**Ce qui était déjà connu.** Les articles consultés pour dater les événements décrivent parfois la réaction du prix (2011, 2019, 2023). Beaucoup d'événements sont connus parce que le prix a bougé. Une réaction nette est donc en partie un effet de sélection : elle ne mesure pas l'effet moyen de ce type d'événement.
+
+**A. Événements nommés.** Liste fermée : `config/evenements_v2.csv`, 13 événements testés. Entrent les faits datés à un jour près par une source consultable. Sont exclus, avec leur motif : un mouvement de prix, et une étape formelle annoncée à l'avance. Aucun ajout ni retrait après lecture des résultats.
+- Série : rendements négociables de New York (point 16), sans les sauts d'échéance. Séance 0 : jour de l'événement, ou séance suivante si le marché est fermé ou l'annonce postérieure à la clôture.
+- Réaction : rendement cumulé des séances 0 et +1, moins la moyenne des 250 séances qui finissent à −6, divisé par l'écart-type des 60 séances qui finissent à −6, fois √2.
+- Valeur p : part des dates ordinaires dont la réaction est au moins aussi forte, en valeur absolue. Dates ordinaires : toutes les séances, sauf celles à 5 séances ou moins d'un événement de la liste ou d'une publication ICCO. Holm à 5 % sur les 13.
+- Secondaire, Holm à part : volatilité des séances +2 à +21 rapportée à celle des séances −25 à −6, même méthode.
+- Contexte, sans test : rendement des séances −5 à −1 et 0 à +20. Robustesse : série négociable de Londres.
+
+**B. Publications de l'ICCO.** Éditions lues en phase 1. Date : la plus ancienne entre date imprimée et mise en ligne ; édition écartée si elles diffèrent de plus de 3 jours. Fenêtre 0 à +3, pour couvrir cette incertitude. Deux tests, Holm à 5 % :
+- réaction absolue moyenne, comparée à 10 000 tirages d'autant de dates ordinaires (graine 42) ;
+- corrélation de rang entre la réaction et la révision du solde mondial de la même campagne, en % des broyages ; 10 000 permutations. Signe attendu : négatif. Le test reste bilatéral.
+
+Les broyages européens (ECA) ne sont pas étudiés : leur date dans nos données est un délai prudent, pas une date réelle de publication.
+
+**C. Quatre épisodes**, en années civiles entières pour ne pas choisir de bornes après coup : 2008-2009, 2016-2017, 2020-2021, 2023-2025. Description seulement : rendement, plus forte baisse et plus forte hausse, volatilité, pente de la courbe, position des fonds, solde mondial. Puis erreur des modèles des phases 2 et 3 dans chaque épisode depuis 2010, face aux benchmarks. Aucun test.
+
+**Interprétation.** Coïncidence dans le temps, pas preuve de causalité. Rien ici n'est une prévision : les fenêtres utilisent le futur de l'événement.
+
+## 25. V2, phase 5 : fondamentaux à moyen terme — règles écrites le 2026-12-17, avant le premier calcul
+
+**Questions.** (1) Les fondamentaux connus à la date de prévision aident-ils à prévoir le prix à 3, 6 et 12 mois ? (2) Les révisions de l'ICCO sont-elles prévisibles, et le prix les devance-t-il ?
+
+**Ce qui était déjà connu.** Le prix ne réagit pas nettement aux révisions de l'ICCO (phase 4). La pente de la courbe a servi aux points 18 et 22. Les grands mouvements de 2016-2017 et 2023-2024 vont dans le sens du solde mondial : un lien apparent en fin de période ne sera donc pas une surprise.
+
+**A. Prévision mensuelle.** Une prévision par mois, après la clôture de la dernière séance du mois.
+- Cible : rendement logarithmique cumulé de la série négociable de New York sur 3, 6 et 12 mois. Série choisie parce que les sauts d'échéance s'accumulent à ces horizons. Robustesse : CC=F.
+- Variables, chacune dans sa dernière édition publiée strictement avant la séance, et ignorée si l'édition a plus de 400 jours :
+  - solde mondial de l'ICCO, en % des broyages ;
+  - écart à la valeur : résidu de la régression du log du prix sur le log du ratio stocks/broyages, réestimée chaque mois sur le passé ;
+  - pluie : anomalie CHIRPS sur 6 mois, moyenne de la Côte d'Ivoire et du Ghana ;
+  - ONI (El Niño) ;
+  - pente de la courbe (log du contrat 3 sur le contrat 1), indicateur de rareté.
+- Quatre modèles : régression simple sur le **solde**, sur l'**écart à la valeur**, sur la **pente**, et **combinaison** : moyenne simple des prévisions des cinq régressions à une variable. Pas de modèle à cinq variables : l'échantillon est trop petit.
+- Chaque mois, entraînement sur les mois dont la cible est déjà connue, 36 au moins. Variable manquante : prévision de la moyenne historique.
+- Tests de janvier 2012 à décembre 2021 (développement), puis depuis janvier 2022 (période finale, déjà consultée).
+- Réussite : battre la marche aléatoire et la moyenne historique en période finale (plus grande valeur p, blocs de max(6, h) mois, 2 000 tirages, graine 42), Holm à 5 % sur 12 modèles, gain positif en développement.
+
+**B. Révisions de l'ICCO.** Révisions du solde d'une même campagne, en % des broyages. Deux corrélations de rang, 10 000 permutations, Holm à 5 % : avec la révision précédente de la même campagne ; avec le rendement de la série négociable entre les deux éditions, jusqu'à 5 séances avant la publication. Signe attendu pour le prix : négatif.
+
+**Exclus.** Broyages européens : séries depuis 2016 seulement, en valeurs révisées. FAO : annuel, publié avec plus d'un an de retard. Arrivages, primes et stocks certifiés : pas de source utilisable.
+
+**Limite connue d'avance.** À 12 mois, la période finale contient moins de 4 fenêtres indépendantes. Un échec ne prouvera pas que les fondamentaux sont inutiles ; une réussite serait fragile.
+
+## 26. V2, phase 6 : modèle hybride — règles écrites le 2026-12-17, avant le premier calcul
+
+**Écart assumé à la feuille de route.** Elle réserve l'hybride à des modèles déjà validés séparément. Aucun ne l'est (points 19, 22, 23 et 25). Cette phase est faite à la demande de l'utilisatrice et reste **exploratoire** : même une réussite demanderait une confirmation sur des données nouvelles.
+
+**Question.** Combiner des modèles qui échouent seuls donne-t-il une prévision meilleure que les benchmarks ?
+
+**Ce qui était déjà connu.** Tous les scores individuels en période finale, dont l'avantage du HAR-RV-X en 2023-2025. Pour ne pas s'en servir, aucun modèle n'est choisi ni retiré : tous entrent.
+
+**Membres.** Prévisions hors échantillon déjà enregistrées, sans réestimation. Cibles et horizons du point 22.
+- Rendements : marche aléatoire, moyenne, AR, ARX, LASSO + OLS, MS-AR ; à 60 et 120 séances, aussi la combinaison de fondamentaux à 3 et 6 mois (dernière prévision de fin de mois).
+- Volatilité : moyenne, volatilité passée, HAR, HAR-RV, HAR-RV-X, GARCH, EGARCH, LASSO + OLS, MS-volatilité, HAR à régimes. Le mélange de la phase 3 est exclu : c'est déjà une combinaison.
+
+**Trois hybrides.**
+- **Moyenne simple** des membres.
+- **Erreur inverse** : poids proportionnels à l'inverse de l'erreur quadratique passée.
+- **Poids optimaux** : poids positifs, de somme 1, qui minimisent l'erreur quadratique passée.
+
+Poids recalculés au début de chaque année, sur les seules prévisions dont la cible est entièrement connue, depuis 2010. Un membre entre quand il a au moins 700 prévisions passées. Première année évaluée : 2013.
+
+**Réussite.** Critère du point 22 : développement 2013-2021, période finale depuis 2022, Holm à 5 % sur 24 modèles.
+
+**Compléments, sans effet sur la décision.** Poids par année ; comparaison au meilleur membre, connu seulement après coup ; résultats par épisode du point 24 ; robustesse sur la série négociable. Aucun autre schéma de poids ne sera essayé après lecture des résultats.
+
+**Précision du 2026-12-17, avant tout résultat.** Seuil d'entrée d'un membre abaissé de 700 à 600 prévisions passées : à 120 séances, 700 rendait impossible l'évaluation dès 2013. Le premier lancement s'est arrêté sur ce point sans rien afficher.
+
+## 27. V2, phase 7 : reconstruction du prix et site — règles écrites le 2026-12-17, avant le premier calcul
+
+**Fourchettes de prix.** En phase 2, les intervalles tirés des erreurs passées étaient trop étroits en crise. Le site montre donc des intervalles **liés à la volatilité prévue** :
+- centre : marche aléatoire, aucun modèle de rendement ne l'ayant battue ;
+- échelle : prévision du HAR du point 19 au même horizon, multipliée par √(h/252) ;
+- bornes à 80 % et 95 % : centiles des rendements passés divisés par cette échelle, années de test antérieures seulement, 3 ans au moins.
+
+La couverture mesurée est affichée à côté, avec celle de l'ancienne méthode, quel que soit le résultat. Score d'intervalle de Winkler donné pour comparer. Aucun réglage après lecture.
+
+**Reconstruction du prix.** À chaque horizon (5, 20, 60, 120 séances), quatre éléments distincts : prix observé ; prévision LASSO + OLS hors échantillon ; ajustement du même modèle sur tout l'échantillon, toujours nommé « ajusté après coup, pas une prévision » ; fourchette. À partir de la dernière séance, seules la prévision et la fourchette continuent.
+
+**Données publiées.** Aucune série quotidienne dérivée de Bloomberg : HAR-RV, HAR-RV-X, mélange, hybrides et série négociable n'apparaissent qu'en scores agrégés. Les réactions en rendement de la phase 4 restent hors dépôt ; seuls les scores réduits et les valeurs p sont publiés.
+
+**Mise en ligne.** Aucune sans l'accord explicite de l'utilisatrice, après relecture.

@@ -1,0 +1,49 @@
+---
+title: "Les régimes du marché"
+subtitle: "Marché calme ou agité : peut-on le savoir sur le moment ?"
+---
+
+```{python}
+#| include: false
+import sys
+sys.path.insert(0, '../site_v2')
+import _lib as L
+import _lib2 as V
+L.langue('fr')
+F = L.faits()
+G = V.faits()
+```
+
+Un modèle de Markov suppose que le marché passe d’un état à un autre, chacun avec sa volatilité. Estimé sur toute la période, il en distingue trois : environ `{python} L.nb(G['vols'][0], 0)`, `{python} L.nb(G['vols'][1], 0)` et `{python} L.nb(G['vols'][2], 0)` % de volatilité annuelle.
+
+## Ce qu’on voit sur le moment, et ce qu’on voit après
+
+```{python}
+L.montrer(V.fig_regimes())
+```
+
+::: {.legende}
+En temps réel : modèle estimé sur les années précédentes et prix connus à la date. Après coup : modèle estimé sur toute la période, qui connaît donc la suite. Une séance sur cinq est tracée.
+:::
+
+Après coup, l’histoire est simple : une seule crise, du `{python} G['debut']` au `{python} G['fin']`. Sur le moment, le modèle l’a signalée au bout de `{python} G['retard']` séances. Mais il avait aussi classé comme agitées `{python} L.txt(L.pc(G['fausses'], 0))` des séances entre 2010 et 2023, qui paraissent calmes avec le recul.
+
+Une courbe tracée après coup donne donc une impression trompeuse de netteté.
+
+```{python}
+V.tab_identification()
+```
+
+Une règle simple, fondée sur la volatilité des 60 dernières séances, donne un classement proche. Elle a réagi un peu plus tard à la crise de 2024, au bout de 15 séances.
+
+## Connaître le régime aide-t-il à prévoir la volatilité ?
+
+```{python}
+V.tab_par_regime()
+```
+
+::: {.legende}
+Erreur moyenne (RMSE) sur le logarithme de la volatilité à 20 séances ; la plus faible de chaque colonne est en gras. Le régime est celui connu au moment de la prévision.
+:::
+
+Depuis 2022, le HAR-RV-X, qui ajoute des données intrajournalières et de marché, fait mieux que le HAR. Avant 2022, c’était l’inverse, dans les deux régimes. Aucun des 16 tests de modèles à régimes ne remplit les conditions de réussite.

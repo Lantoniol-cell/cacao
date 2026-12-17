@@ -1,0 +1,49 @@
+---
+title: "Market regimes"
+subtitle: "Calm or turbulent market: can it be known at the time?"
+---
+
+```{python}
+#| include: false
+import sys
+sys.path.insert(0, '../site_v2')
+import _lib as L
+import _lib2 as V
+L.langue('en')
+F = L.faits()
+G = V.faits()
+```
+
+A Markov model assumes that the market moves from one state to another, each with its own volatility. Estimated over the whole period, it finds three: about `{python} L.nb(G['vols'][0], 0)`, `{python} L.nb(G['vols'][1], 0)` and `{python} L.nb(G['vols'][2], 0)`% annual volatility.
+
+## What is seen at the time, and what is seen afterwards
+
+```{python}
+L.montrer(V.fig_regimes())
+```
+
+::: {.legende}
+In real time: model estimated on previous years and prices known at the date. With hindsight: model estimated over the whole period, so it knows what comes next. One session in five is plotted.
+:::
+
+With hindsight, the story is simple: a single crisis, from `{python} G['debut']` to `{python} G['fin']`. At the time, the model flagged it after `{python} G['retard']` sessions. But it had also classed as turbulent `{python} L.txt(L.pc(G['fausses'], 0))` of sessions between 2010 and 2023, which look calm in retrospect.
+
+A curve drawn with hindsight therefore gives a misleading impression of clarity.
+
+```{python}
+V.tab_identification()
+```
+
+A simple rule, based on volatility over the last 60 sessions, gives a similar classification. It reacted slightly later to the 2024 crisis, after 15 sessions.
+
+## Does knowing the regime help forecast volatility?
+
+```{python}
+V.tab_par_regime()
+```
+
+::: {.legende}
+Average error (RMSE) on log volatility over 20 sessions; the lowest in each column is in bold. The regime is the one known when the forecast is made.
+:::
+
+Since 2022, the HAR-RV-X, which adds intraday and market data, does better than the HAR. Before 2022 it was the opposite, in both regimes. None of the 16 tests of regime models meets the success conditions.

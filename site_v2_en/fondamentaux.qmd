@@ -1,0 +1,55 @@
+---
+title: "Fundamental analysis"
+subtitle: "Production, consumption and stocks: what do they say about the price?"
+---
+
+```{python}
+#| include: false
+import sys
+sys.path.insert(0, '../site_v2')
+import _lib as L
+import _lib2 as V
+L.langue('en')
+F = L.faits()
+G = V.faits()
+```
+
+When the world consumes more cocoa than it produces, stocks fall and the price should rise. This logic shows in the major recent episodes, but it did not help with forecasting.
+
+## The world balance
+
+```{python}
+L.montrer(V.fig_soldes())
+```
+
+::: {.legende}
+Source: ICCO bulletins, latest recorded estimate for each season. Blue: surplus. Brown: deficit. The 2008/09 season is missing: no recorded bulletin gives it.
+:::
+
+## Is the price ahead of the statistics?
+
+The ICCO revises its estimates from one edition to the next. Over `{python} G['n_rev']` revisions, the price tended to **rise before** those moving towards a deficit, and fall before the others (rank correlation of `{python} L.txt(L.nb(G['rho'], 2))`, adjusted p of `{python} L.txt(L.pval(G['rho_p']))`). The market seems to learn the state of supply before its official publication.
+
+Two reservations: without the years 2023–2026, the link weakens (−0.27) and is no longer significant (p = 0.11); and a correlation does not say through which channel the information travels.
+
+Around publications, the New York price in fact moves no more than usual. This is consistent with information that is already known, at least in part.
+
+## Can these data forecast the price 3, 6 or 12 months ahead?
+
+Each forecast uses the bulletin actually available at its date, not figures revised since.
+
+```{python}
+V.tab_fondamentaux()
+```
+
+::: {.legende}
+Error gain against the hardest benchmark, since 2022. Negative: the model does worse. Curve slope: gap between near and distant contracts.
+:::
+
+**No fundamental model beats a simple benchmark.** Explaining a crisis by a deficit, once the deficit is known, is not enough to announce it. The period since 2022 also contains fewer than five independent 12-month windows: this test has little power.
+
+## What about the climate?
+
+132 climate variables were submitted to the LASSO. None is kept consistently: see the [interpretation](interpretation.qmd).
+
+Certified exchange stocks, swollen shoot disease and illegal gold mining are not measured in this study.

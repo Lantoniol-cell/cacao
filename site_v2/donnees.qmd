@@ -1,0 +1,55 @@
+---
+title: "Données de marché et variables"
+subtitle: "Le contrat de New York et 251 séries publiques"
+aliases:
+  - dictionnaire.html
+---
+
+```{python}
+#| include: false
+import sys
+sys.path.insert(0, '../site_v2')
+import _lib as L
+import _lib2 as V
+L.langue('fr')
+F = L.faits()
+G = V.faits()
+```
+
+Le jeu de données suit le contrat à terme de cacao de New York (CC=F), séance par séance, du 3 janvier 2005 au 3 novembre 2026. Il compte 328 colonnes, mais **toutes ne sont pas des variables explicatives** : 251 le sont, 19 sont des cibles, 8 des contrôles et 50 des séries de robustesse. Les 251 séries donnent 287 variables candidates, car les prix sont mesurés sur plusieurs fenêtres.
+
+```{python}
+L.montrer(L.fig_prix())
+```
+
+::: {.legende}
+Prix de clôture de CC=F (Yahoo Finance). Période finale en beige.
+:::
+
+## Les huit familles
+
+```{python}
+L.tab_donnees()
+```
+
+::: {.legende}
+Une donnée n’entre dans le modèle qu’après sa date de publication, strictement avant la séance. Certains délais sont des hypothèses prudentes. Seul le passé du cacao lui-même inclut la clôture du jour de la prévision.
+:::
+
+Les analyses ajoutées au LASSO utilisent deux sources de plus : les bulletins de l’Organisation internationale du cacao (ICCO), relevés édition par édition pour connaître les chiffres publiés à chaque date, et des cours Bloomberg sous licence. Ces derniers ne sont pas publiés ici : seuls des résultats agrégés apparaissent.
+
+## Qualité des données
+
+L’audit a vérifié les dates, les doublons, les manquants et l’alignement des cibles. Cinq points comptent pour lire les résultats :
+
+- **Séries tardives.** La pluie ERA5 commence en 2008 et la presse sur le cacao en 2017. Une série n’est utilisée que si 70 % de l’entraînement est couvert : la presse reste donc exclue.
+- **Incendies.** Les données de 2026 manquent.
+- **Variables très proches.** Quand deux variables sont corrélées à plus de 95 %, une seule est gardée. Avec le filtre de couverture, 14 des 287 candidates ne sont jamais testées. La colinéarité restante est mesurée sur la page [Régression](regression.qmd).
+- **Données révisées.** FAOSTAT et l’indice El Niño sont pris dans leur version actuelle, pas celle connue à l’époque.
+- **Changements de contrat.** CC=F passe d’un contrat au suivant : 106 jours de saut portent 9 % de la variance des rendements. Un test avec des prix négociables contrôle cet effet.
+
+## Dictionnaire des séries
+
+```{python}
+L.dictionnaire()
+```

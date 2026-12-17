@@ -1,0 +1,61 @@
+---
+title: "Twenty years of cocoa history"
+subtitle: "Breaks, crises and events, analysed with hindsight"
+---
+
+```{python}
+#| include: false
+import sys
+sys.path.insert(0, '../site_v2')
+import _lib as L
+import _lib2 as V
+L.langue('en')
+F = L.faits()
+G = V.faits()
+```
+
+This page describes the past. It contains no forecast.
+
+## When did volatility change level?
+
+```{python}
+L.montrer(V.fig_ruptures())
+```
+
+::: {.legende}
+Grey: volatility of each month. Brown: average level between two breaks, located by a statistical test (Bai-Perron).
+:::
+
+The same test finds **no break in the average return**. It is the market’s turbulence that changes durably, not its trend.
+
+These dates are known with hindsight: the test needs at least 20 months of later data to find them.
+
+## Four episodes, four stories
+
+```{python}
+V.tab_episodes()
+```
+
+::: {.legende}
+Contract actually held in New York, without jumps caused by contract changes. Balance: production minus consumption for the season shown, ICCO estimate.
+:::
+
+The 2016–2017 fall goes with a world surplus and the 2023–2025 rise with a large deficit. The match is clear, but four episodes are not enough to establish a rule.
+
+## Did major events move the price?
+
+The price move over two sessions, starting with the announcement, is compared with ordinary periods. The list of 13 events was fixed before the computation, and each date links to its source.
+
+```{python}
+V.tab_evenements()
+```
+
+::: {.legende}
+Adjusted p: Holm’s method, because 13 tests run together easily produce a false positive.
+:::
+
+**No reaction is significant after correction.** The strongest follows 30 September 2024, with a fall. This does not mean these decisions changed nothing: they may have been anticipated, or have acted slowly.
+
+## Which factors go along with the price?
+
+Three pages cover the baseline method: [LASSO variable selection](selection.qmd), [linear regression](regression.qmd) and [economic interpretation](interpretation.qmd).

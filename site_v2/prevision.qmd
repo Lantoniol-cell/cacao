@@ -1,0 +1,91 @@
+---
+title: "Laboratoire de prévision"
+subtitle: "Ce que les modèles annonçaient avant, et ce qui s’est passé"
+---
+
+```{python}
+#| include: false
+import sys
+sys.path.insert(0, '../site_v2')
+import _lib as L
+import _lib2 as V
+L.langue('fr')
+F = L.faits()
+G = V.faits()
+```
+
+## Prix prévu et prix observé
+
+Chaque point de la courbe brune a été calculé avec les seules données disponibles à sa date, puis placé au jour qu’il cherchait à prévoir.
+
+::: {.panel-tabset}
+
+### 120 séances
+
+```{python}
+L.montrer(V.fig_trajectoire(120))
+```
+
+### 60 séances
+
+```{python}
+L.montrer(V.fig_trajectoire(60))
+```
+
+### 20 séances
+
+```{python}
+L.montrer(V.fig_trajectoire(20))
+```
+
+### 5 séances
+
+```{python}
+L.montrer(V.fig_trajectoire(5))
+```
+
+:::
+
+::: {.legende}
+Échelle logarithmique. Cliquer sur « Ajusté après coup » dans la légende pour afficher le modèle estimé sur toute la période : il a déjà vu les prix qu’il reproduit, ce n’est pas une prévision. Le trait isolé à droite est la dernière fourchette, encore ouverte à la fin de l’étude.
+:::
+
+**Pourquoi la prévision semble-t-elle suivre le prix ?** Elle part du prix du jour, puis ajoute une variation souvent proche de zéro. La courbe ressemble donc au prix avec du retard. Cette ressemblance n’est pas un succès : à tous les horizons, l’hypothèse « le prix ne bouge pas » fait au moins aussi bien.
+
+## Et ensuite ? Des fourchettes plutôt qu’un chiffre
+
+```{python}
+L.montrer(V.fig_futur())
+```
+
+```{python}
+V.tab_futur()
+```
+
+::: {.legende}
+Calcul figé à la dernière date de l’étude ; il n’est pas mis à jour chaque jour. Dates approximatives, sans les jours fériés. Les fourchettes sont centrées sur le prix du jour et leur largeur suit la volatilité prévue par le HAR. Le prix récent est sur la page [Cours et actualités](marche.qmd).
+:::
+
+Les points LASSO + OLS sont donnés pour mémoire : ce modèle n’a pas battu l’hypothèse d’un prix inchangé.
+
+## Ces fourchettes sont-elles fiables ?
+
+Une fourchette à 80 % devrait contenir le prix 8 fois sur 10. Voici ce qui s’est réellement passé.
+
+```{python}
+V.tab_couverture()
+```
+
+Adapter la largeur à la volatilité améliore nettement le résultat depuis 2022, mais les fourchettes restent **trop étroites**, surtout à long horizon : à 120 séances, celle à 80 % n’a contenu le prix que dans `{python} L.txt(L.pc(G['c80_120'], 0))` des cas. Ces cas se chevauchent beaucoup : à cet horizon, la période ne contient que 9 fenêtres indépendantes.
+
+## La volatilité, plus prévisible que le prix
+
+```{python}
+L.montrer(V.fig_volatilite())
+```
+
+::: {.legende}
+Volatilité annualisée, à la date de la prévision. Le HAR est une régression sur trois volatilités passées (5, 20 et 60 séances).
+:::
+
+Le HAR suit les grands changements de niveau, mais réagit avec retard aux pics soudains. La page [Évaluation](evaluation.qmd) le compare à des modèles plus complexes.

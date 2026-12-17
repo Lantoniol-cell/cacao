@@ -1,0 +1,95 @@
+---
+title: "Methodology"
+subtitle: "How the results are obtained, and their limits"
+aliases:
+  - exploratoire.html
+  - strategies.html
+---
+
+```{python}
+#| include: false
+import sys
+sys.path.insert(0, '../site_v2')
+import _lib as L
+import _lib2 as V
+L.langue('en')
+F = L.faits()
+G = V.faits()
+```
+
+## The principle: no information from the future
+
+A data point is only used after its publication date, actual or cautiously estimated. Models are re-estimated each year on the past alone, then judged on the following year. Automated tests replace future data with wrong values and check that the forecasts do not change.
+
+## Do the LASSO results hold when the method changes?
+
+Error gain against the historical mean (returns) or the HAR (volatility), over 2022–2026. Negative: the model does worse.
+
+```{python}
+L.tab_robustesse()
+```
+
+::: {.legende}
+“Tradable prices”: returns on a contract actually held, without false jumps at contract changes (computed on licensed Bloomberg data; only aggregate results are published). For returns, a 0% gain generally means no variable is kept.
+:::
+
+No variant changes the conclusion.
+
+## How large must a signal be to be detected?
+
+Finding nothing is not enough: the method must also be able to find something. The real variables are kept, but a target containing a known effect is **simulated**, and we check whether the LASSO recovers it. The table gives the share of the 200 trials in which the variable, or one from the same group, is kept.
+
+```{python}
+L.tab_puissance()
+```
+
+::: {.legende}
+Simulated targets, used only to test the method. True R²: share of variance due to the effect introduced.
+:::
+
+At 5 sessions, an effect explaining 5% of the variance is almost always found. At 60 sessions, it is missed about four times out of five. The absence of results therefore rules out a clear single-variable effect in the short term, but **not a weak effect at long horizons**.
+
+## LASSO + OLS specification
+
+| Step | Choice |
+|---|---|
+| Main target | Log return over 1, 5, 20, 60 and 120 sessions (LASSO then OLS) |
+| Complementary targets | Direction at the same horizons (Logistic LASSO); log volatility over 5, 20, 60 and 120 sessions (LASSO then OLS) |
+| Preprocessing | Learned on training data only: bounds at the 0.5 and 99.5 percentiles, median for missing values, standardisation, correlation filter at 0.95 |
+| Choice of λ | 60 values; 5 internal chronological splits; minimum error |
+| Validation | One test year at a time, expanding window; development 2010–2021, final period 2022–2026 |
+| Gap | h sessions between training and test, so that no training target runs into the test period |
+| Benchmarks | Returns: random walk, historical mean. Direction: historical frequency. Volatility: mean, past volatility, HAR |
+| Success | Beat all benchmarks over the final period, Holm p below 5% across 14 models, and a positive gain in development |
+| Uncertainty | Block bootstrap (2,000 draws), Newey-West errors, Benjamini-Hochberg |
+| Noise threshold | 50 circular shifts of the target |
+
+## The other model families
+
+| Family | Models | What it tests |
+|---|---|---|
+| Time series | AR, ARX, HAR-RV, HAR-RV-X, GARCH, EGARCH | Is the past of price and volatility enough? |
+| Regimes | MS-AR, regime volatility and HAR, blend | Is one model per market state needed? |
+| Fundamentals | World balance, stocks, curve slope, average of forecasts | Do supply and demand help from 3 to 12 months? |
+| Hybrids | Simple average, inverse-error weights, optimal weights | Is combining better than choosing? |
+
+The rules for each family were written and dated before its computations. Holm corrections are applied family by family.
+
+## Limits
+
+- **The final period is not fully untouched.** An earlier version of the project, based on decision trees, had already been evaluated on 2010–2026. The LASSO rules were written after those results, but before any LASSO computation.
+- **The final period was used several times.** Each new family was evaluated on 2022–2026, already known. The hybrids, built last from models already judged, are therefore exploratory. Only future data can confirm a model.
+- **One departure from the plan.** For hybrids at 120 sessions, the minimum number of past forecasts was lowered from 700 to 600 before any result, because the planned threshold could not be reached.
+- **Ranges too narrow in a crisis.** Their actual coverage is shown on the [Forecasting](prevision.qmd) page.
+- **Rainfall in 2026.** CHIRPS data show an unusual excess in April 2026, only partly confirmed by the other sources. They are kept as they are.
+- **Few long windows.** At 120 sessions, 2022–2026 only contains 9 independent periods.
+- **Linear models.** A threshold effect, such as an extreme drought, may escape them.
+- **Missing factors.** Certified stocks, swollen shoot disease, prices guaranteed to farmers and illegal gold mining are not measured here.
+- **Forecasting, not causality.** No predictive power does not prove no effect.
+- **This is not investment advice.**
+
+## Reproduce
+
+The full rules are in points 19 to 27 of [`protocole.md`](https://github.com/Lantoniol-cell/cacao/blob/main/protocole.md) (in French). The code is in [`src/cacao/lasso.py`](https://github.com/Lantoniol-cell/cacao/blob/main/src/cacao/lasso.py) and [`scripts/54_lasso_ols.py`](https://github.com/Lantoniol-cell/cacao/blob/main/scripts/54_lasso_ols.py), with automated tests, including one that checks that no variable uses the future. The other families are in scripts 59 to 64. Results are in `outputs/metriques/`, and the random seed is fixed at 42. Earlier analyses remain in the [repository history](https://github.com/Lantoniol-cell/cacao/tree/612c430).
+
+Individual project for the machine learning in finance course (emlyon). The code, computations and writing were done with the help of Claude Code (Anthropic).

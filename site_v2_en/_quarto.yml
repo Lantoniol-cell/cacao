@@ -1,0 +1,67 @@
+# Genere par site_v2/_generer.py : modifier ce script, pas ce fichier.
+project:
+  type: website
+  output-dir: ../docs/en
+  render:
+    - "*.qmd"
+
+lang: en
+
+website:
+  title: "The price of cocoa"
+  search: false
+  navbar:
+    collapse-below: lg
+    left:
+      - href: index.qmd
+        text: Summary
+      - href: donnees.qmd
+        text: Data
+      - text: History
+        menu:
+          - href: historique.qmd
+            text: Episodes and events
+          - href: selection.qmd
+            text: LASSO selection
+          - href: regression.qmd
+            text: Regression
+          - href: interpretation.qmd
+            text: Interpretation
+      - href: regimes.qmd
+        text: Regimes
+      - href: prevision.qmd
+        text: Forecasting
+      - href: fondamentaux.qmd
+        text: Fundamentals
+      - href: evaluation.qmd
+        text: Evaluation
+      - href: methode.qmd
+        text: Method
+    right:
+      - href: https://lantoniol-cell.github.io/cacao/
+        text: "Français"
+        aria-label: "Version française"
+  page-footer:
+    left: "Individual research project, emlyon. Model results, not investment advice."
+    right:
+      - href: marche.qmd
+        text: "Today’s price and news"
+      - href: https://github.com/Lantoniol-cell/cacao
+        text: "GitHub"
+
+format:
+  html:
+    theme: [cosmo, ../site_v2/_theme.scss]
+    toc: true
+    toc-depth: 2
+    echo: false
+    html-math-method: plain
+    fig-responsive: true
+    include-after-body: _langue.html
+
+execute:
+  freeze: auto
+  echo: false
+  warning: false
+
+jupyter: python3

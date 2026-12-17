@@ -1,0 +1,103 @@
+---
+title: "Résultats de la régression linéaire"
+subtitle: "Coefficients, incertitude et prévision hors échantillon"
+---
+
+```{python}
+#| include: false
+import sys
+sys.path.insert(0, '../site_v2')
+import _lib as L
+import _lib2 as V
+L.langue('fr')
+F = L.faits()
+G = V.faits()
+```
+
+Les variables retenues par le LASSO entrent dans une régression linéaire. Un coefficient se lit comme l’effet d’une hausse d’un **écart-type** de la variable, ce qui met toutes les variables sur la même échelle.
+
+## Bien expliquer le passé n’est pas prévoir
+
+À 120 séances, `{python} F['k_in']` variables expliquent `{python} L.txt(L.pc(F['r2_in']))` des rendements **passés**. Sur la période finale, le même procédé donne une erreur quadratique **supérieure** de `{python} L.txt(L.pc(-F['r2_out']))` à celle de la simple moyenne historique. C’est la signature du surapprentissage.
+
+```{python}
+L.montrer(L.fig_r2())
+```
+
+## Les coefficients valides
+
+Choisir les variables et calculer leurs valeurs p sur les mêmes données donne des résultats trop beaux. Ici, les variables sont choisies sur 2005-2015 et leurs effets mesurés sur 2016-2026 : ces valeurs p restent **valides après la sélection**.
+
+```{python}
+c = L.lire("lasso_coefficients")
+L.montrer(L.fig_coefficients(c[(c.inference == "valide") & (c.cible == "rendement")].sort_values(["horizon", "p"]),
+                   "Analyse principale, rendements : quatre variables retenues, une seule significative", "Effet d’un écart-type (rendement log.)"))
+```
+
+Cette seule variable significative, le rendement agricole en République dominicaine, n’est retenue que 3 années sur 17. C’est un bon exemple de ce qu’une valeur p seule peut faire croire.
+
+```{python}
+c = L.lire("lasso_coefficients")
+L.montrer(L.fig_coefficients(c[(c.inference == "valide") & (c.cible == "volatilite")].sort_values(["horizon", "p"]),
+                   "Analyse complémentaire, volatilité : l’effet de la volatilité passée est net à 5, 20 et 60 séances", "Effet d’un écart-type (log de la volatilité)"))
+```
+
+::: {.legende}
+Barres : intervalles à 95 %, erreurs de Newey-West. En brun : p corrigée sous 5 %.
+:::
+
+Une hausse d’un écart-type de la volatilité passée va avec une volatilité à 5 séances plus élevée d’environ `{python} L.txt(L.pc(F['effet_vol']))`. Trois variables météo sont aussi significatives à 60 séances, mais elles restent exploratoires : le LASSO ne les retient pas de façon stable, et l’effet de la température maximale en Équateur change même de signe entre 2005-2015 (colonne LASSO) et 2016-2026 (colonne OLS).
+
+```{python}
+L.tab_coefficients('valide')
+```
+
+::: {.callout-note collapse="true"}
+## Coefficients exploratoires, sur tout l’échantillon
+
+Ces valeurs p sont **trop optimistes**, car les mêmes données ont servi à choisir les variables. À lire comme une description.
+
+```{python}
+L.tab_coefficients('exploratoire')
+```
+:::
+
+## Performance sur la période finale, 2022-2026
+
+### Analyse principale : rendements
+
+Erreur moyenne (RMSE) ; la plus faible est en gras.
+
+```{python}
+L.tab_performance('rendement')
+```
+
+### Analyse complémentaire : volatilité
+
+Erreur sur le logarithme de la volatilité. Le **HAR** est une régression sur trois volatilités passées (5, 20 et 60 séances).
+
+```{python}
+L.tab_performance('volatilite')
+```
+
+Sur cette période, le LASSO bat la moyenne historique, mais pas les modèles fondés sur la seule volatilité passée. En cherchant parmi 287 variables, il ne garde le plus souvent qu’une des trois volatilités utiles.
+
+### Analyse complémentaire : sens du prix
+
+Une régression logistique avec la même pénalité, adaptée à une réponse « hausse ou baisse ». La mesure est la perte logarithmique ; plus elle est basse, mieux c’est.
+
+```{python}
+L.tab_performance('sens')
+```
+
+Le modèle ne retient aucune variable, sauf certaines années à 60 séances, toutes avant 2022. Il revient donc à annoncer la fréquence historique des hausses, d’où des pertes égales.
+
+## Diagnostics
+
+```{python}
+L.tab_diagnostics()
+```
+
+::: {.legende}
+Les cibles se chevauchent d’un jour à l’autre, d’où un Durbin-Watson proche de zéro. Les erreurs de Newey-West en tiennent compte ; les degrés de liberté sont comptés en fenêtres indépendantes. Le R² ajusté, lui, compte toutes les séances : il reste donc optimiste. Un modèle sans variable retenue n’apparaît pas.
+:::

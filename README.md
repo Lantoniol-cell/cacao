@@ -1,25 +1,34 @@
-# Cacao : quels facteurs pèsent sur le prix ?
+# Le prix du cacao : l'expliquer, le prévoir ?
 
-Projet individuel du cours de machine learning en finance (emlyon). Il cherche quelle famille de facteurs apporte le plus d'information pour prévoir le contrat à terme de cacao (CC=F), entre 2005 et 2026 : climat, géopolitique, biodiversité, coûts de production, production et offre, marché et finance, investisseurs et biais, demande et substituts.
+Projet individuel du cours de machine learning en finance (emlyon). Il porte sur le contrat à terme de cacao de New York (CC=F), de 2005 à 2026, et pose deux questions : qu'est-ce qui a accompagné les mouvements passés du prix ? Pouvait-on les prévoir avec les informations publiées à l'époque ?
 
-**Réponse courte :** aucune famille ne bat un modèle sans facteurs, hors échantillon, pour le sens du prix comme pour son ampleur. Seule la volatilité est prévisible, et uniquement par son propre passé (modèle HAR).
+**Réponse courte :** aucun des modèles testés ne prévoit, de façon démontrée, le prix mieux que l'hypothèse « le prix ne bouge pas ». La volatilité est en partie prévisible, surtout à partir de son propre passé.
 
-## Site
+Site : https://lantoniol-cell.github.io/cacao/ (français) et https://lantoniol-cell.github.io/cacao/en/ (anglais).
 
-Le site publié se trouve dans `docs/` (GitHub Pages). Ses sources Quarto sont dans `site/`. On y trouve un tableau de bord « Marché du jour », actualisé chaque soir, les données, les résultats, l'impact des familles, les pistes exploratoires, l'effet de la météo sur la production, ainsi que la méthode et les limites.
+## Méthode
+
+1. Base : sélection de variables par LASSO parmi 287 candidates, puis régression linéaire (OLS).
+2. Comparaison avec des séries temporelles (AR, HAR, GARCH), des modèles à régimes, des fondamentaux de l'offre et de la demande, et des combinaisons.
+3. Chaque prévision porte sur une année que le modèle n'a pas vue. La période finale est 2022-2026.
+4. Réussite : battre tous les benchmarks simples, après correction pour le nombre de tests, et avec un gain déjà positif avant 2022. Résultat : 0 test sur 90.
 
 ## Organisation
 
 | Dossier ou fichier | Contenu |
 |---|---|
-| `protocole.md` | Règles d'analyse fixées avant les résultats, et leurs amendements datés |
-| `scripts/` | Collecte (01 à 32), modèles (30, 33, 37 à 39, 42 à 44), tableau de bord (40) |
-| `src/cacao/` | Fonctions communes : grille, météo, variables, évaluation, marché, indicateurs |
+| `protocole.md` | Règles d'analyse datées, écrites avant les calculs ; points 19 à 27 pour la version actuelle |
+| `scripts/` | Collecte (01 à 32, 57), LASSO + OLS (54 à 56), autres modèles (59 à 63), données du site (64), actualisation quotidienne (40) |
+| `src/cacao/` | Fonctions communes |
 | `tests/` | Tests, dont ceux qui vérifient qu'aucune donnée future n'est utilisée |
 | `outputs/metriques/` | Résultats chiffrés |
-| `config/` | Familles de variables et événements vérifiés |
+| `config/` | Familles de variables, événements et leurs sources |
+| `site_v2/`, `site_v2_en/` | Sources Quarto du site ; les textes sont dans `site_v2/_textes.py` et `site_v2/_textes2.py` |
+| `docs/` | Site publié (GitHub Pages) |
+| `site/`, `site_en/` | Version précédente du site, conservée |
+| `rapports_v2/` | Audit des données et rapport sur les modèles de volatilité |
 
-Les données brutes, environ 8 Go, ne sont pas dans le dépôt. Les scripts de collecte permettent de les reconstruire.
+Les données brutes ne sont pas dans le dépôt. Les données publiques se reconstruisent avec les scripts de collecte. Les cours Bloomberg sont sous licence : seuls des résultats agrégés sont publiés.
 
 ## Reproduire
 
@@ -28,6 +37,6 @@ python -m venv .venv
 .venv/Scripts/python.exe -m pip install -r requirements.txt
 ```
 
-Ensuite, lancer les scripts dans l'ordre de leur numéro, avec `PYTHONPATH=src`.
+Ensuite, lancer les scripts dans l'ordre de leur numéro, avec `PYTHONPATH=src`. Les analyses qui utilisent Bloomberg demandent un accès à ces données.
 
-Analyse menée avec l'aide de Claude Code (Anthropic). L'usage de l'IA est décrit dans la page « Méthode et limites » du site.
+Le code, les calculs et les textes du site ont été réalisés avec l'aide de Claude Code (Anthropic). Ce projet n'est pas un conseil d'investissement.

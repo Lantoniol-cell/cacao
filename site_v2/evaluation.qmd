@@ -1,0 +1,87 @@
+---
+title: "Évaluation des modèles"
+subtitle: "Toutes les comparaisons, y compris les échecs"
+aliases:
+  - resultats.html
+---
+
+```{python}
+#| include: false
+import sys
+sys.path.insert(0, '../site_v2')
+import _lib as L
+import _lib2 as V
+L.langue('fr')
+F = L.faits()
+G = V.faits()
+```
+
+## Le bilan
+
+```{python}
+V.tab_bilan()
+```
+
+::: {.legende}
+Un test est une combinaison de modèle, de cible et d’horizon. Réussite complète : battre tous les benchmarks depuis 2022, avec une p corrigée sous 5 %, et un gain déjà positif avant 2022.
+:::
+
+Les trois conditions répondent à trois pièges : un benchmark trop facile, un succès dû au nombre d’essais, et un modèle qui ne marche que pendant une crise.
+
+## Prévoir le rendement
+
+Gain d’erreur depuis 2022, face au benchmark le plus difficile. Négatif : le modèle fait moins bien.
+
+```{python}
+V.tab_tous('rendement')
+```
+
+## Prévoir la volatilité
+
+```{python}
+V.tab_tous('volatilite')
+```
+
+::: {.legende}
+Bleu : erreur plus faible que le meilleur benchmark. Orangé : erreur plus forte. Couleurs plafonnées à ±40 %.
+:::
+
+Plusieurs modèles de volatilité font mieux que les benchmarks depuis 2022. Pourquoi ne pas les déclarer gagnants ? Voici les six cas les plus proches de la réussite.
+
+```{python}
+V.tab_dev_final()
+```
+
+Aucun ne passe sous 5 % après correction, et **tous faisaient moins bien qu’un benchmark avant 2022**. Les choisir aujourd’hui reviendrait à choisir après avoir vu le résultat. Ce sont des pistes à vérifier sur des données futures.
+
+## Les mêmes modèles pendant trois épisodes
+
+Gain sur la volatilité à 20 séances, face au HAR.
+
+```{python}
+V.tab_crises()
+```
+
+Un modèle utile pendant la crise de 2023-2025 pouvait être nuisible en 2020-2021. C’est une raison de plus de rester prudent.
+
+## Quels modèles restent dans la course ?
+
+Le *model confidence set* écarte les modèles nettement moins bons que les autres. Ceux qui restent ne peuvent pas être départagés avec les données disponibles.
+
+```{python}
+V.tab_mcs()
+```
+
+::: {.legende}
+Volatilité, depuis 2022. Le tableau compare les séries temporelles, LASSO + OLS et les benchmarks.
+:::
+
+## La méthode de base en détail
+
+```{python}
+L.montrer(L.fig_gains())
+```
+
+::: {.legende}
+LASSO + OLS pour le rendement et la volatilité, Logistic LASSO pour le sens. Barres : intervalles à 95 % par bootstrap de blocs, coupés à −150 %. Les erreurs détaillées sont sur la page [Régression](regression.qmd).
+:::

@@ -1,0 +1,59 @@
+---
+title: "The price of cocoa: can it be explained, or forecast?"
+subtitle: "A study of New York cocoa futures, 2005–2026"
+---
+
+```{python}
+#| include: false
+import sys
+sys.path.insert(0, '../site_v2')
+import _lib as L
+import _lib2 as V
+L.langue('en')
+F = L.faits()
+G = V.faits()
+```
+
+::: {.reponse}
+None of the models tested is proven to forecast the price of cocoa better than assuming “the price does not move”. Its volatility, however, is partly predictable, mostly from its own past.
+:::
+
+```{python}
+L.chiffres([
+  ("$" + L.nb(G['dernier'], 0), "per tonne, last price in the study, on " + G['date']),
+  (f"0 / {G['n_modeles']}", "combinations of model, target and horizon meet every success condition"),
+  (L.pc(G['har20']), "of 20-session volatility explained out of sample by a simple model, the HAR"),
+])
+```
+
+```{python}
+L.montrer(V.fig_prix_regime())
+```
+
+::: {.legende}
+CC=F closing price (Yahoo Finance). Beige: probability of the turbulent regime above 50%, computed only with data known at the time.
+:::
+
+## The answers in brief
+
+```{python}
+V.tab_constats()
+```
+
+## Two questions that should not be confused
+
+**Explaining**: what went along with past movements? A model can fit the past because it has already seen it. **Forecasting**: what could have been announced with only the information published at the time? On this site, only the second case is called a forecast.
+
+Return (how far the price moves), direction (up or down) and volatility (how turbulent) are also three different problems, with separate models.
+
+## The baseline method
+
+1. The **LASSO** sorts 287 economic, financial, climatic, geopolitical and agricultural variables.
+2. A **linear regression** measures the effect of those that remain.
+3. Every forecast is for a year the model has not seen. The 2022–2026 period, with the 2024 crisis, is the final exam.
+
+Other models were then compared with this baseline: time series, regimes, fundamentals and combinations.
+
+## What the study does not say
+
+It does not prove that climate or supply have no effect on cocoa. It shows that these public data, once published, did not help forecast the price. A weak signal at long horizons may have gone unnoticed: the [power test](methode.qmd#how-large-must-a-signal-be-to-be-detected) measures this.

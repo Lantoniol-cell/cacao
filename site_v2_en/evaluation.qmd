@@ -1,0 +1,87 @@
+---
+title: "Model evaluation"
+subtitle: "Every comparison, including the failures"
+aliases:
+  - resultats.html
+---
+
+```{python}
+#| include: false
+import sys
+sys.path.insert(0, '../site_v2')
+import _lib as L
+import _lib2 as V
+L.langue('en')
+F = L.faits()
+G = V.faits()
+```
+
+## The overall record
+
+```{python}
+V.tab_bilan()
+```
+
+::: {.legende}
+A test is a combination of model, target and horizon. Full success: beat every benchmark since 2022, with an adjusted p below 5%, and a gain that was already positive before 2022.
+:::
+
+The three conditions address three traps: a benchmark that is too easy, a success due to the number of attempts, and a model that only works during a crisis.
+
+## Forecasting returns
+
+Error gain since 2022, against the hardest benchmark. Negative: the model does worse.
+
+```{python}
+V.tab_tous('rendement')
+```
+
+## Forecasting volatility
+
+```{python}
+V.tab_tous('volatilite')
+```
+
+::: {.legende}
+Blue: lower error than the best benchmark. Orange: higher error. Colours capped at ±40%.
+:::
+
+Several volatility models do better than the benchmarks since 2022. Why not declare them winners? Here are the six cases closest to success.
+
+```{python}
+V.tab_dev_final()
+```
+
+None falls below 5% after correction, and **all did worse than a benchmark before 2022**. Choosing them today would mean choosing after seeing the result. They are leads to check on future data.
+
+## The same models during three episodes
+
+Gain on 20-session volatility, against the HAR.
+
+```{python}
+V.tab_crises()
+```
+
+A model that helped during the 2023–2025 crisis could do harm in 2020–2021. This is one more reason for caution.
+
+## Which models are still in the running?
+
+The *model confidence set* removes models that are clearly worse than the others. Those that remain cannot be told apart with the available data.
+
+```{python}
+V.tab_mcs()
+```
+
+::: {.legende}
+Volatility, since 2022. The table compares the time-series models, LASSO + OLS and the benchmarks.
+:::
+
+## The baseline method in detail
+
+```{python}
+L.montrer(L.fig_gains())
+```
+
+::: {.legende}
+LASSO + OLS for return and volatility, Logistic LASSO for direction. Bars: 95% block-bootstrap intervals, cut at −150%. Detailed errors are on the [Regression](regression.qmd) page.
+:::

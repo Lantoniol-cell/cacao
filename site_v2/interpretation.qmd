@@ -1,0 +1,82 @@
+---
+title: "Interprétation économique"
+subtitle: "Ce que les résultats disent du marché, et ce qu’ils ne disent pas"
+aliases:
+  - familles.html
+  - impact.html
+---
+
+```{python}
+#| include: false
+import sys
+sys.path.insert(0, '../site_v2')
+import _lib as L
+import _lib2 as V
+L.langue('fr')
+F = L.faits()
+G = V.faits()
+```
+
+## Les variables les plus souvent retenues
+
+Le tableau montre toutes les variables retenues au moins 5 années pour un même objectif de rendement ou de volatilité. « Robuste » demande quatre conditions à la fois : stabilité, fréquence au-dessus du bruit, signe constant et significativité valide.
+
+```{python}
+L.tab_interpretation()
+```
+
+### Lecture économique
+
+```{python}
+L.lectures()
+```
+
+Les coefficients ne classent pas l’importance économique : ils dépendent de l’échelle choisie, des autres variables retenues et de l’incertitude. Aucun ne prouve une cause.
+
+## Les familles comparées
+
+```{python}
+L.tab_verdict()
+```
+
+::: {.legende}
+Taux : part des variables de la famille retenues, sur l’ensemble des années et des horizons. Bruit : même calcul avec une cible décalée. Seules les variables disponibles au moins 8 années sont comptées comme meilleures variables.
+:::
+
+- **Marchés et finance** est la seule famille au-dessus du bruit, de peu, et surtout grâce au passé du cacao lui-même.
+- **Climat, production, biodiversité** ne dépassent pas le bruit. Les données de production sont annuelles et publiées tard ; la météo est suivie par tous les acteurs du marché. Une information déjà connue peut être déjà dans le prix.
+- **Géopolitique** : les indices mondiaux ou nationaux captent sans doute mal les décisions propres au cacao, comme le prix garanti aux planteurs.
+- **Coûts, demande** : rien de stable. L’action Lindt revient pour les rendements à 60 séances, sans gain de prévision.
+- **Investisseurs** : leurs positions ne prévoient pas le prix, mais elles l’accompagnent, comme on le voit ci-dessous.
+
+Ces explications sont des **hypothèses** compatibles avec les résultats ; l’étude ne les teste pas.
+
+## Expliquer n’est pas prévoir : l’analyse sur la même période
+
+On relie ici le rendement du cacao sur 20 séances aux variations des facteurs pendant ces **mêmes** 20 séances environ. Ce n’est pas une prévision : il faudrait déjà connaître ces variations.
+
+```{python}
+c = L.lire("lasso_coefficients")
+L.montrer(L.fig_coefficients(c[(c.inference == "exploratoire") & (c.cible == "contemporain")].sort_values("p"),
+                   "Même période : les positions des fonds ont le lien le plus net avec le prix", "Effet d’un écart-type (rendement log.)"))
+```
+
+::: {.legende}
+Inférence exploratoire, sur tout l’échantillon : valeurs p optimistes.
+:::
+
+Quand les fonds augmentent leur position nette d’un écart-type, le cacao gagne environ `{python} L.txt(L.pc(F['cftc'], 1))` sur la même période. Trois réserves :
+
+- la causalité peut aller dans les deux sens, car des fonds suivent les tendances et achètent ce qui monte déjà ;
+- le lien **n’est pas confirmé** par l’inférence valide : sur 2005-2015, le LASSO retient à la place la position des producteurs, dont l’effet n’est plus significatif après correction ;
+- hors échantillon, cette analyse n’explique rien de plus que la moyenne (R² de `{python} L.txt(L.pc(F['r2_cont'], 1))`).
+
+## Robuste ou exploratoire ?
+
+| Constat | Niveau de preuve |
+|---|---|
+| La volatilité du cacao persiste | **Robuste** à 5 séances ; même sens à 20 et 60 séances |
+| Les facteurs publics testés n’améliorent pas la prévision du prix | **Constant** dans tous les tests, pour ces données et des modèles linéaires |
+| Taux courts, baisse après une forte hausse, action Lindt | Exploratoire |
+| Positions des fonds et prix bougent ensemble | Exploratoire, sans sens de causalité |
+| Effet de la météo, de la production ou de la géopolitique sur le prix | Non démontré, ni exclu |

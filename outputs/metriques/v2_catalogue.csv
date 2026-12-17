@@ -1,0 +1,252 @@
+variable,groupe,source,nature_delai,revisions,valeurs,premiere_seance,derniere_seance,part_vide_ensuite,plus_long_trou,decalage,frequence_native
+cacao_close,1 marche du cacao,Yahoo CC=F,exact,non,telles que publiees,2005-01-03,2026-11-03,0.0,0,Aucun : définit l'axe,Quotidienne
+cacao_volume,1 marche du cacao,Yahoo CC=F,exact,non,telles que publiees,2005-01-03,2026-11-03,0.0,0,Aucun,Quotidienne
+dx_y_nyb,5 marches financiers,Yahoo,exact,non,telles que publiees,2005-01-04,2026-11-03,0.0,0,Clôture strictement antérieure à la séance du cacao,Quotidienne
+tnx,5 marches financiers,Yahoo,exact,non,telles que publiees,2005-01-04,2026-11-03,0.0,0,Clôture strictement antérieure à la séance du cacao,Quotidienne
+irx,5 marches financiers,Yahoo,exact,non,telles que publiees,2005-01-04,2026-11-03,0.0,0,Clôture strictement antérieure à la séance du cacao,Quotidienne
+cl_f,5 marches financiers,Yahoo,exact,non,telles que publiees,2005-01-04,2026-11-03,0.0,0,Clôture strictement antérieure à la séance du cacao,Quotidienne
+ng_f,5 marches financiers,Yahoo,exact,non,telles que publiees,2005-01-04,2026-11-03,0.0,0,Clôture strictement antérieure à la séance du cacao,Quotidienne
+eurusd_x,5 marches financiers,Yahoo,exact,non,telles que publiees,2005-01-04,2026-11-03,0.0011,6,Clôture strictement antérieure à la séance du cacao,Quotidienne
+ghs_x,5 marches financiers,Yahoo,exact,non,telles que publiees,2007-07-12,2026-11-03,0.0,0,Clôture strictement antérieure à la séance du cacao,Quotidienne
+idr_x,5 marches financiers,Yahoo,exact,non,telles que publiees,2005-01-04,2026-11-03,0.0022,12,Clôture strictement antérieure à la séance du cacao,Quotidienne
+ngn_x,5 marches financiers,Yahoo,exact,non,telles que publiees,2005-01-04,2026-11-03,0.0,0,Clôture strictement antérieure à la séance du cacao,Quotidienne
+brl_x,5 marches financiers,Yahoo,exact,non,telles que publiees,2006-03-27,2026-11-03,0.0023,12,Clôture strictement antérieure à la séance du cacao,Quotidienne
+pen_x,5 marches financiers,Yahoo,exact,non,telles que publiees,2005-01-04,2026-11-03,0.0,0,Clôture strictement antérieure à la séance du cacao,Quotidienne
+barn_sw,3 demande industrielle,Yahoo,exact,non,telles que publiees,2005-01-04,2026-11-03,0.0,0,Clôture strictement antérieure à la séance du cacao,Quotidienne
+hsy,3 demande industrielle,Yahoo,exact,non,telles que publiees,2005-01-04,2026-11-03,0.0,0,Clôture strictement antérieure à la séance du cacao,Quotidienne
+mdlz,3 demande industrielle,Yahoo,exact,non,telles que publiees,2005-01-04,2026-11-03,0.0,0,Clôture strictement antérieure à la séance du cacao,Quotidienne
+nesn_sw,3 demande industrielle,Yahoo,exact,non,telles que publiees,2005-01-04,2026-11-03,0.0,0,Clôture strictement antérieure à la séance du cacao,Quotidienne
+lisn_sw,3 demande industrielle,Yahoo,exact,non,telles que publiees,2005-01-04,2026-11-03,0.0,0,Clôture strictement antérieure à la séance du cacao,Quotidienne
+lisp_sw,3 demande industrielle,Yahoo,exact,non,telles que publiees,2005-01-04,2026-11-03,0.0,0,Clôture strictement antérieure à la séance du cacao,Quotidienne
+NASA_T2M_BRA,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-05,2026-11-03,0.0,0,3 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_T2M_CIV,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-05,2026-11-03,0.0,0,3 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_T2M_CMR,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-05,2026-11-03,0.0,0,3 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_T2M_DOM,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-05,2026-11-03,0.0,0,3 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_T2M_ECU,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-05,2026-11-03,0.0,0,3 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_T2M_GHA,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-05,2026-11-03,0.0,0,3 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_T2M_IDN,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-05,2026-11-03,0.0,0,3 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_T2M_NGA,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-05,2026-11-03,0.0,0,3 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_T2M_PER,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-05,2026-11-03,0.0,0,3 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_T2M_MAX_BRA,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-05,2026-11-03,0.0,0,3 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_T2M_MAX_CIV,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-05,2026-11-03,0.0,0,3 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_T2M_MAX_CMR,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-05,2026-11-03,0.0,0,3 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_T2M_MAX_DOM,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-05,2026-11-03,0.0,0,3 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_T2M_MAX_ECU,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-05,2026-11-03,0.0,0,3 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_T2M_MAX_GHA,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-05,2026-11-03,0.0,0,3 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_T2M_MAX_IDN,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-05,2026-11-03,0.0,0,3 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_T2M_MAX_NGA,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-05,2026-11-03,0.0,0,3 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_T2M_MAX_PER,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-05,2026-11-03,0.0,0,3 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_T2M_MIN_BRA,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-05,2026-11-03,0.0,0,3 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_T2M_MIN_CIV,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-05,2026-11-03,0.0,0,3 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_T2M_MIN_CMR,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-05,2026-11-03,0.0,0,3 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_T2M_MIN_DOM,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-05,2026-11-03,0.0,0,3 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_T2M_MIN_ECU,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-05,2026-11-03,0.0,0,3 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_T2M_MIN_GHA,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-05,2026-11-03,0.0,0,3 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_T2M_MIN_IDN,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-05,2026-11-03,0.0,0,3 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_T2M_MIN_NGA,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-05,2026-11-03,0.0,0,3 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_T2M_MIN_PER,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-05,2026-11-03,0.0,0,3 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_RH2M_BRA,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-05,2026-11-03,0.0,0,3 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_RH2M_CIV,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-05,2026-11-03,0.0,0,3 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_RH2M_CMR,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-05,2026-11-03,0.0,0,3 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_RH2M_DOM,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-05,2026-11-03,0.0,0,3 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_RH2M_ECU,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-05,2026-11-03,0.0,0,3 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_RH2M_GHA,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-05,2026-11-03,0.0,0,3 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_RH2M_IDN,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-05,2026-11-03,0.0,0,3 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_RH2M_NGA,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-05,2026-11-03,0.0,0,3 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_RH2M_PER,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-05,2026-11-03,0.0,0,3 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_GWETROOT_BRA,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-05,2026-11-03,0.0,0,3 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_GWETROOT_CIV,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-05,2026-11-03,0.0,0,3 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_GWETROOT_CMR,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-05,2026-11-03,0.0,0,3 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_GWETROOT_DOM,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-05,2026-11-03,0.0,0,3 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_GWETROOT_ECU,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-05,2026-11-03,0.0,0,3 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_GWETROOT_GHA,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-05,2026-11-03,0.0,0,3 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_GWETROOT_IDN,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-05,2026-11-03,0.0,0,3 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_GWETROOT_NGA,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-05,2026-11-03,0.0,0,3 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_GWETROOT_PER,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-05,2026-11-03,0.0,0,3 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_GWETTOP_BRA,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-05,2026-11-03,0.0,0,3 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_GWETTOP_CIV,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-05,2026-11-03,0.0,0,3 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_GWETTOP_CMR,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-05,2026-11-03,0.0,0,3 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_GWETTOP_DOM,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-05,2026-11-03,0.0,0,3 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_GWETTOP_ECU,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-05,2026-11-03,0.0,0,3 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_GWETTOP_GHA,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-05,2026-11-03,0.0,0,3 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_GWETTOP_IDN,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-05,2026-11-03,0.0,0,3 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_GWETTOP_NGA,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-05,2026-11-03,0.0,0,3 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_GWETTOP_PER,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-05,2026-11-03,0.0,0,3 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_T2M_MONDE,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-05,2026-11-03,0.0,0,3 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_T2M_MAX_MONDE,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-05,2026-11-03,0.0,0,3 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_T2M_MIN_MONDE,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-05,2026-11-03,0.0,0,3 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_RH2M_MONDE,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-05,2026-11-03,0.0,0,3 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_GWETROOT_MONDE,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-05,2026-11-03,0.0,0,3 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_GWETTOP_MONDE,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-05,2026-11-03,0.0,0,3 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_WS2M_BRA,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-05,2026-11-03,0.0,0,3 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_WS2M_CIV,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-05,2026-11-03,0.0,0,3 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_WS2M_CMR,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-05,2026-11-03,0.0,0,3 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_WS2M_DOM,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-05,2026-11-03,0.0,0,3 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_WS2M_ECU,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-05,2026-11-03,0.0,0,3 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_WS2M_GHA,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-05,2026-11-03,0.0,0,3 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_WS2M_IDN,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-05,2026-11-03,0.0,0,3 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_WS2M_NGA,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-05,2026-11-03,0.0,0,3 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_WS2M_PER,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-05,2026-11-03,0.0,0,3 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_WS2M_MONDE,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-05,2026-11-03,0.0,0,3 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_ALLSKY_SFC_SW_DWN_BRA,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-10,2026-11-03,0.0,0,6 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_ALLSKY_SFC_SW_DWN_CIV,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-10,2026-11-03,0.0,0,6 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_ALLSKY_SFC_SW_DWN_CMR,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-10,2026-11-03,0.0,0,6 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_ALLSKY_SFC_SW_DWN_DOM,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-10,2026-11-03,0.0,0,6 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_ALLSKY_SFC_SW_DWN_ECU,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-10,2026-11-03,0.0,0,6 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_ALLSKY_SFC_SW_DWN_GHA,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-10,2026-11-03,0.0,0,6 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_ALLSKY_SFC_SW_DWN_IDN,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-10,2026-11-03,0.0,0,6 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_ALLSKY_SFC_SW_DWN_NGA,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-10,2026-11-03,0.0,0,6 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_ALLSKY_SFC_SW_DWN_PER,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-10,2026-11-03,0.0,0,6 jours (retard observé sur l'API en novembre 2026),Quotidienne
+NASA_ALLSKY_SFC_SW_DWN_MONDE,4 climat,NASA POWER,observe,"oui, recent remplace par MERRA-2",derniere edition,2005-01-10,2026-11-03,0.0,0,6 jours (retard observé sur l'API en novembre 2026),Quotidienne
+ERA5_ANOM7J_BRA,4 climat,ERA5 (Open-Meteo),observe,possible,derniere edition,2008-01-09,2026-11-03,0.0,0,7 jours (retard observé de l'API),Quotidienne
+ERA5_ANOM7J_CIV,4 climat,ERA5 (Open-Meteo),observe,possible,derniere edition,2008-01-09,2026-11-03,0.0,0,7 jours (retard observé de l'API),Quotidienne
+ERA5_ANOM7J_CMR,4 climat,ERA5 (Open-Meteo),observe,possible,derniere edition,2008-01-09,2026-11-03,0.0,0,7 jours (retard observé de l'API),Quotidienne
+ERA5_ANOM7J_DOM,4 climat,ERA5 (Open-Meteo),observe,possible,derniere edition,2008-01-09,2026-11-03,0.0,0,7 jours (retard observé de l'API),Quotidienne
+ERA5_ANOM7J_ECU,4 climat,ERA5 (Open-Meteo),observe,possible,derniere edition,2008-01-09,2026-11-03,0.0,0,7 jours (retard observé de l'API),Quotidienne
+ERA5_ANOM7J_GHA,4 climat,ERA5 (Open-Meteo),observe,possible,derniere edition,2008-01-09,2026-11-03,0.0,0,7 jours (retard observé de l'API),Quotidienne
+ERA5_ANOM7J_IDN,4 climat,ERA5 (Open-Meteo),observe,possible,derniere edition,2008-01-09,2026-11-03,0.0,0,7 jours (retard observé de l'API),Quotidienne
+ERA5_ANOM7J_NGA,4 climat,ERA5 (Open-Meteo),observe,possible,derniere edition,2008-01-09,2026-11-03,0.0,0,7 jours (retard observé de l'API),Quotidienne
+ERA5_ANOM7J_PER,4 climat,ERA5 (Open-Meteo),observe,possible,derniere edition,2008-01-09,2026-11-03,0.0,0,7 jours (retard observé de l'API),Quotidienne
+ERA5_ANOM7J_MONDE,4 climat,ERA5 (Open-Meteo),observe,possible,derniere edition,2008-01-09,2026-11-03,0.0,0,7 jours (retard observé de l'API),Quotidienne
+ERA5_ANOM30J_BRA,4 climat,ERA5 (Open-Meteo),observe,possible,derniere edition,2008-01-09,2026-11-03,0.0,0,7 jours (retard observé de l'API),Quotidienne
+ERA5_ANOM30J_CIV,4 climat,ERA5 (Open-Meteo),observe,possible,derniere edition,2008-01-09,2026-11-03,0.0,0,7 jours (retard observé de l'API),Quotidienne
+ERA5_ANOM30J_CMR,4 climat,ERA5 (Open-Meteo),observe,possible,derniere edition,2008-01-09,2026-11-03,0.0,0,7 jours (retard observé de l'API),Quotidienne
+ERA5_ANOM30J_DOM,4 climat,ERA5 (Open-Meteo),observe,possible,derniere edition,2008-01-09,2026-11-03,0.0,0,7 jours (retard observé de l'API),Quotidienne
+ERA5_ANOM30J_ECU,4 climat,ERA5 (Open-Meteo),observe,possible,derniere edition,2008-01-09,2026-11-03,0.0,0,7 jours (retard observé de l'API),Quotidienne
+ERA5_ANOM30J_GHA,4 climat,ERA5 (Open-Meteo),observe,possible,derniere edition,2008-01-09,2026-11-03,0.0,0,7 jours (retard observé de l'API),Quotidienne
+ERA5_ANOM30J_IDN,4 climat,ERA5 (Open-Meteo),observe,possible,derniere edition,2008-01-09,2026-11-03,0.0,0,7 jours (retard observé de l'API),Quotidienne
+ERA5_ANOM30J_NGA,4 climat,ERA5 (Open-Meteo),observe,possible,derniere edition,2008-01-09,2026-11-03,0.0,0,7 jours (retard observé de l'API),Quotidienne
+ERA5_ANOM30J_PER,4 climat,ERA5 (Open-Meteo),observe,possible,derniere edition,2008-01-09,2026-11-03,0.0,0,7 jours (retard observé de l'API),Quotidienne
+ERA5_ANOM30J_MONDE,4 climat,ERA5 (Open-Meteo),observe,possible,derniere edition,2008-01-09,2026-11-03,0.0,0,7 jours (retard observé de l'API),Quotidienne
+CHIRPS_ANOM1M_BRA,4 climat,CHIRPS,documente,possible,edition finale,2005-02-28,2026-11-03,0.0,0,Le 25 du mois suivant (marge au-dessus de la 3e semaine annoncée),Mensuelle
+CHIRPS_ANOM1M_CIV,4 climat,CHIRPS,documente,possible,edition finale,2005-02-28,2026-11-03,0.0,0,Le 25 du mois suivant (marge au-dessus de la 3e semaine annoncée),Mensuelle
+CHIRPS_ANOM1M_CMR,4 climat,CHIRPS,documente,possible,edition finale,2005-02-28,2026-11-03,0.0,0,Le 25 du mois suivant (marge au-dessus de la 3e semaine annoncée),Mensuelle
+CHIRPS_ANOM1M_DOM,4 climat,CHIRPS,documente,possible,edition finale,2005-02-28,2026-11-03,0.0,0,Le 25 du mois suivant (marge au-dessus de la 3e semaine annoncée),Mensuelle
+CHIRPS_ANOM1M_ECU,4 climat,CHIRPS,documente,possible,edition finale,2005-02-28,2026-11-03,0.0,0,Le 25 du mois suivant (marge au-dessus de la 3e semaine annoncée),Mensuelle
+CHIRPS_ANOM1M_GHA,4 climat,CHIRPS,documente,possible,edition finale,2005-02-28,2026-11-03,0.0,0,Le 25 du mois suivant (marge au-dessus de la 3e semaine annoncée),Mensuelle
+CHIRPS_ANOM1M_IDN,4 climat,CHIRPS,documente,possible,edition finale,2005-02-28,2026-11-03,0.0,0,Le 25 du mois suivant (marge au-dessus de la 3e semaine annoncée),Mensuelle
+CHIRPS_ANOM1M_NGA,4 climat,CHIRPS,documente,possible,edition finale,2005-02-28,2026-11-03,0.0,0,Le 25 du mois suivant (marge au-dessus de la 3e semaine annoncée),Mensuelle
+CHIRPS_ANOM1M_PER,4 climat,CHIRPS,documente,possible,edition finale,2005-02-28,2026-11-03,0.0,0,Le 25 du mois suivant (marge au-dessus de la 3e semaine annoncée),Mensuelle
+CHIRPS_ANOM1M_MONDE,4 climat,CHIRPS,documente,possible,edition finale,2005-02-28,2026-11-03,0.0,0,Le 25 du mois suivant (marge au-dessus de la 3e semaine annoncée),Mensuelle
+CHIRPS_ANOM3M_BRA,4 climat,CHIRPS,documente,possible,edition finale,2005-02-28,2026-11-03,0.0,0,Le 25 du mois suivant (marge au-dessus de la 3e semaine annoncée),Mensuelle
+CHIRPS_ANOM3M_CIV,4 climat,CHIRPS,documente,possible,edition finale,2005-02-28,2026-11-03,0.0,0,Le 25 du mois suivant (marge au-dessus de la 3e semaine annoncée),Mensuelle
+CHIRPS_ANOM3M_CMR,4 climat,CHIRPS,documente,possible,edition finale,2005-02-28,2026-11-03,0.0,0,Le 25 du mois suivant (marge au-dessus de la 3e semaine annoncée),Mensuelle
+CHIRPS_ANOM3M_DOM,4 climat,CHIRPS,documente,possible,edition finale,2005-02-28,2026-11-03,0.0,0,Le 25 du mois suivant (marge au-dessus de la 3e semaine annoncée),Mensuelle
+CHIRPS_ANOM3M_ECU,4 climat,CHIRPS,documente,possible,edition finale,2005-02-28,2026-11-03,0.0,0,Le 25 du mois suivant (marge au-dessus de la 3e semaine annoncée),Mensuelle
+CHIRPS_ANOM3M_GHA,4 climat,CHIRPS,documente,possible,edition finale,2005-02-28,2026-11-03,0.0,0,Le 25 du mois suivant (marge au-dessus de la 3e semaine annoncée),Mensuelle
+CHIRPS_ANOM3M_IDN,4 climat,CHIRPS,documente,possible,edition finale,2005-02-28,2026-11-03,0.0,0,Le 25 du mois suivant (marge au-dessus de la 3e semaine annoncée),Mensuelle
+CHIRPS_ANOM3M_NGA,4 climat,CHIRPS,documente,possible,edition finale,2005-02-28,2026-11-03,0.0,0,Le 25 du mois suivant (marge au-dessus de la 3e semaine annoncée),Mensuelle
+CHIRPS_ANOM3M_PER,4 climat,CHIRPS,documente,possible,edition finale,2005-02-28,2026-11-03,0.0,0,Le 25 du mois suivant (marge au-dessus de la 3e semaine annoncée),Mensuelle
+CHIRPS_ANOM3M_MONDE,4 climat,CHIRPS,documente,possible,edition finale,2005-02-28,2026-11-03,0.0,0,Le 25 du mois suivant (marge au-dessus de la 3e semaine annoncée),Mensuelle
+CHIRPS_ANOM6M_BRA,4 climat,CHIRPS,documente,possible,edition finale,2005-02-28,2026-11-03,0.0,0,Le 25 du mois suivant (marge au-dessus de la 3e semaine annoncée),Mensuelle
+CHIRPS_ANOM6M_CIV,4 climat,CHIRPS,documente,possible,edition finale,2005-02-28,2026-11-03,0.0,0,Le 25 du mois suivant (marge au-dessus de la 3e semaine annoncée),Mensuelle
+CHIRPS_ANOM6M_CMR,4 climat,CHIRPS,documente,possible,edition finale,2005-02-28,2026-11-03,0.0,0,Le 25 du mois suivant (marge au-dessus de la 3e semaine annoncée),Mensuelle
+CHIRPS_ANOM6M_DOM,4 climat,CHIRPS,documente,possible,edition finale,2005-02-28,2026-11-03,0.0,0,Le 25 du mois suivant (marge au-dessus de la 3e semaine annoncée),Mensuelle
+CHIRPS_ANOM6M_ECU,4 climat,CHIRPS,documente,possible,edition finale,2005-02-28,2026-11-03,0.0,0,Le 25 du mois suivant (marge au-dessus de la 3e semaine annoncée),Mensuelle
+CHIRPS_ANOM6M_GHA,4 climat,CHIRPS,documente,possible,edition finale,2005-02-28,2026-11-03,0.0,0,Le 25 du mois suivant (marge au-dessus de la 3e semaine annoncée),Mensuelle
+CHIRPS_ANOM6M_IDN,4 climat,CHIRPS,documente,possible,edition finale,2005-02-28,2026-11-03,0.0,0,Le 25 du mois suivant (marge au-dessus de la 3e semaine annoncée),Mensuelle
+CHIRPS_ANOM6M_NGA,4 climat,CHIRPS,documente,possible,edition finale,2005-02-28,2026-11-03,0.0,0,Le 25 du mois suivant (marge au-dessus de la 3e semaine annoncée),Mensuelle
+CHIRPS_ANOM6M_PER,4 climat,CHIRPS,documente,possible,edition finale,2005-02-28,2026-11-03,0.0,0,Le 25 du mois suivant (marge au-dessus de la 3e semaine annoncée),Mensuelle
+CHIRPS_ANOM6M_MONDE,4 climat,CHIRPS,documente,possible,edition finale,2005-02-28,2026-11-03,0.0,0,Le 25 du mois suivant (marge au-dessus de la 3e semaine annoncée),Mensuelle
+ONI,4 climat,NOAA ONI,hypothese prudente,oui,derniere edition,2005-01-03,2026-11-03,0.0,0,"45 jours après la fin de la saison (hypothèse prudente, à confirmer)",Mensuelle (saisons glissantes)
+FEUX_BRA,4 climat,NASA FIRMS,hypothese,"oui, archive et non temps reel",archive,2005-01-03,2026-01-09,0.0373,205,1 jour (hypothèse : quasi temps réel),Quotidienne
+FEUX_CIV,4 climat,NASA FIRMS,hypothese,"oui, archive et non temps reel",archive,2005-01-03,2026-01-09,0.0373,205,1 jour (hypothèse : quasi temps réel),Quotidienne
+FEUX_CMR,4 climat,NASA FIRMS,hypothese,"oui, archive et non temps reel",archive,2005-01-03,2026-01-09,0.0373,205,1 jour (hypothèse : quasi temps réel),Quotidienne
+FEUX_DOM,4 climat,NASA FIRMS,hypothese,"oui, archive et non temps reel",archive,2005-01-03,2026-01-09,0.0373,205,1 jour (hypothèse : quasi temps réel),Quotidienne
+FEUX_ECU,4 climat,NASA FIRMS,hypothese,"oui, archive et non temps reel",archive,2005-01-03,2026-01-09,0.0373,205,1 jour (hypothèse : quasi temps réel),Quotidienne
+FEUX_GHA,4 climat,NASA FIRMS,hypothese,"oui, archive et non temps reel",archive,2005-01-03,2026-01-09,0.0373,205,1 jour (hypothèse : quasi temps réel),Quotidienne
+FEUX_IDN,4 climat,NASA FIRMS,hypothese,"oui, archive et non temps reel",archive,2005-01-03,2026-01-09,0.0373,205,1 jour (hypothèse : quasi temps réel),Quotidienne
+FEUX_NGA,4 climat,NASA FIRMS,hypothese,"oui, archive et non temps reel",archive,2005-01-03,2026-01-09,0.0373,205,1 jour (hypothèse : quasi temps réel),Quotidienne
+FEUX_PER,4 climat,NASA FIRMS,hypothese,"oui, archive et non temps reel",archive,2005-01-03,2026-01-09,0.0373,205,1 jour (hypothèse : quasi temps réel),Quotidienne
+CFTC_INTERET_OUVERT,6 geopolitique et investisseurs,CFTC,a corriger,"rares, annoncees",derniere edition,2005-01-03,2026-11-03,0.0,0,"Mardi + 3 jours : publiée le vendredi après la clôture, utilisée à la séance suivante",Hebdomadaire (positions du mardi)
+CFTC_NET_NON_COMMERCIAUX,6 geopolitique et investisseurs,CFTC,a corriger,"rares, annoncees",derniere edition,2005-01-03,2026-11-03,0.0,0,"Mardi + 3 jours : publiée le vendredi après la clôture, utilisée à la séance suivante",Hebdomadaire (positions du mardi)
+CFTC_NET_COMMERCIAUX,6 geopolitique et investisseurs,CFTC,a corriger,"rares, annoncees",derniere edition,2005-01-03,2026-11-03,0.0,0,"Mardi + 3 jours : publiée le vendredi après la clôture, utilisée à la séance suivante",Hebdomadaire (positions du mardi)
+CFTC_NET_FONDS,6 geopolitique et investisseurs,CFTC,a corriger,"rares, annoncees",derniere edition,2006-06-19,2026-11-03,0.0,0,"Mardi + 3 jours : publiée le vendredi après la clôture, utilisée à la séance suivante",Hebdomadaire (positions du mardi)
+CFTC_NET_PRODUCTEURS,6 geopolitique et investisseurs,CFTC,a corriger,"rares, annoncees",derniere edition,2006-06-19,2026-11-03,0.0,0,"Mardi + 3 jours : publiée le vendredi après la clôture, utilisée à la séance suivante",Hebdomadaire (positions du mardi)
+GPR_GPRD,6 geopolitique et investisseurs,GPR quotidien,observe,possible,derniere edition,2005-01-03,2026-11-03,0.0,0,7 jours (retard observé),Quotidienne
+GPR_GPRD_ACT,6 geopolitique et investisseurs,GPR quotidien,observe,possible,derniere edition,2005-01-03,2026-11-03,0.0,0,7 jours (retard observé),Quotidienne
+GPR_GPRD_THREAT,6 geopolitique et investisseurs,GPR quotidien,observe,possible,derniere edition,2005-01-03,2026-11-03,0.0,0,7 jours (retard observé),Quotidienne
+GPR_MENSUEL_GPR,6 geopolitique et investisseurs,GPR mensuel,hypothese,possible,derniere edition,2005-01-03,2026-11-03,0.0,0,10 jours après la fin du mois (hypothèse),Mensuelle
+GPR_MENSUEL_GPRC_BRA,6 geopolitique et investisseurs,GPR mensuel,hypothese,possible,derniere edition,2005-01-03,2026-11-03,0.0,0,10 jours après la fin du mois (hypothèse),Mensuelle
+GPR_MENSUEL_GPRC_IDN,6 geopolitique et investisseurs,GPR mensuel,hypothese,possible,derniere edition,2005-01-03,2026-11-03,0.0,0,10 jours après la fin du mois (hypothèse),Mensuelle
+GPR_MENSUEL_GPRC_PER,6 geopolitique et investisseurs,GPR mensuel,hypothese,possible,derniere edition,2005-01-03,2026-11-03,0.0,0,10 jours après la fin du mois (hypothèse),Mensuelle
+GDELT_cacao_afrique_ton,6 geopolitique et investisseurs,GDELT,documente,non constatee,archive,2017-01-03,2026-11-03,0.0024,6,1 jour,Quotidienne
+GDELT_cacao_afrique_volume,6 geopolitique et investisseurs,GDELT,documente,non constatee,archive,2017-01-03,2026-11-03,0.0024,6,1 jour,Quotidienne
+GDELT_cacao_ton,6 geopolitique et investisseurs,GDELT,documente,non constatee,archive,2017-01-03,2026-11-03,0.0024,6,1 jour,Quotidienne
+GDELT_cacao_volume,6 geopolitique et investisseurs,GDELT,documente,non constatee,archive,2017-01-03,2026-11-03,0.0024,6,1 jour,Quotidienne
+TRENDS_COCOA_D1,6 geopolitique et investisseurs,Google Trends,hypothese,"oui, echelle recalculee",derniere edition,2005-01-03,2026-11-03,0.0,0,5 jours après la fin du mois (hypothèse),Mensuelle
+TRENDS_COCOA_D12,6 geopolitique et investisseurs,Google Trends,hypothese,"oui, echelle recalculee",derniere edition,2005-02-07,2026-11-03,0.0,0,5 jours après la fin du mois (hypothèse),Mensuelle
+TRENDS_CHOCOLATE_D1,6 geopolitique et investisseurs,Google Trends,hypothese,"oui, echelle recalculee",derniere edition,2005-01-03,2026-11-03,0.0,0,5 jours après la fin du mois (hypothèse),Mensuelle
+TRENDS_CHOCOLATE_D12,6 geopolitique et investisseurs,Google Trends,hypothese,"oui, echelle recalculee",derniere edition,2005-02-07,2026-11-03,0.0,0,5 jours après la fin du mois (hypothèse),Mensuelle
+TRENDS_COCOA_PRICE_D1,6 geopolitique et investisseurs,Google Trends,hypothese,"oui, echelle recalculee",derniere edition,2005-01-03,2026-11-03,0.0,0,5 jours après la fin du mois (hypothèse),Mensuelle
+TRENDS_COCOA_PRICE_D12,6 geopolitique et investisseurs,Google Trends,hypothese,"oui, echelle recalculee",derniere edition,2005-02-07,2026-11-03,0.0,0,5 jours après la fin du mois (hypothèse),Mensuelle
+GDELT_EV_PART_BRA,6 geopolitique et investisseurs,GDELT,documente,non constatee,archive,2005-02-01,2026-11-03,0.0022,12,1 jour,Quotidienne
+GDELT_EV_CONFLIT_BRA,6 geopolitique et investisseurs,GDELT,documente,non constatee,archive,2005-02-01,2026-11-03,0.0,0,1 jour,Quotidienne
+GDELT_EV_PROTESTATION_BRA,6 geopolitique et investisseurs,GDELT,documente,non constatee,archive,2005-02-01,2026-11-03,0.0,0,1 jour,Quotidienne
+GDELT_EV_PART_CIV,6 geopolitique et investisseurs,GDELT,documente,non constatee,archive,2005-02-01,2026-11-03,0.0022,12,1 jour,Quotidienne
+GDELT_EV_CONFLIT_CIV,6 geopolitique et investisseurs,GDELT,documente,non constatee,archive,2005-02-01,2026-11-03,0.0,0,1 jour,Quotidienne
+GDELT_EV_PROTESTATION_CIV,6 geopolitique et investisseurs,GDELT,documente,non constatee,archive,2005-02-01,2026-11-03,0.0,0,1 jour,Quotidienne
+GDELT_EV_PART_CMR,6 geopolitique et investisseurs,GDELT,documente,non constatee,archive,2005-02-01,2026-11-03,0.0022,12,1 jour,Quotidienne
+GDELT_EV_CONFLIT_CMR,6 geopolitique et investisseurs,GDELT,documente,non constatee,archive,2005-02-01,2026-11-03,0.0,0,1 jour,Quotidienne
+GDELT_EV_PROTESTATION_CMR,6 geopolitique et investisseurs,GDELT,documente,non constatee,archive,2005-02-01,2026-11-03,0.0,0,1 jour,Quotidienne
+GDELT_EV_PART_DOM,6 geopolitique et investisseurs,GDELT,documente,non constatee,archive,2005-02-01,2026-11-03,0.0022,12,1 jour,Quotidienne
+GDELT_EV_CONFLIT_DOM,6 geopolitique et investisseurs,GDELT,documente,non constatee,archive,2005-02-01,2026-11-03,0.0,0,1 jour,Quotidienne
+GDELT_EV_PROTESTATION_DOM,6 geopolitique et investisseurs,GDELT,documente,non constatee,archive,2005-02-01,2026-11-03,0.0,0,1 jour,Quotidienne
+GDELT_EV_PART_ECU,6 geopolitique et investisseurs,GDELT,documente,non constatee,archive,2005-02-01,2026-11-03,0.0022,12,1 jour,Quotidienne
+GDELT_EV_CONFLIT_ECU,6 geopolitique et investisseurs,GDELT,documente,non constatee,archive,2005-02-01,2026-11-03,0.0,0,1 jour,Quotidienne
+GDELT_EV_PROTESTATION_ECU,6 geopolitique et investisseurs,GDELT,documente,non constatee,archive,2005-02-01,2026-11-03,0.0,0,1 jour,Quotidienne
+GDELT_EV_PART_GHA,6 geopolitique et investisseurs,GDELT,documente,non constatee,archive,2005-02-01,2026-11-03,0.0022,12,1 jour,Quotidienne
+GDELT_EV_CONFLIT_GHA,6 geopolitique et investisseurs,GDELT,documente,non constatee,archive,2005-02-01,2026-11-03,0.0,0,1 jour,Quotidienne
+GDELT_EV_PROTESTATION_GHA,6 geopolitique et investisseurs,GDELT,documente,non constatee,archive,2005-02-01,2026-11-03,0.0,0,1 jour,Quotidienne
+GDELT_EV_PART_IDN,6 geopolitique et investisseurs,GDELT,documente,non constatee,archive,2005-02-01,2026-11-03,0.0022,12,1 jour,Quotidienne
+GDELT_EV_CONFLIT_IDN,6 geopolitique et investisseurs,GDELT,documente,non constatee,archive,2005-02-01,2026-11-03,0.0,0,1 jour,Quotidienne
+GDELT_EV_PROTESTATION_IDN,6 geopolitique et investisseurs,GDELT,documente,non constatee,archive,2005-02-01,2026-11-03,0.0,0,1 jour,Quotidienne
+GDELT_EV_PART_NGA,6 geopolitique et investisseurs,GDELT,documente,non constatee,archive,2005-02-01,2026-11-03,0.0022,12,1 jour,Quotidienne
+GDELT_EV_CONFLIT_NGA,6 geopolitique et investisseurs,GDELT,documente,non constatee,archive,2005-02-01,2026-11-03,0.0,0,1 jour,Quotidienne
+GDELT_EV_PROTESTATION_NGA,6 geopolitique et investisseurs,GDELT,documente,non constatee,archive,2005-02-01,2026-11-03,0.0,0,1 jour,Quotidienne
+GDELT_EV_PART_PER,6 geopolitique et investisseurs,GDELT,documente,non constatee,archive,2005-02-01,2026-11-03,0.0022,12,1 jour,Quotidienne
+GDELT_EV_CONFLIT_PER,6 geopolitique et investisseurs,GDELT,documente,non constatee,archive,2005-02-01,2026-11-03,0.0,0,1 jour,Quotidienne
+GDELT_EV_PROTESTATION_PER,6 geopolitique et investisseurs,GDELT,documente,non constatee,archive,2005-02-01,2026-11-03,0.0,0,1 jour,Quotidienne
+PRIX_UREE,2 offre physique,Banque mondiale,hypothese,possible,derniere edition,2005-01-03,2026-11-03,0.0,0,5 jours après la fin du mois (hypothèse soutenue par la publication début de mois),Mensuelle
+PRIX_DAP,2 offre physique,Banque mondiale,hypothese,possible,derniere edition,2005-01-03,2026-11-03,0.0,0,5 jours après la fin du mois (hypothèse soutenue par la publication début de mois),Mensuelle
+PRIX_TSP,2 offre physique,Banque mondiale,hypothese,possible,derniere edition,2005-01-03,2026-11-03,0.0,0,5 jours après la fin du mois (hypothèse soutenue par la publication début de mois),Mensuelle
+PRIX_POTASSE,2 offre physique,Banque mondiale,hypothese,possible,derniere edition,2005-01-03,2026-11-03,0.0,0,5 jours après la fin du mois (hypothèse soutenue par la publication début de mois),Mensuelle
+PRIX_SUCRE,3 demande industrielle,Banque mondiale,hypothese,possible,derniere edition,2005-01-03,2026-11-03,0.0,0,5 jours après la fin du mois (hypothèse soutenue par la publication début de mois),Mensuelle
+PRIX_HUILE_PALME,3 demande industrielle,Banque mondiale,hypothese,possible,derniere edition,2005-01-03,2026-11-03,0.0,0,5 jours après la fin du mois (hypothèse soutenue par la publication début de mois),Mensuelle
+PRIX_CAFE_ROBUSTA,3 demande industrielle,Banque mondiale,hypothese,possible,derniere edition,2005-01-03,2026-11-03,0.0,0,5 jours après la fin du mois (hypothèse soutenue par la publication début de mois),Mensuelle
+FAO_RENDEMENT_BRA,2 offre physique,FAOSTAT,hypothese prudente,oui,derniere edition,2005-01-03,2026-11-03,0.0,0,Année N utilisée à partir du 1er janvier N+2,Annuelle
+FAO_RENDEMENT_CMR,2 offre physique,FAOSTAT,hypothese prudente,oui,derniere edition,2005-01-03,2026-11-03,0.0,0,Année N utilisée à partir du 1er janvier N+2,Annuelle
+FAO_RENDEMENT_CIV,2 offre physique,FAOSTAT,hypothese prudente,oui,derniere edition,2005-01-03,2026-11-03,0.0,0,Année N utilisée à partir du 1er janvier N+2,Annuelle
+FAO_RENDEMENT_DOM,2 offre physique,FAOSTAT,hypothese prudente,oui,derniere edition,2005-01-03,2026-11-03,0.0,0,Année N utilisée à partir du 1er janvier N+2,Annuelle
+FAO_RENDEMENT_ECU,2 offre physique,FAOSTAT,hypothese prudente,oui,derniere edition,2005-01-03,2026-11-03,0.0,0,Année N utilisée à partir du 1er janvier N+2,Annuelle
+FAO_RENDEMENT_GHA,2 offre physique,FAOSTAT,hypothese prudente,oui,derniere edition,2005-01-03,2026-11-03,0.0,0,Année N utilisée à partir du 1er janvier N+2,Annuelle
+FAO_RENDEMENT_IDN,2 offre physique,FAOSTAT,hypothese prudente,oui,derniere edition,2005-01-03,2026-11-03,0.0,0,Année N utilisée à partir du 1er janvier N+2,Annuelle
+FAO_RENDEMENT_NGA,2 offre physique,FAOSTAT,hypothese prudente,oui,derniere edition,2005-01-03,2026-11-03,0.0,0,Année N utilisée à partir du 1er janvier N+2,Annuelle
+FAO_RENDEMENT_PER,2 offre physique,FAOSTAT,hypothese prudente,oui,derniere edition,2005-01-03,2026-11-03,0.0,0,Année N utilisée à partir du 1er janvier N+2,Annuelle
+FAO_PRODUCTION_BRA,2 offre physique,FAOSTAT,hypothese prudente,oui,derniere edition,2005-01-03,2026-11-03,0.0,0,Année N utilisée à partir du 1er janvier N+2,Annuelle
+FAO_PRODUCTION_CMR,2 offre physique,FAOSTAT,hypothese prudente,oui,derniere edition,2005-01-03,2026-11-03,0.0,0,Année N utilisée à partir du 1er janvier N+2,Annuelle
+FAO_PRODUCTION_CIV,2 offre physique,FAOSTAT,hypothese prudente,oui,derniere edition,2005-01-03,2026-11-03,0.0,0,Année N utilisée à partir du 1er janvier N+2,Annuelle
+FAO_PRODUCTION_DOM,2 offre physique,FAOSTAT,hypothese prudente,oui,derniere edition,2005-01-03,2026-11-03,0.0,0,Année N utilisée à partir du 1er janvier N+2,Annuelle
+FAO_PRODUCTION_ECU,2 offre physique,FAOSTAT,hypothese prudente,oui,derniere edition,2005-01-03,2026-11-03,0.0,0,Année N utilisée à partir du 1er janvier N+2,Annuelle
+FAO_PRODUCTION_GHA,2 offre physique,FAOSTAT,hypothese prudente,oui,derniere edition,2005-01-03,2026-11-03,0.0,0,Année N utilisée à partir du 1er janvier N+2,Annuelle
+FAO_PRODUCTION_IDN,2 offre physique,FAOSTAT,hypothese prudente,oui,derniere edition,2005-01-03,2026-11-03,0.0,0,Année N utilisée à partir du 1er janvier N+2,Annuelle
+FAO_PRODUCTION_NGA,2 offre physique,FAOSTAT,hypothese prudente,oui,derniere edition,2005-01-03,2026-11-03,0.0,0,Année N utilisée à partir du 1er janvier N+2,Annuelle
+FAO_PRODUCTION_PER,2 offre physique,FAOSTAT,hypothese prudente,oui,derniere edition,2005-01-03,2026-11-03,0.0,0,Année N utilisée à partir du 1er janvier N+2,Annuelle
+FAO_PESTICIDES_BRA,2 offre physique,FAOSTAT,hypothese prudente,oui,derniere edition,2005-01-03,2026-11-03,0.0,0,Année N utilisée à partir du 1er janvier N+2,Annuelle
+FAO_PESTICIDES_CMR,2 offre physique,FAOSTAT,hypothese prudente,oui,derniere edition,2005-01-03,2026-11-03,0.0,0,Année N utilisée à partir du 1er janvier N+2,Annuelle
+FAO_PESTICIDES_CIV,2 offre physique,FAOSTAT,hypothese prudente,oui,derniere edition,2005-01-03,2026-11-03,0.0,0,Année N utilisée à partir du 1er janvier N+2,Annuelle
+FAO_PESTICIDES_DOM,2 offre physique,FAOSTAT,hypothese prudente,oui,derniere edition,2005-01-03,2026-11-03,0.0,0,Année N utilisée à partir du 1er janvier N+2,Annuelle
+FAO_PESTICIDES_ECU,2 offre physique,FAOSTAT,hypothese prudente,oui,derniere edition,2005-01-03,2026-11-03,0.0,0,Année N utilisée à partir du 1er janvier N+2,Annuelle
+FAO_PESTICIDES_GHA,2 offre physique,FAOSTAT,hypothese prudente,oui,derniere edition,2005-01-03,2026-11-03,0.0,0,Année N utilisée à partir du 1er janvier N+2,Annuelle
+FAO_PESTICIDES_IDN,2 offre physique,FAOSTAT,hypothese prudente,oui,derniere edition,2005-01-03,2026-11-03,0.0,0,Année N utilisée à partir du 1er janvier N+2,Annuelle
+FAO_PESTICIDES_NGA,2 offre physique,FAOSTAT,hypothese prudente,oui,derniere edition,2005-01-03,2026-11-03,0.0,0,Année N utilisée à partir du 1er janvier N+2,Annuelle
+FAO_PESTICIDES_PER,2 offre physique,FAOSTAT,hypothese prudente,oui,derniere edition,2005-01-03,2026-11-03,0.0,0,Année N utilisée à partir du 1er janvier N+2,Annuelle
+FAO_AZOTE_BRA,2 offre physique,FAOSTAT,hypothese prudente,oui,derniere edition,2005-01-03,2026-11-03,0.0,0,Année N utilisée à partir du 1er janvier N+2,Annuelle
+FAO_AZOTE_CMR,2 offre physique,FAOSTAT,hypothese prudente,oui,derniere edition,2005-01-03,2026-11-03,0.0,0,Année N utilisée à partir du 1er janvier N+2,Annuelle
+FAO_AZOTE_CIV,2 offre physique,FAOSTAT,hypothese prudente,oui,derniere edition,2005-01-03,2026-11-03,0.0,0,Année N utilisée à partir du 1er janvier N+2,Annuelle
+FAO_AZOTE_DOM,2 offre physique,FAOSTAT,hypothese prudente,oui,derniere edition,2005-01-03,2026-11-03,0.0,0,Année N utilisée à partir du 1er janvier N+2,Annuelle
+FAO_AZOTE_ECU,2 offre physique,FAOSTAT,hypothese prudente,oui,derniere edition,2005-01-03,2026-11-03,0.0,0,Année N utilisée à partir du 1er janvier N+2,Annuelle
+FAO_AZOTE_GHA,2 offre physique,FAOSTAT,hypothese prudente,oui,derniere edition,2005-01-03,2026-11-03,0.0,0,Année N utilisée à partir du 1er janvier N+2,Annuelle
+FAO_AZOTE_IDN,2 offre physique,FAOSTAT,hypothese prudente,oui,derniere edition,2005-01-03,2026-11-03,0.0,0,Année N utilisée à partir du 1er janvier N+2,Annuelle
+FAO_AZOTE_NGA,2 offre physique,FAOSTAT,hypothese prudente,oui,derniere edition,2005-01-03,2026-11-03,0.0,0,Année N utilisée à partir du 1er janvier N+2,Annuelle
+FAO_AZOTE_PER,2 offre physique,FAOSTAT,hypothese prudente,oui,derniere edition,2005-01-03,2026-11-03,0.0,0,Année N utilisée à partir du 1er janvier N+2,Annuelle

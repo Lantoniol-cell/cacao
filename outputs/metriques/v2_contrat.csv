@@ -1,0 +1,29 @@
+objet,mesure,valeur
+rendement 1 j,seances communes,5486.0
+rendement 1 j,correlation,0.9325
+rendement 1 j,variance brute / negociable,1.1062
+cumul,log brut,1.2734
+cumul,log negociable,0.9934
+cumul 2024,log brut - negociable,-0.4279
+ajustee par difference,seances a prix negatif ou nul,4406.0
+ajustee par difference,derniere annee avec un prix negatif,2023.0
+rendement 5 j,correlation,0.948
+rendement 5 j,part de signes opposes,0.054
+rendement 5 j,ecart-type de la difference,0.0159
+log-volatilite 5 j,correlation,0.9274
+log-volatilite 5 j,ecart moyen brut - negociable,0.0493
+rendement 20 j,correlation,0.9613
+rendement 20 j,part de signes opposes,0.0655
+rendement 20 j,ecart-type de la difference,0.0271
+log-volatilite 20 j,correlation,0.9553
+log-volatilite 20 j,ecart moyen brut - negociable,0.0599
+rendement 60 j,correlation,0.9683
+rendement 60 j,part de signes opposes,0.0732
+rendement 60 j,ecart-type de la difference,0.0412
+log-volatilite 60 j,correlation,0.9746
+log-volatilite 60 j,ecart moyen brut - negociable,0.0611
+rendement 120 j,correlation,0.9605
+rendement 120 j,part de signes opposes,0.0818
+rendement 120 j,ecart-type de la difference,0.0644
+log-volatilite 120 j,correlation,0.9833
+log-volatilite 120 j,ecart moyen brut - negociable,0.059

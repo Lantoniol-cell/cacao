@@ -20,3 +20,8 @@ carnet_de_bord.md
 site/_site/
 site/.quarto/
 site/_archive/
+
+outputs/*.log
+site_v2/_freeze/
+site_v2_en/_freeze/
+apercu_v2/

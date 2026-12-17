@@ -1,0 +1,61 @@
+---
+title: "Vingt ans d’histoire du cacao"
+subtitle: "Ruptures, crises et événements, analysés après coup"
+---
+
+```{python}
+#| include: false
+import sys
+sys.path.insert(0, '../site_v2')
+import _lib as L
+import _lib2 as V
+L.langue('fr')
+F = L.faits()
+G = V.faits()
+```
+
+Cette page décrit le passé. Elle ne contient aucune prévision.
+
+## Quand la volatilité a-t-elle changé de niveau ?
+
+```{python}
+L.montrer(V.fig_ruptures())
+```
+
+::: {.legende}
+Gris : volatilité de chaque mois. Brun : niveau moyen entre deux ruptures, repérées par un test statistique (Bai-Perron).
+:::
+
+Le même test ne trouve **aucune rupture du rendement moyen**. C’est l’agitation du marché qui change durablement, pas sa tendance.
+
+Ces dates sont connues après coup : le test a besoin d’au moins 20 mois de recul pour les repérer.
+
+## Quatre épisodes, quatre histoires
+
+```{python}
+V.tab_episodes()
+```
+
+::: {.legende}
+Contrat réellement détenu à New York, sans les sauts dus aux changements d’échéance. Solde : production moins consommation pour la campagne indiquée, estimation ICCO.
+:::
+
+La chute de 2016-2017 va avec un excédent mondial et la hausse de 2023-2025 avec un fort déficit. La concordance est claire, mais quatre épisodes ne suffisent pas à établir une règle.
+
+## Les événements marquants ont-ils fait bouger le prix ?
+
+On compare le mouvement du prix sur deux séances, à partir de l’annonce, à celui des périodes ordinaires. La liste des 13 événements a été fixée avant le calcul, et chaque date renvoie à sa source.
+
+```{python}
+V.tab_evenements()
+```
+
+::: {.legende}
+p corrigée : méthode de Holm, car 13 tests faits ensemble produisent facilement un faux positif.
+:::
+
+**Aucune réaction n’est significative après correction.** La plus forte suit le 30 septembre 2024, avec une baisse. Cela ne veut pas dire que ces décisions n’ont rien changé : elles ont pu être anticipées, ou agir lentement.
+
+## Quels facteurs accompagnent le prix ?
+
+Trois pages détaillent la méthode de base : la [sélection des variables par LASSO](selection.qmd), la [régression linéaire](regression.qmd) et l’[interprétation économique](interpretation.qmd).

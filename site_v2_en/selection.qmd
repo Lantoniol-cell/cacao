@@ -1,0 +1,131 @@
+---
+title: "LASSO variable selection"
+subtitle: "Which variables survive, and is it more than chance?"
+---
+
+```{python}
+#| include: false
+import sys
+sys.path.insert(0, '../site_v2')
+import _lib as L
+import _lib2 as V
+L.langue('en')
+F = L.faits()
+G = V.faits()
+```
+
+With 287 variables, an ordinary regression would always find links, even in noise. The LASSO adds a **penalty λ**: each variable must “pay” for its place. The stronger λ, the more coefficients fall to zero. λ is chosen by testing on periods that come after the training period, never by random splitting.
+
+## How many variables are kept?
+
+```{python}
+L.montrer(L.fig_nombre())
+```
+
+::: {.legende}
+Out of 287 candidates, 273 of which pass the quality filters at least once. Zero means the best forecast found is simply the past average.
+:::
+
+For the one-session return, the LASSO **never** keeps any variable. When it keeps some at 60 or 120 sessions, their number changes sharply from year to year. A solid economic relationship should be more constant.
+
+## Choosing the penalty
+
+The first curve shows the validation error for each λ; the second shows variables entering as λ falls. These charts use the full sample and are for illustration.
+
+::: {.panel-tabset}
+
+### Return 20
+
+```{python}
+L.montrer(L.fig_lambda('rendement', 20))
+```
+
+```{python}
+L.montrer(L.fig_chemin('rendement', 20))
+```
+
+### Return 60
+
+```{python}
+L.montrer(L.fig_lambda('rendement', 60))
+```
+
+```{python}
+L.montrer(L.fig_chemin('rendement', 60))
+```
+
+### Volatility 5
+
+```{python}
+L.montrer(L.fig_lambda('volatilite', 5))
+```
+
+```{python}
+L.montrer(L.fig_chemin('volatilite', 5))
+```
+
+### Volatility 20
+
+```{python}
+L.montrer(L.fig_lambda('volatilite', 20))
+```
+
+```{python}
+L.montrer(L.fig_chemin('volatilite', 20))
+```
+
+:::
+
+## Which variables come back most often?
+
+The LASSO is rerun for each test year, from 2010 to 2026. A variable is **stable** if it is kept at least 80% of the time. It is also compared with a **noise threshold**: the same procedure with a target shifted in time, which no longer has any link with the variables. A dark bar is above that threshold.
+
+::: {.panel-tabset}
+
+### Returns (main)
+
+```{python}
+L.montrer(L.fig_frequence('rendement'))
+```
+
+### Volatility
+
+```{python}
+L.montrer(L.fig_frequence('volatilite'))
+```
+
+:::
+
+## What if the LASSO picks between twin variables?
+
+Being selected does not mean being important. Among highly correlated variables, the LASSO often keeps only one, somewhat arbitrarily: each may then look unstable even though the factor they share is not. The calculation is therefore repeated by **group** of variables correlated at 70% or more. A group counts as kept as soon as one of its members is.
+
+The windows change too. **Expanding** windows keep the whole past and are therefore very similar; **rolling** 10-year windows overlap less.
+
+```{python}
+L.tab_groupes()
+```
+
+::: {.legende}
+For each target, the three most frequently kept groups. Complementary analysis, added after the first results.
+:::
+
+Grouping does not change the conclusion: for returns, **no group is stable**. The choice between twin variables therefore does not explain the instability observed. Short-term rates and the Lindt share even come back less often with rolling windows. For volatility, cocoa’s past volatility remains stable at 5 sessions in both cases.
+
+## Distribution across families
+
+Climate has 132 variables and production 9: comparing raw counts would favour climate. We therefore compare the **share of variables kept** within each family.
+
+```{python}
+L.montrer(L.fig_familles())
+```
+
+::: {.legende}
+A brown dot to the left of the grey one means the family is kept less often than if the target were noise.
+:::
+
+## Full comparison with noise
+
+```{python}
+L.tab_bruit()
+```

@@ -1,0 +1,82 @@
+---
+title: "Economic interpretation"
+subtitle: "What the results say about the market, and what they do not"
+aliases:
+  - familles.html
+  - impact.html
+---
+
+```{python}
+#| include: false
+import sys
+sys.path.insert(0, '../site_v2')
+import _lib as L
+import _lib2 as V
+L.langue('en')
+F = L.faits()
+G = V.faits()
+```
+
+## The most frequently kept variables
+
+The table shows every variable kept in at least 5 years for the same return or volatility target. “Robust” requires four conditions at once: stability, frequency above noise, constant sign and valid significance.
+
+```{python}
+L.tab_interpretation()
+```
+
+### Economic reading
+
+```{python}
+L.lectures()
+```
+
+Coefficients do not rank economic importance: they depend on the chosen scale, on the other variables kept and on uncertainty. None of them proves a cause.
+
+## Families compared
+
+```{python}
+L.tab_verdict()
+```
+
+::: {.legende}
+Rate: share of the family’s variables kept, over all years and horizons. Noise: same calculation with a shifted target. Only variables available in at least 8 years can be listed as most frequent.
+:::
+
+- **Markets and finance** is the only family above noise, only just, and mainly because of cocoa’s own past.
+- **Climate, production, biodiversity** do not exceed noise. Production data are annual and published late; the weather is watched by every market participant. Information that is already known may already be in the price.
+- **Geopolitics**: global or national indices probably capture cocoa-specific decisions poorly, such as the price guaranteed to farmers.
+- **Costs, demand**: nothing stable. The Lindt share comes back for 60-session returns, without any forecasting gain.
+- **Investors**: their positions do not predict the price, but they move with it, as shown below.
+
+These explanations are **hypotheses** consistent with the results; the study does not test them.
+
+## Explaining is not forecasting: the same-period analysis
+
+Here the 20-session cocoa return is related to changes in the factors over roughly the **same** 20 sessions. This is not a forecast: those changes would already have to be known.
+
+```{python}
+c = L.lire("lasso_coefficients")
+L.montrer(L.fig_coefficients(c[(c.inference == "exploratoire") & (c.cible == "contemporain")].sort_values("p"),
+                   "Same period: managed-money positions have the clearest link with the price", "Effect of one s.d. (log return)"))
+```
+
+::: {.legende}
+Exploratory inference, full sample: optimistic p-values.
+:::
+
+When managed money raises its net position by one standard deviation, cocoa gains about `{python} L.txt(L.pc(F['cftc'], 1))` over the same period. Three reservations:
+
+- causality may run both ways, since some funds follow trends and buy what is already rising;
+- the link is **not confirmed** by valid inference: on 2005–2015, the LASSO keeps the producers’ position instead, whose effect is no longer significant after correction;
+- out of sample, this analysis explains nothing beyond the mean (R² of `{python} L.txt(L.pc(F['r2_cont'], 1))`).
+
+## Robust or exploratory?
+
+| Finding | Level of evidence |
+|---|---|
+| Cocoa volatility persists | **Robust** at 5 sessions; same direction at 20 and 60 sessions |
+| The public factors tested do not improve price forecasts | **Consistent** across all tests, for these data and linear models |
+| Short-term rates, fall after a strong rise, Lindt share | Exploratory |
+| Managed-money positions and price move together | Exploratory, no causal direction |
+| Effect of weather, production or geopolitics on the price | Not demonstrated, nor ruled out |

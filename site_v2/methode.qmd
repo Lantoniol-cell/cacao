@@ -1,0 +1,95 @@
+---
+title: "Méthodologie"
+subtitle: "Comment les résultats sont obtenus, et leurs limites"
+aliases:
+  - exploratoire.html
+  - strategies.html
+---
+
+```{python}
+#| include: false
+import sys
+sys.path.insert(0, '../site_v2')
+import _lib as L
+import _lib2 as V
+L.langue('fr')
+F = L.faits()
+G = V.faits()
+```
+
+## Le principe : aucune information du futur
+
+Une donnée n’est utilisée qu’après sa date de publication, réelle ou estimée avec prudence. Les modèles sont réestimés chaque année sur le passé seul, puis jugés sur l’année suivante. Des tests automatiques remplacent les données futures par des valeurs fausses et vérifient que les prévisions ne changent pas.
+
+## Les résultats du LASSO tiennent-ils si l’on change la méthode ?
+
+Gain d’erreur face à la moyenne historique (rendements) ou au HAR (volatilité), sur 2022-2026. Négatif : le modèle fait moins bien.
+
+```{python}
+L.tab_robustesse()
+```
+
+::: {.legende}
+« Prix négociables » : rendements d’un contrat réellement détenu, sans faux sauts de changement de contrat (calcul sur données Bloomberg sous licence ; seuls les résultats agrégés sont publiés). Pour les rendements, un gain de 0 % signifie en général qu’aucune variable n’est retenue.
+:::
+
+Aucune variante ne change la conclusion.
+
+## Quelle taille de signal peut-on détecter ?
+
+Ne rien trouver ne suffit pas : encore faut-il que la méthode soit capable de trouver. On garde les vraies variables, mais on **simule** une cible qui contient un effet connu, puis on regarde si le LASSO le retrouve. Le tableau donne la part des 200 essais où la variable, ou une variable du même groupe, est retenue.
+
+```{python}
+L.tab_puissance()
+```
+
+::: {.legende}
+Cibles simulées, utilisées seulement pour tester la méthode. R² vrai : part de la variance due à l’effet introduit.
+:::
+
+À 5 séances, un effet qui explique 5 % de la variance est presque toujours trouvé. À 60 séances, il est manqué environ quatre fois sur cinq. L’absence de résultat écarte donc un effet net d’une seule variable à court terme, mais **pas un effet faible à long horizon**.
+
+## Spécification du LASSO + OLS
+
+| Étape | Choix |
+|---|---|
+| Cible principale | Rendement logarithmique à 1, 5, 20, 60 et 120 séances (LASSO puis OLS) |
+| Cibles complémentaires | Sens aux mêmes horizons (Logistic LASSO) ; logarithme de la volatilité à 5, 20, 60 et 120 séances (LASSO puis OLS) |
+| Prétraitement | Appris sur l’entraînement seul : bornes aux centiles 0,5 et 99,5, médiane pour les manquants, centrage-réduction, filtre de corrélation à 0,95 |
+| Choix de λ | 60 valeurs ; 5 découpes chronologiques internes ; erreur minimale |
+| Validation | Une année de test à la fois, fenêtre croissante ; développement 2010-2021, période finale 2022-2026 |
+| Écart | h séances entre entraînement et test, pour qu’aucune cible d’entraînement ne déborde sur le test |
+| Benchmarks | Rendements : marche aléatoire, moyenne historique. Sens : fréquence historique. Volatilité : moyenne, volatilité passée, HAR |
+| Réussite | Battre tous les benchmarks sur la période finale, p de Holm sous 5 % sur 14 modèles, et gain positif en développement |
+| Incertitude | Bootstrap par blocs (2 000 tirages), erreurs de Newey-West, Benjamini-Hochberg |
+| Seuil de bruit | 50 décalages circulaires de la cible |
+
+## Les autres familles de modèles
+
+| Famille | Modèles | Ce qu’elle teste |
+|---|---|---|
+| Séries temporelles | AR, ARX, HAR-RV, HAR-RV-X, GARCH, EGARCH | Le passé du prix et de la volatilité suffit-il ? |
+| Régimes | MS-AR, volatilité et HAR à régimes, mélange | Faut-il un modèle par état du marché ? |
+| Fondamentaux | Solde mondial, stocks, pente de la courbe, moyenne de prévisions | L’offre et la demande aident-elles de 3 à 12 mois ? |
+| Hybrides | Moyenne simple, poids inverses à l’erreur, poids optimaux | Combiner vaut-il mieux que choisir ? |
+
+Les règles de chaque famille ont été écrites et datées avant ses calculs. Les corrections de Holm sont faites famille par famille.
+
+## Limites
+
+- **La période finale n’est pas totalement vierge.** Une version précédente du projet, fondée sur des arbres de décision, avait déjà été évaluée sur 2010-2026. Les règles du LASSO ont été écrites après ces résultats, mais avant tout calcul du LASSO.
+- **La période finale a servi plusieurs fois.** Chaque nouvelle famille a été évaluée sur 2022-2026, déjà connue. Les hybrides, construits en dernier à partir de modèles déjà jugés, sont donc exploratoires. Seules des données futures peuvent confirmer un modèle.
+- **Un écart au plan.** Pour les hybrides à 120 séances, le minimum de prévisions passées a été abaissé de 700 à 600 avant tout résultat, car le seuil prévu était impossible à atteindre.
+- **Fourchettes trop étroites en crise.** Leur couverture réelle est affichée sur la page [Prévision](prevision.qmd).
+- **Pluie de 2026.** Les données CHIRPS indiquent un excès inhabituel en avril 2026, confirmé en partie seulement par les autres sources. Elles sont gardées telles quelles.
+- **Peu de fenêtres longues.** À 120 séances, 2022-2026 ne contient que 9 périodes indépendantes.
+- **Modèles linéaires.** Un effet de seuil, comme une sécheresse extrême, peut leur échapper.
+- **Facteurs absents.** Stocks certifiés, maladie du swollen shoot, prix garantis aux planteurs et orpaillage ne sont pas mesurés ici.
+- **Prévision, pas causalité.** L’absence de pouvoir prédictif ne prouve pas l’absence d’effet.
+- **Ce n’est pas un conseil d’investissement.**
+
+## Reproduire
+
+Les règles complètes sont aux points 19 à 27 de [`protocole.md`](https://github.com/Lantoniol-cell/cacao/blob/main/protocole.md). Le code est dans [`src/cacao/lasso.py`](https://github.com/Lantoniol-cell/cacao/blob/main/src/cacao/lasso.py) et [`scripts/54_lasso_ols.py`](https://github.com/Lantoniol-cell/cacao/blob/main/scripts/54_lasso_ols.py), avec des tests automatiques, dont un qui vérifie qu’aucune variable n’utilise le futur. Les autres familles sont dans les scripts 59 à 64. Les résultats sont dans `outputs/metriques/`, et la graine aléatoire est fixée à 42. Les analyses précédentes restent dans l’[historique du dépôt](https://github.com/Lantoniol-cell/cacao/tree/612c430).
+
+Projet individuel du cours de machine learning en finance (emlyon). Le code, les calculs et la rédaction ont été réalisés avec l’aide de Claude Code (Anthropic).

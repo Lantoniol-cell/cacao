@@ -1,0 +1,91 @@
+---
+title: "Forecasting lab"
+subtitle: "What the models announced beforehand, and what happened"
+---
+
+```{python}
+#| include: false
+import sys
+sys.path.insert(0, '../site_v2')
+import _lib as L
+import _lib2 as V
+L.langue('en')
+F = L.faits()
+G = V.faits()
+```
+
+## Forecast price and observed price
+
+Each point on the brown curve was computed only with data available at its date, then placed on the day it was trying to forecast.
+
+::: {.panel-tabset}
+
+### 120 sessions
+
+```{python}
+L.montrer(V.fig_trajectoire(120))
+```
+
+### 60 sessions
+
+```{python}
+L.montrer(V.fig_trajectoire(60))
+```
+
+### 20 sessions
+
+```{python}
+L.montrer(V.fig_trajectoire(20))
+```
+
+### 5 sessions
+
+```{python}
+L.montrer(V.fig_trajectoire(5))
+```
+
+:::
+
+::: {.legende}
+Logarithmic scale. Click “Fitted with hindsight” in the legend to show the model estimated over the whole period: it has already seen the prices it reproduces, so it is not a forecast. The isolated bar on the right is the last range, still open at the end of the study.
+:::
+
+**Why does the forecast seem to follow the price?** It starts from the price of the day, then adds a change that is often close to zero. The curve therefore looks like the price with a delay. That resemblance is not a success: at every horizon, assuming “the price does not move” does at least as well.
+
+## What next? Ranges rather than a single figure
+
+```{python}
+L.montrer(V.fig_futur())
+```
+
+```{python}
+V.tab_futur()
+```
+
+::: {.legende}
+Computation fixed at the last date of the study; it is not updated daily. Approximate dates, ignoring public holidays. Ranges are centred on the price of the day and their width follows the volatility forecast by the HAR. The recent price is on the [Price and news](marche.qmd) page.
+:::
+
+The LASSO + OLS points are shown for reference: this model did not beat the assumption of an unchanged price.
+
+## Are these ranges reliable?
+
+An 80% range should contain the price 8 times out of 10. Here is what actually happened.
+
+```{python}
+V.tab_couverture()
+```
+
+Adapting the width to volatility clearly improves the result since 2022, but the ranges remain **too narrow**, especially at long horizons: at 120 sessions, the 80% range contained the price in only `{python} L.txt(L.pc(G['c80_120'], 0))` of cases. These cases overlap heavily: at this horizon, the period contains only 9 independent windows.
+
+## Volatility, more predictable than the price
+
+```{python}
+L.montrer(V.fig_volatilite())
+```
+
+::: {.legende}
+Annualised volatility, at the forecast date. The HAR is a regression on three past volatilities (5, 20 and 60 sessions).
+:::
+
+The HAR follows large changes in level, but reacts late to sudden spikes. The [Evaluation](evaluation.qmd) page compares it with more complex models.

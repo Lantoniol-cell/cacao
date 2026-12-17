@@ -1,0 +1,59 @@
+---
+title: "Le prix du cacao : l’expliquer, le prévoir ?"
+subtitle: "Étude des contrats à terme de New York, 2005-2026"
+---
+
+```{python}
+#| include: false
+import sys
+sys.path.insert(0, '../site_v2')
+import _lib as L
+import _lib2 as V
+L.langue('fr')
+F = L.faits()
+G = V.faits()
+```
+
+::: {.reponse}
+Aucun des modèles testés ne prévoit, de façon démontrée, le prix du cacao mieux que l’hypothèse « le prix ne bouge pas ». Sa volatilité, elle, est en partie prévisible, surtout à partir de son propre passé.
+:::
+
+```{python}
+L.chiffres([
+  (L.nb(G['dernier'], 0) + " $/t", "dernier prix de l’étude, le " + G['date']),
+  (f"0 / {G['n_modeles']}", "combinaison de modèle, de cible et d’horizon remplit toutes les conditions de réussite"),
+  (L.pc(G['har20']), "de la volatilité à 20 séances expliquée hors échantillon par un modèle simple, le HAR"),
+])
+```
+
+```{python}
+L.montrer(V.fig_prix_regime())
+```
+
+::: {.legende}
+Prix de clôture de CC=F (Yahoo Finance). En beige : probabilité du régime agité supérieure à 50 %, calculée avec les seules données connues à la date.
+:::
+
+## Les réponses en bref
+
+```{python}
+V.tab_constats()
+```
+
+## Deux questions à ne pas confondre
+
+**Expliquer** : qu’est-ce qui a accompagné les mouvements passés ? Un modèle peut s’ajuster au passé parce qu’il l’a déjà vu. **Prévoir** : qu’aurait-on pu annoncer avec les seules informations publiées à l’époque ? Sur ce site, seul le second cas est appelé une prévision.
+
+Le rendement (de combien le prix bouge), le sens (hausse ou baisse) et la volatilité (avec quelle agitation) sont aussi trois problèmes différents, avec des modèles séparés.
+
+## La méthode de base
+
+1. Le **LASSO** trie 287 variables économiques, financières, climatiques, géopolitiques et agricoles.
+2. Une **régression linéaire** mesure l’effet de celles qui restent.
+3. Chaque prévision porte sur une année que le modèle n’a pas vue. La période 2022-2026, avec la crise de 2024, sert d’examen final.
+
+D’autres modèles ont ensuite été comparés à cette base : séries temporelles, régimes, fondamentaux et combinaisons.
+
+## Ce que l’étude ne dit pas
+
+Elle ne prouve pas que le climat ou l’offre sont sans effet sur le cacao. Elle montre que ces données publiques, une fois publiées, n’ont pas aidé à prévoir le prix. Un signal faible à long horizon a pu passer inaperçu : le [test de puissance](methode.qmd#quelle-taille-de-signal-peut-on-détecter) en donne la mesure.

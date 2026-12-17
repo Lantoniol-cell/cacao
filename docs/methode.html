@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Méthode et limites – Cacao</title>
+<title>Méthodologie – Le prix du cacao</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -26,16 +26,13 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
 </style>
 
 
-<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="site_libs/quarto-nav/headroom.min.js"></script>
 <script src="site_libs/clipboard/clipboard.min.js"></script>
-<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
-<script src="site_libs/quarto-search/fuse.min.js"></script>
-<script src="site_libs/quarto-search/quarto-search.js"></script>
-<meta name="quarto:offset" content="./">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -46,20 +43,8 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-48eea8e06ff06eb442a2daacfce5ac08.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-06d6948925a4694cc6dab87a1f40b774.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
-  "location": "navbar",
-  "copy-button": false,
-  "collapse-after": 3,
-  "panel-placement": "end",
-  "type": "overlay",
-  "limit": 50,
-  "keyboard-shortcut": [
-    "f",
-    "/",
-    "s"
-  ],
-  "show-item-context": false,
   "language": {
     "search-no-results-text": "Pas de résultats",
     "search-matching-documents-text": "documents trouvés",
@@ -74,6 +59,12 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Recherche"
   }
 }</script>
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+
 
 
 </head>
@@ -86,7 +77,7 @@ ul.task-list li input[type="checkbox"] {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">Cacao</span>
+    <span class="navbar-title">Le prix du cacao</span>
     </a>
   </div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Basculer la navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
@@ -96,57 +87,54 @@ ul.task-list li input[type="checkbox"] {
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
     <a class="nav-link" href="./index.html"> 
-<span class="menu-text">Accueil</span></a>
+<span class="menu-text">Synthèse</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./marche.html"> 
-<span class="menu-text">Marché du jour</span></a>
+    <a class="nav-link" href="./donnees.html"> 
+<span class="menu-text">Données</span></a>
   </li>  
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-données" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Données</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-histoire" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Histoire</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-données">    
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-histoire">    
         <li>
-    <a class="dropdown-item" href="./donnees.html">
- <span class="dropdown-text">Vue d’ensemble et familles</span></a>
+    <a class="dropdown-item" href="./historique.html">
+ <span class="dropdown-text">Épisodes et événements</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="./dictionnaire.html">
- <span class="dropdown-text">Dictionnaire des 328 variables</span></a>
+    <a class="dropdown-item" href="./selection.html">
+ <span class="dropdown-text">Sélection LASSO</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="./impact.html">
- <span class="dropdown-text">Météo et production</span></a>
+    <a class="dropdown-item" href="./regression.html">
+ <span class="dropdown-text">Régression</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./interpretation.html">
+ <span class="dropdown-text">Interprétation</span></a>
   </li>  
     </ul>
   </li>
-  <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-résultats" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Résultats</span>
-    </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-résultats">    
-        <li>
-    <a class="dropdown-item" href="./resultats.html">
- <span class="dropdown-text">Modèle face au benchmark</span></a>
+  <li class="nav-item">
+    <a class="nav-link" href="./regimes.html"> 
+<span class="menu-text">Régimes</span></a>
   </li>  
-        <li>
-    <a class="dropdown-item" href="./familles.html">
- <span class="dropdown-text">Familles de facteurs</span></a>
+  <li class="nav-item">
+    <a class="nav-link" href="./prevision.html"> 
+<span class="menu-text">Prévision</span></a>
   </li>  
-        <li>
-    <a class="dropdown-item" href="./exploratoire.html">
- <span class="dropdown-text">Pistes exploratoires</span></a>
+  <li class="nav-item">
+    <a class="nav-link" href="./fondamentaux.html"> 
+<span class="menu-text">Fondamentaux</span></a>
   </li>  
-        <li>
-    <a class="dropdown-item" href="./strategies.html">
- <span class="dropdown-text">Stratégies et courbe des futures</span></a>
+  <li class="nav-item">
+    <a class="nav-link" href="./evaluation.html"> 
+<span class="menu-text">Évaluation</span></a>
   </li>  
-    </ul>
-  </li>
   <li class="nav-item">
     <a class="nav-link active" href="./methode.html" aria-current="page"> 
-<span class="menu-text">Méthode et limites</span></a>
+<span class="menu-text">Méthode</span></a>
   </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
@@ -158,7 +146,6 @@ ul.task-list li input[type="checkbox"] {
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
 </div>
-            <div id="quarto-search" class="" title="Recherche"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -170,12 +157,14 @@ ul.task-list li input[type="checkbox"] {
         <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">Sur cette page</h2>
    
-  <ul>
-  <li><a href="#un-protocole-fixé-avant-les-résultats" id="toc-un-protocole-fixé-avant-les-résultats" class="nav-link active" data-scroll-target="#un-protocole-fixé-avant-les-résultats">Un protocole fixé avant les résultats</a></li>
-  <li><a href="#les-données-et-leur-délai-de-publication" id="toc-les-données-et-leur-délai-de-publication" class="nav-link" data-scroll-target="#les-données-et-leur-délai-de-publication">Les données et leur délai de publication</a></li>
+  <ul class="collapse">
+  <li><a href="#le-principe-aucune-information-du-futur" id="toc-le-principe-aucune-information-du-futur" class="nav-link active" data-scroll-target="#le-principe-aucune-information-du-futur">Le principe&nbsp;: aucune information du futur</a></li>
+  <li><a href="#les-résultats-du-lasso-tiennent-ils-si-lon-change-la-méthode" id="toc-les-résultats-du-lasso-tiennent-ils-si-lon-change-la-méthode" class="nav-link" data-scroll-target="#les-résultats-du-lasso-tiennent-ils-si-lon-change-la-méthode">Les résultats du LASSO tiennent-ils si l’on change la méthode&nbsp;?</a></li>
+  <li><a href="#quelle-taille-de-signal-peut-on-détecter" id="toc-quelle-taille-de-signal-peut-on-détecter" class="nav-link" data-scroll-target="#quelle-taille-de-signal-peut-on-détecter">Quelle taille de signal peut-on détecter&nbsp;?</a></li>
+  <li><a href="#spécification-du-lasso-ols" id="toc-spécification-du-lasso-ols" class="nav-link" data-scroll-target="#spécification-du-lasso-ols">Spécification du LASSO + OLS</a></li>
+  <li><a href="#les-autres-familles-de-modèles" id="toc-les-autres-familles-de-modèles" class="nav-link" data-scroll-target="#les-autres-familles-de-modèles">Les autres familles de modèles</a></li>
   <li><a href="#limites" id="toc-limites" class="nav-link" data-scroll-target="#limites">Limites</a></li>
-  <li><a href="#extensions" id="toc-extensions" class="nav-link" data-scroll-target="#extensions">Extensions</a></li>
-  <li><a href="#usage-de-lintelligence-artificielle" id="toc-usage-de-lintelligence-artificielle" class="nav-link" data-scroll-target="#usage-de-lintelligence-artificielle">Usage de l’intelligence artificielle</a></li>
+  <li><a href="#reproduire" id="toc-reproduire" class="nav-link" data-scroll-target="#reproduire">Reproduire</a></li>
   </ul>
 </nav>
     </div>
@@ -184,7 +173,8 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Méthode et limites</h1>
+<h1 class="title">Méthodologie</h1>
+<p class="subtitle lead">Comment les résultats sont obtenus, et leurs limites</p>
 </div>
 
 
@@ -201,9 +191,168 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="un-protocole-fixé-avant-les-résultats" class="level2">
-<h2 class="anchored" data-anchor-id="un-protocole-fixé-avant-les-résultats">Un protocole fixé avant les résultats</h2>
-<p>Toutes les règles ont été écrites dans <code>protocole.md</code> et validées le 7 novembre 2026, <strong>avant</strong> le premier modèle à facteurs : cibles, horizons, réglages, benchmark, critère de réussite, mesure de l’impact des familles. Les seules analyses ajoutées ensuite sont signalées comme exploratoires.</p>
+<section id="le-principe-aucune-information-du-futur" class="level2">
+<h2 class="anchored" data-anchor-id="le-principe-aucune-information-du-futur">Le principe&nbsp;: aucune information du futur</h2>
+<p>Une donnée n’est utilisée qu’après sa date de publication, réelle ou estimée avec prudence. Les modèles sont réestimés chaque année sur le passé seul, puis jugés sur l’année suivante. Des tests automatiques remplacent les données futures par des valeurs fausses et vérifient que les prévisions ne changent pas.</p>
+</section>
+<section id="les-résultats-du-lasso-tiennent-ils-si-lon-change-la-méthode" class="level2">
+<h2 class="anchored" data-anchor-id="les-résultats-du-lasso-tiennent-ils-si-lon-change-la-méthode">Les résultats du LASSO tiennent-ils si l’on change la méthode&nbsp;?</h2>
+<p>Gain d’erreur face à la moyenne historique (rendements) ou au HAR (volatilité), sur 2022-2026. Négatif&nbsp;: le modèle fait moins bien.</p>
+<div id="453f96f1" class="cell" data-execution_count="2">
+<div class="cell-output cell-output-display" data-execution_count="2">
+<div class="table-large">
+<table class="res caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Modèle</th>
+<th class="n" data-quarto-table-cell-role="th">Principal</th>
+<th class="n" data-quarto-table-cell-role="th">Pénalité plus forte (1 écart-type)</th>
+<th class="n" data-quarto-table-cell-role="th">Fenêtre de 10 ans</th>
+<th class="n" data-quarto-table-cell-role="th">Sans le passé du cacao</th>
+<th class="n" data-quarto-table-cell-role="th">Prix négociables</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td class="court">Rendement 1 séance</td>
+<td class="n">0,0&nbsp;%</td>
+<td class="n">0,0&nbsp;%</td>
+<td class="n">0,0&nbsp;%</td>
+<td class="n">0,0&nbsp;%</td>
+<td class="n">0,0&nbsp;%</td>
+</tr>
+<tr class="even">
+<td class="court">Rendement 5 séances</td>
+<td class="n">0,0&nbsp;%</td>
+<td class="n">0,0&nbsp;%</td>
+<td class="n">−0,1&nbsp;%</td>
+<td class="n">0,0&nbsp;%</td>
+<td class="n">0,0&nbsp;%</td>
+</tr>
+<tr class="odd">
+<td class="court">Rendement 20 séances</td>
+<td class="n">−0,4&nbsp;%</td>
+<td class="n">0,0&nbsp;%</td>
+<td class="n">−7,5&nbsp;%</td>
+<td class="n">0,0&nbsp;%</td>
+<td class="n">0,0&nbsp;%</td>
+</tr>
+<tr class="even">
+<td class="court">Rendement 60 séances</td>
+<td class="n">−6,1&nbsp;%</td>
+<td class="n">0,0&nbsp;%</td>
+<td class="n">−16,5&nbsp;%</td>
+<td class="n">−8,6&nbsp;%</td>
+<td class="n">−5,6&nbsp;%</td>
+</tr>
+<tr class="odd">
+<td class="court">Rendement 120 séances</td>
+<td class="n">−36,5&nbsp;%</td>
+<td class="n">0,0&nbsp;%</td>
+<td class="n">−23,8&nbsp;%</td>
+<td class="n">−36,7&nbsp;%</td>
+<td class="n">−32,5&nbsp;%</td>
+</tr>
+<tr class="even">
+<td class="court">Volatilité 5 séances</td>
+<td class="n">−11,1&nbsp;%</td>
+<td class="n">−60,2&nbsp;%</td>
+<td class="n">−30,4&nbsp;%</td>
+<td class="n">−92,4&nbsp;%</td>
+<td class="n">−18,5&nbsp;%</td>
+</tr>
+<tr class="odd">
+<td class="court">Volatilité 20 séances</td>
+<td class="n">−39,7&nbsp;%</td>
+<td class="n">−336,4&nbsp;%</td>
+<td class="n">−120,1&nbsp;%</td>
+<td class="n">−261,0&nbsp;%</td>
+<td class="n">−43,8&nbsp;%</td>
+</tr>
+<tr class="even">
+<td class="court">Volatilité 60 séances</td>
+<td class="n">−63,9&nbsp;%</td>
+<td class="n">−327,9&nbsp;%</td>
+<td class="n">−120,0&nbsp;%</td>
+<td class="n">−191,2&nbsp;%</td>
+<td class="n">−51,2&nbsp;%</td>
+</tr>
+<tr class="odd">
+<td class="court">Volatilité 120 séances</td>
+<td class="n">−105,9&nbsp;%</td>
+<td class="n">−190,6&nbsp;%</td>
+<td class="n">−190,5&nbsp;%</td>
+<td class="n">−115,2&nbsp;%</td>
+<td class="n">−35,6&nbsp;%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="legende">
+<p>«&nbsp;Prix négociables&nbsp;»&nbsp;: rendements d’un contrat réellement détenu, sans faux sauts de changement de contrat (calcul sur données Bloomberg sous licence&nbsp;; seuls les résultats agrégés sont publiés). Pour les rendements, un gain de 0&nbsp;% signifie en général qu’aucune variable n’est retenue.</p>
+</div>
+<p>Aucune variante ne change la conclusion.</p>
+</section>
+<section id="quelle-taille-de-signal-peut-on-détecter" class="level2">
+<h2 class="anchored" data-anchor-id="quelle-taille-de-signal-peut-on-détecter">Quelle taille de signal peut-on détecter&nbsp;?</h2>
+<p>Ne rien trouver ne suffit pas&nbsp;: encore faut-il que la méthode soit capable de trouver. On garde les vraies variables, mais on <strong>simule</strong> une cible qui contient un effet connu, puis on regarde si le LASSO le retrouve. Le tableau donne la part des 200 essais où la variable, ou une variable du même groupe, est retenue.</p>
+<div id="e1c9dd86" class="cell" data-execution_count="3">
+<div class="cell-output cell-output-display" data-execution_count="3">
+<div class="table-large">
+<table class="res caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">R² vrai de l’effet</th>
+<th class="n" data-quarto-table-cell-role="th">5 séances</th>
+<th class="n" data-quarto-table-cell-role="th">20 séances</th>
+<th class="n" data-quarto-table-cell-role="th">60 séances</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td class="court">1&nbsp;%</td>
+<td class="n">18&nbsp;%</td>
+<td class="n">4&nbsp;%</td>
+<td class="n">4&nbsp;%</td>
+</tr>
+<tr class="even">
+<td class="court">2&nbsp;%</td>
+<td class="n">48&nbsp;%</td>
+<td class="n">12&nbsp;%</td>
+<td class="n">8&nbsp;%</td>
+</tr>
+<tr class="odd">
+<td class="court">5&nbsp;%</td>
+<td class="n">94&nbsp;%</td>
+<td class="n">38&nbsp;%</td>
+<td class="n">20&nbsp;%</td>
+</tr>
+<tr class="even">
+<td class="court">10&nbsp;%</td>
+<td class="n">100&nbsp;%</td>
+<td class="n">78&nbsp;%</td>
+<td class="n">50&nbsp;%</td>
+</tr>
+<tr class="odd">
+<td class="court">20&nbsp;%</td>
+<td class="n">100&nbsp;%</td>
+<td class="n">98&nbsp;%</td>
+<td class="n">84&nbsp;%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="legende">
+<p>Cibles simulées, utilisées seulement pour tester la méthode. R² vrai&nbsp;: part de la variance due à l’effet introduit.</p>
+</div>
+<p>À 5 séances, un effet qui explique 5&nbsp;% de la variance est presque toujours trouvé. À 60 séances, il est manqué environ quatre fois sur cinq. L’absence de résultat écarte donc un effet net d’une seule variable à court terme, mais <strong>pas un effet faible à long horizon</strong>.</p>
+</section>
+<section id="spécification-du-lasso-ols" class="level2">
+<h2 class="anchored" data-anchor-id="spécification-du-lasso-ols">Spécification du LASSO + OLS</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -211,49 +360,56 @@ ul.task-list li input[type="checkbox"] {
 </colgroup>
 <thead>
 <tr class="header">
-<th>Élément</th>
+<th>Étape</th>
 <th>Choix</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Cibles</td>
-<td>Sens du rendement à 1, 5, 20, 60 et 120 séances ; volatilité réalisée à 5, 20, 60 et 120 séances</td>
+<td>Cible principale</td>
+<td>Rendement logarithmique à 1, 5, 20, 60 et 120 séances (LASSO puis OLS)</td>
 </tr>
 <tr class="even">
+<td>Cibles complémentaires</td>
+<td>Sens aux mêmes horizons (Logistic LASSO)&nbsp;; logarithme de la volatilité à 5, 20, 60 et 120 séances (LASSO puis OLS)</td>
+</tr>
+<tr class="odd">
+<td>Prétraitement</td>
+<td>Appris sur l’entraînement seul&nbsp;: bornes aux centiles 0,5 et 99,5, médiane pour les manquants, centrage-réduction, filtre de corrélation à 0,95</td>
+</tr>
+<tr class="even">
+<td>Choix de λ</td>
+<td>60 valeurs&nbsp;; 5 découpes chronologiques internes&nbsp;; erreur minimale</td>
+</tr>
+<tr class="odd">
 <td>Validation</td>
-<td>Une année de test à la fois, de 2010 à 2026, entraînement sur tout le passé</td>
-</tr>
-<tr class="odd">
-<td>Purge</td>
-<td>h séances entre l’entraînement et le test, égale à l’horizon</td>
+<td>Une année de test à la fois, fenêtre croissante&nbsp;; développement 2010-2021, période finale 2022-2026</td>
 </tr>
 <tr class="even">
-<td>Modèles</td>
-<td>Gradient Boosting (principal) et Random Forest (contrôle), réglages fixés, <code>random_state=42</code></td>
+<td>Écart</td>
+<td>h séances entre entraînement et test, pour qu’aucune cible d’entraînement ne déborde sur le test</td>
 </tr>
 <tr class="odd">
-<td>Benchmark</td>
-<td>Meilleur modèle sans facteurs : majorité, persistance, momentum, logistique sur le prix passé ; pour la volatilité, persistance ou moyenne passée</td>
+<td>Benchmarks</td>
+<td>Rendements&nbsp;: marche aléatoire, moyenne historique. Sens&nbsp;: fréquence historique. Volatilité&nbsp;: moyenne, volatilité passée, HAR</td>
 </tr>
 <tr class="even">
 <td>Réussite</td>
-<td>Battre le benchmark sur 2010-2026 <strong>et</strong> en lecture de contrôle, avec un intervalle à 99,4 % qui exclut zéro</td>
+<td>Battre tous les benchmarks sur la période finale, p de Holm sous 5&nbsp;% sur 14 modèles, et gain positif en développement</td>
 </tr>
 <tr class="odd">
-<td>Lecture de contrôle</td>
-<td>Sans fenêtres de passage d’échéance jusqu’à 20 séances ; jours de saut neutralisés à 60 et 120 séances</td>
+<td>Incertitude</td>
+<td>Bootstrap par blocs (2 000 tirages), erreurs de Newey-West, Benjamini-Hochberg</td>
 </tr>
 <tr class="even">
-<td>Impact des familles</td>
-<td>Retrait d’une famille à la fois (principal), SHAP (secondaire) ; pas de classement si le benchmark n’est pas battu</td>
+<td>Seuil de bruit</td>
+<td>50 décalages circulaires de la cible</td>
 </tr>
 </tbody>
 </table>
 </section>
-<section id="les-données-et-leur-délai-de-publication" class="level2">
-<h2 class="anchored" data-anchor-id="les-données-et-leur-délai-de-publication">Les données et leur délai de publication</h2>
-<p>Une donnée n’entre dans le modèle qu’une fois publiée, <strong>strictement avant</strong> la séance. C’est la règle qui évite le <em>look-ahead bias</em>.</p>
+<section id="les-autres-familles-de-modèles" class="level2">
+<h2 class="anchored" data-anchor-id="les-autres-familles-de-modèles">Les autres familles de modèles</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -263,91 +419,54 @@ ul.task-list li input[type="checkbox"] {
 <thead>
 <tr class="header">
 <th>Famille</th>
-<th>Sources</th>
-<th>Délai appliqué</th>
+<th>Modèles</th>
+<th>Ce qu’elle teste</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Marché et finance</td>
-<td>Yahoo Finance (CC=F, dollar, taux, actions du chocolat), CFTC</td>
-<td>Clôture précédente ; CFTC le vendredi</td>
+<td>Séries temporelles</td>
+<td>AR, ARX, HAR-RV, HAR-RV-X, GARCH, EGARCH</td>
+<td>Le passé du prix et de la volatilité suffit-il&nbsp;?</td>
 </tr>
 <tr class="even">
-<td>Climat</td>
-<td>ERA5 (pluie quotidienne), CHIRPS (pluie mensuelle), NASA POWER (température, humidité, sol, rayonnement, vent), ONI</td>
-<td>ERA5 7 jours ; CHIRPS le 25 du mois suivant ; NASA 3 à 6 jours ; ONI environ 45 jours</td>
+<td>Régimes</td>
+<td>MS-AR, volatilité et HAR à régimes, mélange</td>
+<td>Faut-il un modèle par état du marché&nbsp;?</td>
 </tr>
 <tr class="odd">
-<td>Prévisions météo</td>
-<td>GEFS de la NOAA, jours 2 à 10, corrigées par pays face à CHIRPS</td>
-<td>Séance suivant l’émission</td>
+<td>Fondamentaux</td>
+<td>Solde mondial, stocks, pente de la courbe, moyenne de prévisions</td>
+<td>L’offre et la demande aident-elles de 3 à 12 mois&nbsp;?</td>
 </tr>
 <tr class="even">
-<td>Biodiversité</td>
-<td>Incendies FIRMS (NASA), pesticides et azote FAOSTAT, rendement FAOSTAT</td>
-<td>1 jour ; FAOSTAT au 1er janvier N+2</td>
-</tr>
-<tr class="odd">
-<td>Production et offre</td>
-<td>Production FAOSTAT</td>
-<td>1er janvier N+2</td>
-</tr>
-<tr class="even">
-<td>Coûts de production</td>
-<td>Pétrole, gaz, change (cedi, roupie, naira, euro), engrais (Banque mondiale)</td>
-<td>Clôture précédente ; prix mensuels 5 jours après le mois</td>
-</tr>
-<tr class="odd">
-<td>Investisseurs et biais</td>
-<td>Positions CFTC, Google Trends, presse GDELT</td>
-<td>Trends 5 jours après le mois ; GDELT 1 jour</td>
-</tr>
-<tr class="even">
-<td>Géopolitique</td>
-<td>Indice GPR (Caldara et Iacoviello), événements GDELT</td>
-<td>GPR quotidien 7 jours ; GDELT 1 jour</td>
-</tr>
-<tr class="odd">
-<td>Demande et substituts</td>
-<td>Sucre, huile de palme, café robusta, actions du chocolat</td>
-<td>Comme le marché</td>
+<td>Hybrides</td>
+<td>Moyenne simple, poids inverses à l’erreur, poids optimaux</td>
+<td>Combiner vaut-il mieux que choisir&nbsp;?</td>
 </tr>
 </tbody>
 </table>
-<p>Les données météo portent sur <strong>349 points</strong> des zones de cacao, repérés avec MapSPAM 2010. Ils sont pondérés dans chaque pays, puis entre pays par les parts de production FAOSTAT de l’année N-2.</p>
+<p>Les règles de chaque famille ont été écrites et datées avant ses calculs. Les corrections de Holm sont faites famille par famille.</p>
 </section>
 <section id="limites" class="level2">
 <h2 class="anchored" data-anchor-id="limites">Limites</h2>
 <ul>
-<li><strong>Sauts d’échéance.</strong> CC=F change de contrat : les sauts de prix, jusqu’à 30 % en 2024, sont repérés après coup. La lecture de contrôle les traite, sans les supprimer.</li>
-<li><strong>Peu d’observations indépendantes à long terme.</strong> Environ 70 fenêtres indépendantes à 60 séances et 35 à 120 séances sur 2010-2026.</li>
-<li><strong>Données révisées.</strong> FAOSTAT est pris dans sa version actuelle, pas celle connue à l’époque. Les reprévisions GEFS 2005-2019 ont été produites après coup.</li>
-<li><strong>Sources météo imparfaites.</strong> La pluie NASA a un biais humide en 2020-2023, et l’ERA5 dérive face à CHIRPS en Afrique de l’Ouest. La correction de la température GEFS hérite du biais de la NASA.</li>
-<li><strong>Délais de publication</strong> en partie supposés (FIRMS, ONI, Google Trends).</li>
-<li><strong>Données absentes.</strong> Pas de série de stocks utilisable : sur Bloomberg, les stocks certifiés de New York ne remontent qu’à 2023, et ceux de Londres sont introuvables (ICE les vend séparément). Rien non plus sur l’empoisonnement des sols, le swollen shoot ou l’orpaillage. Les incendies 2026 manquent.</li>
-<li><strong>Prix uniquement.</strong> La conclusion porte sur la prévision du prix et de la volatilité, pas sur l’effet causal des facteurs sur la production.</li>
+<li><strong>La période finale n’est pas totalement vierge.</strong> Une version précédente du projet, fondée sur des arbres de décision, avait déjà été évaluée sur 2010-2026. Les règles du LASSO ont été écrites après ces résultats, mais avant tout calcul du LASSO.</li>
+<li><strong>La période finale a servi plusieurs fois.</strong> Chaque nouvelle famille a été évaluée sur 2022-2026, déjà connue. Les hybrides, construits en dernier à partir de modèles déjà jugés, sont donc exploratoires. Seules des données futures peuvent confirmer un modèle.</li>
+<li><strong>Un écart au plan.</strong> Pour les hybrides à 120 séances, le minimum de prévisions passées a été abaissé de 700 à 600 avant tout résultat, car le seuil prévu était impossible à atteindre.</li>
+<li><strong>Fourchettes trop étroites en crise.</strong> Leur couverture réelle est affichée sur la page <a href="./prevision.html">Prévision</a>.</li>
+<li><strong>Pluie de 2026.</strong> Les données CHIRPS indiquent un excès inhabituel en avril 2026, confirmé en partie seulement par les autres sources. Elles sont gardées telles quelles.</li>
+<li><strong>Peu de fenêtres longues.</strong> À 120 séances, 2022-2026 ne contient que 9 périodes indépendantes.</li>
+<li><strong>Modèles linéaires.</strong> Un effet de seuil, comme une sécheresse extrême, peut leur échapper.</li>
+<li><strong>Facteurs absents.</strong> Stocks certifiés, maladie du swollen shoot, prix garantis aux planteurs et orpaillage ne sont pas mesurés ici.</li>
+<li><strong>Prévision, pas causalité.</strong> L’absence de pouvoir prédictif ne prouve pas l’absence d’effet.</li>
+<li><strong>Ce n’est pas un conseil d’investissement.</strong></li>
 </ul>
 </section>
-<section id="extensions" class="level2">
-<h2 class="anchored" data-anchor-id="extensions">Extensions</h2>
-<ul>
-<li>Stocks certifiés ICE sur une longue période (source payante).</li>
-<li>Ajouter les variables de la courbe des futures aux modèles de prévision, avec des règles écrites avant calcul.</li>
-<li>Poids MapSPAM 2020 corrigé et poids ICCO.</li>
-<li>Prévisions saisonnières, au lieu de prévisions à 10 jours.</li>
-<li>Données de positions plus fines et données d’options pour la volatilité implicite.</li>
-</ul>
-</section>
-<section id="usage-de-lintelligence-artificielle" class="level2">
-<h2 class="anchored" data-anchor-id="usage-de-lintelligence-artificielle">Usage de l’intelligence artificielle</h2>
-<p>Ce projet a été mené avec <strong>Claude Code</strong> (Anthropic), qui a écrit les scripts de collecte, de nettoyage et de modélisation, ainsi que ce site. Chaque choix de méthode a été validé à la main avant d’être appliqué : sources de pluie, protocole, traitement des ruptures GEFS, pistes exploratoires. Chaque étape a été consignée dans un journal de travail, qui note pour chaque tâche ce que l’IA a fait et comment le résultat a été vérifié. Règles imposées à l’IA :</p>
-<ul>
-<li>ne jamais inventer de données ;</li>
-<li>recouper tout événement daté auprès d’une source de premier plan ;</li>
-<li>n’utiliser une donnée qu’une fois publiée ;</li>
-<li>fixer les règles du modèle avant de voir les résultats.</li>
-</ul>
+<section id="reproduire" class="level2">
+<h2 class="anchored" data-anchor-id="reproduire">Reproduire</h2>
+<p>Les règles complètes sont aux points 19 à 27 de <a href="https://github.com/Lantoniol-cell/cacao/blob/main/protocole.md"><code>protocole.md</code></a>. Le code est dans <a href="https://github.com/Lantoniol-cell/cacao/blob/main/src/cacao/lasso.py"><code>src/cacao/lasso.py</code></a> et <a href="https://github.com/Lantoniol-cell/cacao/blob/main/scripts/54_lasso_ols.py"><code>scripts/54_lasso_ols.py</code></a>, avec des tests automatiques, dont un qui vérifie qu’aucune variable n’utilise le futur. Les autres familles sont dans les scripts 59 à 64. Les résultats sont dans <code>outputs/metriques/</code>, et la graine aléatoire est fixée à 42. Les analyses précédentes restent dans l’<a href="https://github.com/Lantoniol-cell/cacao/tree/612c430">historique du dépôt</a>.</p>
+<p>Projet individuel du cours de machine learning en finance (emlyon). Le code, les calculs et la rédaction ont été réalisés avec l’aide de Claude Code (Anthropic).</p>
 
 
 </section>
@@ -842,13 +961,24 @@ ul.task-list li input[type="checkbox"] {
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-      &nbsp;
-    </div>   
+<p>Projet de recherche individuel, emlyon. Résultats de modèles, pas un conseil d’investissement.</p>
+</div>   
     <div class="nav-footer-center">
-<p>Projet individuel, cours de machine learning en finance (emlyon). Analyse menée avec l’aide de Claude Code ; détails dans la page Méthode.</p>
-</div>
-    <div class="nav-footer-right">
       &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item">
+    <a class="nav-link" href="./marche.html">
+<p>Cours et actualités du jour</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="https://github.com/Lantoniol-cell/cacao">
+<p>GitHub</p>
+</a>
+  </li>  
+</ul>
     </div>
   </div>
 </footer>

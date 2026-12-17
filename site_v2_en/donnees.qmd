@@ -1,0 +1,55 @@
+---
+title: "Market data and variables"
+subtitle: "The New York contract and 251 public series"
+aliases:
+  - dictionnaire.html
+---
+
+```{python}
+#| include: false
+import sys
+sys.path.insert(0, '../site_v2')
+import _lib as L
+import _lib2 as V
+L.langue('en')
+F = L.faits()
+G = V.faits()
+```
+
+The dataset follows the New York cocoa futures contract (CC=F), session by session, from 3 January 2005 to 3 November 2026. It has 328 columns, but **not all of them are explanatory variables**: 251 are, 19 are targets, 8 are controls and 50 are robustness series. The 251 series give 287 candidate variables, because prices are measured over several windows.
+
+```{python}
+L.montrer(L.fig_prix())
+```
+
+::: {.legende}
+CC=F closing price (Yahoo Finance). Final period in beige.
+:::
+
+## The eight families
+
+```{python}
+L.tab_donnees()
+```
+
+::: {.legende}
+A data point only enters the model after its publication date, strictly before the session. Some lags are cautious assumptions. Only cocoa’s own past includes the close of the forecast day.
+:::
+
+The analyses added to the LASSO use two more sources: the bulletins of the International Cocoa Organization (ICCO), recorded edition by edition to know which figures were published at each date, and licensed Bloomberg prices. The latter are not published here: only aggregate results appear.
+
+## Data quality
+
+The audit checked dates, duplicates, missing values and target alignment. Five points matter when reading the results:
+
+- **Late series.** ERA5 rainfall starts in 2008 and cocoa news in 2017. A series is only used if it covers 70% of the training data, so cocoa news stays excluded.
+- **Fires.** The 2026 data are missing.
+- **Near-duplicates.** When two variables are more than 95% correlated, only one is kept. Together with the coverage filter, 14 of the 287 candidates are never tested. Remaining collinearity is measured on the [Regression](regression.qmd) page.
+- **Revised data.** FAOSTAT and the El Niño index are used in their current version, not the one known at the time.
+- **Contract changes.** CC=F switches from one contract to the next: 106 jump days carry 9% of return variance. A test with tradable prices controls for this.
+
+## Series dictionary
+
+```{python}
+L.dictionnaire()
+```

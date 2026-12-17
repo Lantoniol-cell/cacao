@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Évaluation des modèles – Le prix du cacao</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-06d6948925a4694cc6dab87a1f40b774.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "language": {
+    "search-no-results-text": "Pas de résultats",
+    "search-matching-documents-text": "documents trouvés",
+    "search-copy-link-title": "Copier le lien vers la recherche",
+    "search-hide-matches-text": "Cacher les correspondances additionnelles",
+    "search-more-match-text": "correspondance de plus dans ce document",
+    "search-more-matches-text": "correspondances de plus dans ce document",
+    "search-clear-button-title": "Effacer",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Annuler",
+    "search-submit-button-title": "Envoyer",
+    "search-label": "Recherche"
+  }
+}</script>
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+
+
+
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Aller au contenu principal</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site web">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Le prix du cacao</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Basculer la navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Synthèse</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./donnees.html"> 
+<span class="menu-text">Données</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-histoire" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Histoire</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-histoire">    
+        <li>
+    <a class="dropdown-item" href="./historique.html">
+ <span class="dropdown-text">Épisodes et événements</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./selection.html">
+ <span class="dropdown-text">Sélection LASSO</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./regression.html">
+ <span class="dropdown-text">Régression</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./interpretation.html">
+ <span class="dropdown-text">Interprétation</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="./regimes.html"> 
+<span class="menu-text">Régimes</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./prevision.html"> 
+<span class="menu-text">Prévision</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./fondamentaux.html"> 
+<span class="menu-text">Fondamentaux</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="./evaluation.html" aria-current="page"> 
+<span class="menu-text">Évaluation</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./methode.html"> 
+<span class="menu-text">Méthode</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://lantoniol-cell.github.io/cacao/en/"> 
+<span class="menu-text">English</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Sur cette page</h2>
+   
+  <ul class="collapse">
+  <li><a href="#le-bilan" id="toc-le-bilan" class="nav-link active" data-scroll-target="#le-bilan">Le bilan</a></li>
+  <li><a href="#prévoir-le-rendement" id="toc-prévoir-le-rendement" class="nav-link" data-scroll-target="#prévoir-le-rendement">Prévoir le rendement</a></li>
+  <li><a href="#prévoir-la-volatilité" id="toc-prévoir-la-volatilité" class="nav-link" data-scroll-target="#prévoir-la-volatilité">Prévoir la volatilité</a></li>
+  <li><a href="#les-mêmes-modèles-pendant-trois-épisodes" id="toc-les-mêmes-modèles-pendant-trois-épisodes" class="nav-link" data-scroll-target="#les-mêmes-modèles-pendant-trois-épisodes">Les mêmes modèles pendant trois épisodes</a></li>
+  <li><a href="#quels-modèles-restent-dans-la-course" id="toc-quels-modèles-restent-dans-la-course" class="nav-link" data-scroll-target="#quels-modèles-restent-dans-la-course">Quels modèles restent dans la course&nbsp;?</a></li>
+  <li><a href="#la-méthode-de-base-en-détail" id="toc-la-méthode-de-base-en-détail" class="nav-link" data-scroll-target="#la-méthode-de-base-en-détail">La méthode de base en détail</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Évaluation des modèles</h1>
+<p class="subtitle lead">Toutes les comparaisons, y compris les échecs</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="le-bilan" class="level2">
+<h2 class="anchored" data-anchor-id="le-bilan">Le bilan</h2>
+<div id="2a8185f0" class="cell" data-execution_count="2">
+<div class="cell-output cell-output-display" data-execution_count="2">
+<div class="table-large">
+<table class="res caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Groupe de modèles</th>
+<th data-quarto-table-cell-role="th">Cible</th>
+<th class="n" data-quarto-table-cell-role="th">Testés</th>
+<th class="n" data-quarto-table-cell-role="th">Gain positif depuis 2022</th>
+<th class="n" data-quarto-table-cell-role="th">… et significatif après correction</th>
+<th class="n" data-quarto-table-cell-role="th">Réussite complète</th>
+<th class="n" data-quarto-table-cell-role="th">Plus petite p corrigée</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>LASSO + OLS et Logistic LASSO</td>
+<td>rendement, volatilité, sens</td>
+<td class="n">14</td>
+<td class="n">0</td>
+<td class="n">0</td>
+<td class="n">0</td>
+<td class="n">1,000</td>
+</tr>
+<tr class="even">
+<td>Modèles autorégressifs et de volatilité</td>
+<td>rendement, volatilité</td>
+<td class="n">24</td>
+<td class="n">12</td>
+<td class="n">0</td>
+<td class="n">0</td>
+<td class="n">0,144</td>
+</tr>
+<tr class="odd">
+<td class="court">Modèles à régimes</td>
+<td>rendement, volatilité</td>
+<td class="n">16</td>
+<td class="n">5</td>
+<td class="n">0</td>
+<td class="n">0</td>
+<td class="n">0,080</td>
+</tr>
+<tr class="even">
+<td>Fondamentaux, de 3 à 12 mois</td>
+<td>rendement</td>
+<td class="n">12</td>
+<td class="n">0</td>
+<td class="n">0</td>
+<td class="n">0</td>
+<td class="n">1,000</td>
+</tr>
+<tr class="odd">
+<td class="court">Hybrides (exploratoire)</td>
+<td>rendement, volatilité</td>
+<td class="n">24</td>
+<td class="n">5</td>
+<td class="n">0</td>
+<td class="n">0</td>
+<td class="n">0,060</td>
+</tr>
+<tr class="even">
+<td class="court"><strong>Total</strong></td>
+<td></td>
+<td class="n"><strong>90</strong></td>
+<td class="n"><strong>22</strong></td>
+<td class="n"><strong>0</strong></td>
+<td class="n"><strong>0</strong></td>
+<td class="n"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="legende">
+<p>Un test est une combinaison de modèle, de cible et d’horizon. Réussite complète&nbsp;: battre tous les benchmarks depuis 2022, avec une p corrigée sous 5&nbsp;%, et un gain déjà positif avant 2022.</p>
+</div>
+<p>Les trois conditions répondent à trois pièges&nbsp;: un benchmark trop facile, un succès dû au nombre d’essais, et un modèle qui ne marche que pendant une crise.</p>
+</section>
+<section id="prévoir-le-rendement" class="level2">
+<h2 class="anchored" data-anchor-id="prévoir-le-rendement">Prévoir le rendement</h2>
+<p>Gain d’erreur depuis 2022, face au benchmark le plus difficile. Négatif&nbsp;: le modèle fait moins bien.</p>
+<div id="b322b56d" class="cell" data-execution_count="3">
+<div class="cell-output cell-output-display" data-execution_count="3">
+<div class="table-large">
+<table class="res caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Modèle</th>
+<th class="n" data-quarto-table-cell-role="th" style="padding-right: .5rem">5 séances</th>
+<th class="n" data-quarto-table-cell-role="th" style="padding-right: .5rem">20 séances</th>
+<th class="n" data-quarto-table-cell-role="th" style="padding-right: .5rem">60 séances</th>
+<th class="n" data-quarto-table-cell-role="th" style="padding-right: .5rem">120 séances</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>AR</td>
+<td class="n" style="background-color: rgb(246,242,237) !important; padding: .42rem .5rem">−1,4&nbsp;%</td>
+<td class="n" style="background-color: rgb(243,234,225) !important; padding: .42rem .5rem">−5,5&nbsp;%</td>
+<td class="n" style="background-color: rgb(245,241,235) !important; padding: .42rem .5rem">−2,1&nbsp;%</td>
+<td class="n" style="background-color: rgb(245,239,232) !important; padding: .42rem .5rem">−3,1&nbsp;%</td>
+</tr>
+<tr class="even">
+<td>ARX (courbe, fonds, dollar)</td>
+<td class="n" style="background-color: rgb(240,227,215) !important; padding: .42rem .5rem">−8,8&nbsp;%</td>
+<td class="n" style="background-color: rgb(228,193,169) !important; padding: .42rem .5rem">−25,0&nbsp;%</td>
+<td class="n" style="background-color: rgb(229,194,170) !important; padding: .42rem .5rem">−24,6&nbsp;%</td>
+<td class="n" style="background-color: rgb(230,197,173) !important; padding: .42rem .5rem">−23,3&nbsp;%</td>
+</tr>
+<tr class="odd">
+<td>AR à régimes (MS-AR)</td>
+<td class="n" style="background-color: rgb(247,244,240) !important; padding: .42rem .5rem">−0,5&nbsp;%</td>
+<td class="n" style="background-color: rgb(246,243,238) !important; padding: .42rem .5rem">−1,1&nbsp;%</td>
+<td class="n" style="background-color: rgb(247,244,240) !important; padding: .42rem .5rem">−0,5&nbsp;%</td>
+<td class="n" style="background-color: rgb(247,245,241) !important; padding: .42rem .5rem">+0,2&nbsp;%</td>
+</tr>
+<tr class="even">
+<td>LASSO + OLS</td>
+<td class="n" style="background-color: rgb(247,245,241) !important; padding: .42rem .5rem">−0,1&nbsp;%</td>
+<td class="n" style="background-color: rgb(247,244,239) !important; padding: .42rem .5rem">−0,6&nbsp;%</td>
+<td class="n" style="background-color: rgb(242,231,222) !important; padding: .42rem .5rem">−6,7&nbsp;%</td>
+<td class="n" style="background-color: rgb(218,165,129) !important; padding: .42rem .5rem">−38,6&nbsp;%</td>
+</tr>
+<tr class="odd">
+<td>Hybride : moyenne simple</td>
+<td class="n" style="background-color: rgb(247,244,240) !important; padding: .42rem .5rem">−0,3&nbsp;%</td>
+<td class="n" style="background-color: rgb(245,240,235) !important; padding: .42rem .5rem">−2,2&nbsp;%</td>
+<td class="n" style="background-color: rgb(245,238,232) !important; padding: .42rem .5rem">−3,2&nbsp;%</td>
+<td class="n" style="background-color: rgb(242,230,221) !important; padding: .42rem .5rem">−7,0&nbsp;%</td>
+</tr>
+<tr class="even">
+<td>Hybride : erreur inverse</td>
+<td class="n" style="background-color: rgb(247,244,240) !important; padding: .42rem .5rem">−0,3&nbsp;%</td>
+<td class="n" style="background-color: rgb(245,240,235) !important; padding: .42rem .5rem">−2,2&nbsp;%</td>
+<td class="n" style="background-color: rgb(245,238,231) !important; padding: .42rem .5rem">−3,3&nbsp;%</td>
+<td class="n" style="background-color: rgb(242,230,220) !important; padding: .42rem .5rem">−7,2&nbsp;%</td>
+</tr>
+<tr class="odd">
+<td>Hybride : poids optimaux</td>
+<td class="n" style="background-color: rgb(245,239,233) !important; padding: .42rem .5rem">−2,9&nbsp;%</td>
+<td class="n" style="background-color: rgb(241,230,220) !important; padding: .42rem .5rem">−7,4&nbsp;%</td>
+<td class="n" style="background-color: rgb(236,216,200) !important; padding: .42rem .5rem">−14,0&nbsp;%</td>
+<td class="n" style="background-color: rgb(240,225,213) !important; padding: .42rem .5rem">−9,5&nbsp;%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+<section id="prévoir-la-volatilité" class="level2">
+<h2 class="anchored" data-anchor-id="prévoir-la-volatilité">Prévoir la volatilité</h2>
+<div id="22c7d776" class="cell" data-execution_count="4">
+<div class="cell-output cell-output-display" data-execution_count="4">
+<div class="table-large">
+<table class="res caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Modèle</th>
+<th class="n" data-quarto-table-cell-role="th" style="padding-right: .5rem">5 séances</th>
+<th class="n" data-quarto-table-cell-role="th" style="padding-right: .5rem">20 séances</th>
+<th class="n" data-quarto-table-cell-role="th" style="padding-right: .5rem">60 séances</th>
+<th class="n" data-quarto-table-cell-role="th" style="padding-right: .5rem">120 séances</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>LASSO + OLS</td>
+<td class="n" style="background-color: rgb(239,222,209) !important; padding: .42rem .5rem">−11,1&nbsp;%</td>
+<td class="n" style="background-color: rgb(217,163,126) !important; padding: .42rem .5rem">−39,7&nbsp;%</td>
+<td class="n" style="background-color: rgb(217,162,125) !important; padding: .42rem .5rem">−80,0&nbsp;%</td>
+<td class="n" style="background-color: rgb(217,162,125) !important; padding: .42rem .5rem">−115,4&nbsp;%</td>
+</tr>
+<tr class="even">
+<td>HAR-RV</td>
+<td class="n" style="background-color: rgb(227,232,234) !important; padding: .42rem .5rem">+7,7&nbsp;%</td>
+<td class="n" style="background-color: rgb(208,220,228) !important; padding: .42rem .5rem">+14,9&nbsp;%</td>
+<td class="n" style="background-color: rgb(247,245,241) !important; padding: .42rem .5rem">−0,1&nbsp;%</td>
+<td class="n" style="background-color: rgb(243,233,224) !important; padding: .42rem .5rem">−5,9&nbsp;%</td>
+</tr>
+<tr class="odd">
+<td>HAR-RV-X</td>
+<td class="n" style="background-color: rgb(219,228,232) !important; padding: .42rem .5rem">+10,6&nbsp;%</td>
+<td class="n" style="background-color: rgb(183,205,221) !important; padding: .42rem .5rem">+24,0&nbsp;%</td>
+<td class="n" style="background-color: rgb(237,239,238) !important; padding: .42rem .5rem">+3,6&nbsp;%</td>
+<td class="n" style="background-color: rgb(240,226,214) !important; padding: .42rem .5rem">−9,3&nbsp;%</td>
+</tr>
+<tr class="even">
+<td>GARCH</td>
+<td class="n" style="background-color: rgb(240,241,239) !important; padding: .42rem .5rem">+2,5&nbsp;%</td>
+<td class="n" style="background-color: rgb(215,225,231) !important; padding: .42rem .5rem">+12,0&nbsp;%</td>
+<td class="n" style="background-color: rgb(223,230,233) !important; padding: .42rem .5rem">+9,0&nbsp;%</td>
+<td class="n" style="background-color: rgb(211,223,230) !important; padding: .42rem .5rem">+13,5&nbsp;%</td>
+</tr>
+<tr class="odd">
+<td>EGARCH</td>
+<td class="n" style="background-color: rgb(241,241,239) !important; padding: .42rem .5rem">+2,4&nbsp;%</td>
+<td class="n" style="background-color: rgb(228,233,235) !important; padding: .42rem .5rem">+7,3&nbsp;%</td>
+<td class="n" style="background-color: rgb(245,238,232) !important; padding: .42rem .5rem">−3,2&nbsp;%</td>
+<td class="n" style="background-color: rgb(241,241,239) !important; padding: .42rem .5rem">+2,2&nbsp;%</td>
+</tr>
+<tr class="even">
+<td>Volatilité à régimes</td>
+<td class="n" style="background-color: rgb(221,172,139) !important; padding: .42rem .5rem">−35,0&nbsp;%</td>
+<td class="n" style="background-color: rgb(217,162,125) !important; padding: .42rem .5rem">−99,5&nbsp;%</td>
+<td class="n" style="background-color: rgb(217,162,125) !important; padding: .42rem .5rem">−138,5&nbsp;%</td>
+<td class="n" style="background-color: rgb(217,162,125) !important; padding: .42rem .5rem">−94,7&nbsp;%</td>
+</tr>
+<tr class="odd">
+<td>HAR à régimes</td>
+<td class="n" style="background-color: rgb(242,232,223) !important; padding: .42rem .5rem">−6,2&nbsp;%</td>
+<td class="n" style="background-color: rgb(246,243,238) !important; padding: .42rem .5rem">−1,2&nbsp;%</td>
+<td class="n" style="background-color: rgb(245,239,233) !important; padding: .42rem .5rem">−2,8&nbsp;%</td>
+<td class="n" style="background-color: rgb(242,242,239) !important; padding: .42rem .5rem">+2,0&nbsp;%</td>
+</tr>
+<tr class="even">
+<td>Mélange HAR / HAR-RV-X selon le régime</td>
+<td class="n" style="background-color: rgb(220,228,232) !important; padding: .42rem .5rem">+10,0&nbsp;%</td>
+<td class="n" style="background-color: rgb(192,211,223) !important; padding: .42rem .5rem">+20,7&nbsp;%</td>
+<td class="n" style="background-color: rgb(243,243,240) !important; padding: .42rem .5rem">+1,3&nbsp;%</td>
+<td class="n" style="background-color: rgb(241,228,217) !important; padding: .42rem .5rem">−8,2&nbsp;%</td>
+</tr>
+<tr class="odd">
+<td>Hybride : moyenne simple</td>
+<td class="n" style="background-color: rgb(246,241,235) !important; padding: .42rem .5rem">−1,9&nbsp;%</td>
+<td class="n" style="background-color: rgb(242,232,223) !important; padding: .42rem .5rem">−6,0&nbsp;%</td>
+<td class="n" style="background-color: rgb(231,202,180) !important; padding: .42rem .5rem">−21,0&nbsp;%</td>
+<td class="n" style="background-color: rgb(235,211,194) !important; padding: .42rem .5rem">−16,2&nbsp;%</td>
+</tr>
+<tr class="even">
+<td>Hybride : erreur inverse</td>
+<td class="n" style="background-color: rgb(246,243,238) !important; padding: .42rem .5rem">−0,9&nbsp;%</td>
+<td class="n" style="background-color: rgb(243,242,240) !important; padding: .42rem .5rem">+1,7&nbsp;%</td>
+<td class="n" style="background-color: rgb(241,228,218) !important; padding: .42rem .5rem">−8,0&nbsp;%</td>
+<td class="n" style="background-color: rgb(241,228,217) !important; padding: .42rem .5rem">−8,4&nbsp;%</td>
+</tr>
+<tr class="odd">
+<td>Hybride : poids optimaux</td>
+<td class="n" style="background-color: rgb(236,238,238) !important; padding: .42rem .5rem">+4,1&nbsp;%</td>
+<td class="n" style="background-color: rgb(216,226,231) !important; padding: .42rem .5rem">+11,7&nbsp;%</td>
+<td class="n" style="background-color: rgb(223,230,233) !important; padding: .42rem .5rem">+9,0&nbsp;%</td>
+<td class="n" style="background-color: rgb(222,229,233) !important; padding: .42rem .5rem">+9,5&nbsp;%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="legende">
+<p>Bleu&nbsp;: erreur plus faible que le meilleur benchmark. Orangé&nbsp;: erreur plus forte. Couleurs plafonnées à ±40&nbsp;%.</p>
+</div>
+<p>Plusieurs modèles de volatilité font mieux que les benchmarks depuis 2022. Pourquoi ne pas les déclarer gagnants&nbsp;? Voici les six cas les plus proches de la réussite.</p>
+<div id="0bf4e2c1" class="cell" data-execution_count="5">
+<div class="cell-output cell-output-display" data-execution_count="5">
+<div class="table-large">
+<table class="res caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Modèle</th>
+<th data-quarto-table-cell-role="th">Horizon</th>
+<th class="n" data-quarto-table-cell-role="th">Gain depuis 2022</th>
+<th class="n" data-quarto-table-cell-role="th">p brute</th>
+<th class="n" data-quarto-table-cell-role="th">p corrigée</th>
+<th class="n" data-quarto-table-cell-role="th">Gain avant 2022</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td class="court">Hybride : poids optimaux</td>
+<td>5 séances</td>
+<td class="n">+4,1&nbsp;%</td>
+<td class="n">0,002</td>
+<td class="n">0,060</td>
+<td class="n">−3,0&nbsp;%</td>
+</tr>
+<tr class="even">
+<td>Mélange HAR / HAR-RV-X selon le régime</td>
+<td>5 séances</td>
+<td class="n">+10,0&nbsp;%</td>
+<td class="n">0,005</td>
+<td class="n">0,080</td>
+<td class="n">−1,2&nbsp;%</td>
+</tr>
+<tr class="odd">
+<td class="court">HAR-RV-X</td>
+<td>20 séances</td>
+<td class="n">+24,0&nbsp;%</td>
+<td class="n">0,006</td>
+<td class="n">0,144</td>
+<td class="n">−18,5&nbsp;%</td>
+</tr>
+<tr class="even">
+<td class="court">HAR-RV-X</td>
+<td>5 séances</td>
+<td class="n">+10,6&nbsp;%</td>
+<td class="n">0,006</td>
+<td class="n">0,144</td>
+<td class="n">−5,2&nbsp;%</td>
+</tr>
+<tr class="odd">
+<td class="court">GARCH</td>
+<td>20 séances</td>
+<td class="n">+12,0&nbsp;%</td>
+<td class="n">0,008</td>
+<td class="n">0,176</td>
+<td class="n">−6,0&nbsp;%</td>
+</tr>
+<tr class="even">
+<td class="court">Hybride : poids optimaux</td>
+<td>20 séances</td>
+<td class="n">+11,7&nbsp;%</td>
+<td class="n">0,008</td>
+<td class="n">0,184</td>
+<td class="n">−10,2&nbsp;%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<p>Aucun ne passe sous 5&nbsp;% après correction, et <strong>tous faisaient moins bien qu’un benchmark avant 2022</strong>. Les choisir aujourd’hui reviendrait à choisir après avoir vu le résultat. Ce sont des pistes à vérifier sur des données futures.</p>
+</section>
+<section id="les-mêmes-modèles-pendant-trois-épisodes" class="level2">
+<h2 class="anchored" data-anchor-id="les-mêmes-modèles-pendant-trois-épisodes">Les mêmes modèles pendant trois épisodes</h2>
+<p>Gain sur la volatilité à 20 séances, face au HAR.</p>
+<div id="08a773f6" class="cell" data-execution_count="6">
+<div class="cell-output cell-output-display" data-execution_count="6">
+<div class="table-large">
+<table class="res caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Modèle</th>
+<th class="n" data-quarto-table-cell-role="th">2016-2017</th>
+<th class="n" data-quarto-table-cell-role="th">2020-2021</th>
+<th class="n" data-quarto-table-cell-role="th">2023-2025</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td class="court">HAR-RV</td>
+<td class="n">+24&nbsp;%</td>
+<td class="n">−31&nbsp;%</td>
+<td class="n">+17&nbsp;%</td>
+</tr>
+<tr class="even">
+<td class="court">HAR-RV-X</td>
+<td class="n">−19&nbsp;%</td>
+<td class="n">−41&nbsp;%</td>
+<td class="n">+32&nbsp;%</td>
+</tr>
+<tr class="odd">
+<td class="court">GARCH</td>
+<td class="n">+11&nbsp;%</td>
+<td class="n">−14&nbsp;%</td>
+<td class="n">+13&nbsp;%</td>
+</tr>
+<tr class="even">
+<td class="court">EGARCH</td>
+<td class="n">+8&nbsp;%</td>
+<td class="n">−1&nbsp;%</td>
+<td class="n">+8&nbsp;%</td>
+</tr>
+<tr class="odd">
+<td>Mélange HAR / HAR-RV-X selon le régime</td>
+<td class="n">+2&nbsp;%</td>
+<td class="n">−5&nbsp;%</td>
+<td class="n">+30&nbsp;%</td>
+</tr>
+<tr class="even">
+<td class="court">LASSO + OLS</td>
+<td class="n">+4&nbsp;%</td>
+<td class="n">−25&nbsp;%</td>
+<td class="n">−50&nbsp;%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<p>Un modèle utile pendant la crise de 2023-2025 pouvait être nuisible en 2020-2021. C’est une raison de plus de rester prudent.</p>
+</section>
+<section id="quels-modèles-restent-dans-la-course" class="level2">
+<h2 class="anchored" data-anchor-id="quels-modèles-restent-dans-la-course">Quels modèles restent dans la course&nbsp;?</h2>
+<p>Le <em>model confidence set</em> écarte les modèles nettement moins bons que les autres. Ceux qui restent ne peuvent pas être départagés avec les données disponibles.</p>
+<div id="82f17c21" class="cell" data-execution_count="7">
+<div class="cell-output cell-output-display" data-execution_count="7">
+<div class="table-large">
+<table class="res caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Modèle</th>
+<th data-quarto-table-cell-role="th">5 séances</th>
+<th data-quarto-table-cell-role="th">20 séances</th>
+<th data-quarto-table-cell-role="th">60 séances</th>
+<th data-quarto-table-cell-role="th">120 séances</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td class="court">HAR-RV-X</td>
+<td>gardé</td>
+<td>gardé</td>
+<td>gardé</td>
+<td>gardé</td>
+</tr>
+<tr class="even">
+<td class="court">GARCH</td>
+<td>gardé</td>
+<td>gardé</td>
+<td>gardé</td>
+<td>gardé</td>
+</tr>
+<tr class="odd">
+<td class="court">EGARCH</td>
+<td>gardé</td>
+<td>gardé</td>
+<td>gardé</td>
+<td>gardé</td>
+</tr>
+<tr class="even">
+<td class="court">HAR-RV</td>
+<td>gardé</td>
+<td>gardé</td>
+<td>gardé</td>
+<td>gardé</td>
+</tr>
+<tr class="odd">
+<td class="court">HAR</td>
+<td>gardé</td>
+<td>–</td>
+<td>–</td>
+<td>gardé</td>
+</tr>
+<tr class="even">
+<td class="court">Volatilité passée</td>
+<td>–</td>
+<td>–</td>
+<td>gardé</td>
+<td>gardé</td>
+</tr>
+<tr class="odd">
+<td class="court">LASSO + OLS</td>
+<td>gardé</td>
+<td>–</td>
+<td>–</td>
+<td>gardé</td>
+</tr>
+<tr class="even">
+<td class="court">Moyenne historique</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="legende">
+<p>Volatilité, depuis 2022. Le tableau compare les séries temporelles, LASSO + OLS et les benchmarks.</p>
+</div>
+</section>
+<section id="la-méthode-de-base-en-détail" class="level2">
+<h2 class="anchored" data-anchor-id="la-méthode-de-base-en-détail">La méthode de base en détail</h2>
+<div id="9e45cf7e" class="cell" data-execution_count="8">
+<div class="cell-output cell-output-display">
+<p class="titre-fig">Aucun modèle ne fait mieux que son benchmark sur la période finale</p>
+</div>
+<div class="cell-output cell-output-display">
+<div style="height:470px; width:100%;">                        <script>window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-4.1.1.min.js" integrity="sha256-O24V1F27f8pb0glCkelh3cVHLNiHAJ5gCaVtq2aNch8=" crossorigin="anonymous"></script>                <div id="3d4c90dc-e29a-4e82-8b09-13405cc04d5b" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("3d4c90dc-e29a-4e82-8b09-13405cc04d5b")) {                    Plotly.newPlot(                        "3d4c90dc-e29a-4e82-8b09-13405cc04d5b",                        [{"hoverinfo":"skip","line":{"color":"#cfc9be","width":5},"mode":"lines","x":[-150.0,-12.692354689032948],"y":["Volatilit\u00e9 120 s\u00e9ances","Volatilit\u00e9 120 s\u00e9ances"],"type":"scatter"},{"hoverinfo":"skip","line":{"color":"#cfc9be","width":5},"mode":"lines","x":[-150.0,-24.687302440171294],"y":["Volatilit\u00e9 60 s\u00e9ances","Volatilit\u00e9 60 s\u00e9ances"],"type":"scatter"},{"hoverinfo":"skip","line":{"color":"#cfc9be","width":5},"mode":"lines","x":[-69.29527141861267,-17.14113276787651],"y":["Volatilit\u00e9 20 s\u00e9ances","Volatilit\u00e9 20 s\u00e9ances"],"type":"scatter"},{"hoverinfo":"skip","line":{"color":"#cfc9be","width":5},"mode":"lines","x":[-23.52766561262841,-1.7108816442620614],"y":["Volatilit\u00e9 5 s\u00e9ances","Volatilit\u00e9 5 s\u00e9ances"],"type":"scatter"},{"hoverinfo":"skip","line":{"color":"#cfc9be","width":5},"mode":"lines","x":[-4.86500316747009e-13,4.165515507266431e-12],"y":["Sens 120 s\u00e9ances","Sens 120 s\u00e9ances"],"type":"scatter"},{"hoverinfo":"skip","line":{"color":"#cfc9be","width":5},"mode":"lines","x":[-2.9620030038776016e-13,-2.5382391457136728e-14],"y":["Sens 60 s\u00e9ances","Sens 60 s\u00e9ances"],"type":"scatter"},{"hoverinfo":"skip","line":{"color":"#cfc9be","width":5},"mode":"lines","x":[-3.997915309574181e-15,7.581031446906778e-15],"y":["Sens 20 s\u00e9ances","Sens 20 s\u00e9ances"],"type":"scatter"},{"hoverinfo":"skip","line":{"color":"#cfc9be","width":5},"mode":"lines","x":[-2.0635170908044767e-12,5.677737272275935e-13],"y":["Sens 5 s\u00e9ances","Sens 5 s\u00e9ances"],"type":"scatter"},{"hoverinfo":"skip","line":{"color":"#cfc9be","width":5},"mode":"lines","x":[-3.8277996479237294e-14,1.0188292585605145e-13],"y":["Sens 1 s\u00e9ance","Sens 1 s\u00e9ance"],"type":"scatter"},{"hoverinfo":"skip","line":{"color":"#cfc9be","width":5},"mode":"lines","x":[-89.89068020928688,-0.5690360690423779],"y":["Rendement 120 s\u00e9ances","Rendement 120 s\u00e9ances"],"type":"scatter"},{"hoverinfo":"skip","line":{"color":"#cfc9be","width":5},"mode":"lines","x":[-15.084644519658594,0.09646588911852977],"y":["Rendement 60 s\u00e9ances","Rendement 60 s\u00e9ances"],"type":"scatter"},{"hoverinfo":"skip","line":{"color":"#cfc9be","width":5},"mode":"lines","x":[-2.3593685691388,1.0508987957190463],"y":["Rendement 20 s\u00e9ances","Rendement 20 s\u00e9ances"],"type":"scatter"},{"hoverinfo":"skip","line":{"color":"#cfc9be","width":5},"mode":"lines","x":[-0.6258062149835831,0.4913674672803455],"y":["Rendement 5 s\u00e9ances","Rendement 5 s\u00e9ances"],"type":"scatter"},{"hoverinfo":"skip","line":{"color":"#cfc9be","width":5},"mode":"lines","x":[-0.1056326833018205,0.08282374907129997],"y":["Rendement 1 s\u00e9ance","Rendement 1 s\u00e9ance"],"type":"scatter"},{"customdata":[["\u2212115,4\u00a0%","\u2212269,4\u00a0%","\u221212,7\u00a0%","volatilit\u00e9 pass\u00e9e"],["\u221280,0\u00a0%","\u2212156,7\u00a0%","\u221224,7\u00a0%","volatilit\u00e9 pass\u00e9e"],["\u221239,7\u00a0%","\u221269,3\u00a0%","\u221217,1\u00a0%","HAR"],["\u221211,1\u00a0%","\u221223,5\u00a0%","\u22121,7\u00a0%","HAR"],["0,0\u00a0%","0,0\u00a0%","0,0\u00a0%","fr\u00e9quence historique"],["0,0\u00a0%","0,0\u00a0%","0,0\u00a0%","fr\u00e9quence historique"],["0,0\u00a0%","0,0\u00a0%","0,0\u00a0%","fr\u00e9quence historique"],["0,0\u00a0%","0,0\u00a0%","0,0\u00a0%","fr\u00e9quence historique"],["0,0\u00a0%","0,0\u00a0%","0,0\u00a0%","fr\u00e9quence historique"],["\u221238,6\u00a0%","\u221289,9\u00a0%","\u22120,6\u00a0%","marche al\u00e9atoire"],["\u22126,7\u00a0%","\u221215,1\u00a0%","+0,1\u00a0%","marche al\u00e9atoire"],["\u22120,6\u00a0%","\u22122,4\u00a0%","+1,1\u00a0%","marche al\u00e9atoire"],["\u22120,1\u00a0%","\u22120,6\u00a0%","+0,5\u00a0%","marche al\u00e9atoire"],["0,0\u00a0%","\u22120,1\u00a0%","+0,1\u00a0%","marche al\u00e9atoire"]],"hovertemplate":"%{y}\u003cbr\u003e%{customdata[0]} face \u00e0 %{customdata[3]}\u003cbr\u003eIC 95 % : %{customdata[1]} ; %{customdata[2]}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#9a5528","line":{"color":"#fff","width":2},"size":10},"mode":"markers","x":{"dtype":"f8","bdata":"JsvH+FHaXMB4FpQ7Gf1TwEa5YXJ73EPA\u002f5P0tqAZJsAAAAAAAOB1PQAAAAAAwEK9AAAAAAAACT0AAAAAAOhsvQAAAAAAACk9VD7lQGNNQ8AKJBV9HbIawBD4f8ZQ8+K\u002fAPMbrDwWr78Alj4LYLSAvw=="},"y":["Volatilit\u00e9 120 s\u00e9ances","Volatilit\u00e9 60 s\u00e9ances","Volatilit\u00e9 20 s\u00e9ances","Volatilit\u00e9 5 s\u00e9ances","Sens 120 s\u00e9ances","Sens 60 s\u00e9ances","Sens 20 s\u00e9ances","Sens 5 s\u00e9ances","Sens 1 s\u00e9ance","Rendement 120 s\u00e9ances","Rendement 60 s\u00e9ances","Rendement 20 s\u00e9ances","Rendement 5 s\u00e9ances","Rendement 1 s\u00e9ance"],"type":"scatter"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05},"margin":{"b":0,"l":0,"r":0,"t":30}}},"shapes":[{"line":{"color":"#22201d","width":1},"type":"line","x0":0,"x1":0,"xref":"x","y0":0,"y1":1,"yref":"y domain"}],"annotations":[{"font":{"size":11.5},"showarrow":false,"text":"mieux \u2192","x":0,"xanchor":"left","xshift":3,"y":1.0,"yanchor":"bottom","yref":"paper"}],"xaxis":{"range":[-150.0,40],"ticksuffix":" %","title":{"text":"R\u00e9duction de l\u2019erreur"},"gridcolor":"#ebe7e0","zeroline":false,"linecolor":"#cfc9be"},"margin":{"l":155,"r":20,"t":30,"b":50},"font":{"family":"system-ui, -apple-system, \"Segoe UI\", sans-serif","size":12.5,"color":"#5f5a52"},"legend":{"orientation":"h","x":0,"xanchor":"left","y":1.01,"yanchor":"bottom"},"hoverlabel":{"font":{"color":"#22201d"},"bgcolor":"#fff","bordercolor":"#cfc9be"},"meta":{"titre":"Aucun mod\u00e8le ne fait mieux que son benchmark sur la p\u00e9riode finale"},"height":470,"paper_bgcolor":"#fff","plot_bgcolor":"#fff","showlegend":false,"separators":",\u202f","yaxis":{"gridcolor":"#ebe7e0","zeroline":false,"linecolor":"#cfc9be"}},                        {"displayModeBar": false, "responsive": true}                    )                };            </script>        </div>
+</div>
+</div>
+<div class="legende">
+<p>LASSO + OLS pour le rendement et la volatilité, Logistic LASSO pour le sens. Barres&nbsp;: intervalles à 95&nbsp;% par bootstrap de blocs, coupés à −150&nbsp;%. Les erreurs détaillées sont sur la page <a href="./regression.html">Régression</a>.</p>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script>
+// Bouton de langue : pointe vers la meme page dans la version anglaise (dossier en/).
+(function () {
+  var page = location.pathname.split('/').pop() || 'index.html';
+  document.querySelectorAll('a.nav-link').forEach(function (a) {
+    if (a.textContent.trim() === 'English') { a.href = 'en/' + page + location.hash; a.setAttribute('hreflang', 'en'); }
+  });
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copié");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copié");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Code défilable","output":"Sortie défilable"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Projet de recherche individuel, emlyon. Résultats de modèles, pas un conseil d’investissement.</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item">
+    <a class="nav-link" href="./marche.html">
+<p>Cours et actualités du jour</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="https://github.com/Lantoniol-cell/cacao">
+<p>GitHub</p>
+</a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

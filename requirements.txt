@@ -18,3 +18,5 @@ ecmwflibs
 cfgrib
 pytrends
 xlrd
+arch
+statsmodels

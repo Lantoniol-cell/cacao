@@ -1,0 +1,103 @@
+---
+title: "Linear regression results"
+subtitle: "Coefficients, uncertainty and out-of-sample forecasts"
+---
+
+```{python}
+#| include: false
+import sys
+sys.path.insert(0, '../site_v2')
+import _lib as L
+import _lib2 as V
+L.langue('en')
+F = L.faits()
+G = V.faits()
+```
+
+The variables kept by the LASSO enter a linear regression. A coefficient reads as the effect of a one **standard deviation** rise in the variable, which puts all variables on the same scale.
+
+## Explaining the past is not forecasting
+
+At 120 sessions, `{python} F['k_in']` variables explain `{python} L.txt(L.pc(F['r2_in']))` of **past** returns. Over the final period, the same procedure gives a squared error `{python} L.txt(L.pc(-F['r2_out']))` **higher** than the simple historical mean. This is the signature of overfitting.
+
+```{python}
+L.montrer(L.fig_r2())
+```
+
+## Valid coefficients
+
+Choosing variables and computing their p-values on the same data gives results that look too good. Here, variables are chosen on 2005–2015 and their effects measured on 2016–2026: these p-values remain **valid after selection**.
+
+```{python}
+c = L.lire("lasso_coefficients")
+L.montrer(L.fig_coefficients(c[(c.inference == "valide") & (c.cible == "rendement")].sort_values(["horizon", "p"]),
+                   "Main analysis, returns: four variables kept, only one significant", "Effect of one s.d. (log return)"))
+```
+
+That single significant variable, crop yield in the Dominican Republic, is only kept in 3 years out of 17. It is a good example of what a p-value alone can suggest.
+
+```{python}
+c = L.lire("lasso_coefficients")
+L.montrer(L.fig_coefficients(c[(c.inference == "valide") & (c.cible == "volatilite")].sort_values(["horizon", "p"]),
+                   "Complementary analysis, volatility: past volatility has a clear effect at 5, 20 and 60 sessions", "Effect of one s.d. (log volatility)"))
+```
+
+::: {.legende}
+Bars: 95% intervals, Newey-West errors. Brown: adjusted p below 5%.
+:::
+
+A one standard deviation rise in past volatility goes with 5-session volatility about `{python} L.txt(L.pc(F['effet_vol']))` higher. Three weather variables are also significant at 60 sessions, but they remain exploratory: the LASSO does not keep them consistently, and the effect of maximum temperature in Ecuador even changes sign between 2005–2015 (LASSO column) and 2016–2026 (OLS column).
+
+```{python}
+L.tab_coefficients('valide')
+```
+
+::: {.callout-note collapse="true"}
+## Exploratory coefficients, full sample
+
+These p-values are **too optimistic**, because the same data were used to choose the variables. Read them as a description.
+
+```{python}
+L.tab_coefficients('exploratoire')
+```
+:::
+
+## Performance over the final period, 2022–2026
+
+### Main analysis: returns
+
+Average error (RMSE); the lowest is in bold.
+
+```{python}
+L.tab_performance('rendement')
+```
+
+### Complementary analysis: volatility
+
+Error on log volatility. The **HAR** is a regression on three past volatilities (5, 20 and 60 sessions).
+
+```{python}
+L.tab_performance('volatilite')
+```
+
+Over this period, the LASSO beats the historical mean, but not the models based on past volatility alone. Searching through 287 variables, it usually keeps only one of the three useful volatilities.
+
+### Complementary analysis: price direction
+
+A logistic regression with the same penalty, suited to an “up or down” answer. The measure is the logarithmic loss; lower is better.
+
+```{python}
+L.tab_performance('sens')
+```
+
+The model keeps no variable, except in some years at 60 sessions, all before 2022. It therefore amounts to announcing the historical frequency of rises, hence the equal losses.
+
+## Diagnostics
+
+```{python}
+L.tab_diagnostics()
+```
+
+::: {.legende}
+Targets overlap from one day to the next, hence a Durbin-Watson close to zero. Newey-West errors account for this; degrees of freedom are counted in independent windows. The adjusted R², however, counts every session, so it remains optimistic. Models with no variable kept are not shown.
+:::

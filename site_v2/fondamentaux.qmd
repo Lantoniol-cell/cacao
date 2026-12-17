@@ -1,0 +1,55 @@
+---
+title: "Analyse fondamentale"
+subtitle: "Production, consommation et stocks : que disent-ils du prix ?"
+---
+
+```{python}
+#| include: false
+import sys
+sys.path.insert(0, '../site_v2')
+import _lib as L
+import _lib2 as V
+L.langue('fr')
+F = L.faits()
+G = V.faits()
+```
+
+Quand le monde consomme plus de cacao qu’il n’en produit, les stocks baissent et le prix devrait monter. Cette logique se voit dans les grands épisodes récents, mais elle n’a pas aidé à prévoir.
+
+## Le solde mondial
+
+```{python}
+L.montrer(V.fig_soldes())
+```
+
+::: {.legende}
+Source : bulletins de l’ICCO, dernière estimation relevée pour chaque campagne. Bleu : excédent. Brun : déficit. La campagne 2008/09 manque : aucun bulletin relevé ne la donne.
+:::
+
+## Le prix devance-t-il les statistiques ?
+
+L’ICCO révise ses estimations d’une édition à l’autre. Sur `{python} G['n_rev']` révisions, le prix a plutôt **monté avant** celles qui allaient vers le déficit, et baissé avant les autres (corrélation de rang de `{python} L.txt(L.nb(G['rho'], 2))`, p corrigée de `{python} L.txt(L.pval(G['rho_p']))`). Le marché semble apprendre l’état de l’offre avant sa publication officielle.
+
+Deux réserves : sans les années 2023-2026, le lien s’affaiblit (−0,27) et n’est plus significatif (p = 0,11) ; et une corrélation ne dit pas par quel canal l’information circule.
+
+Autour des publications, le prix de New York ne bouge d’ailleurs pas plus que d’ordinaire. C’est cohérent avec une information déjà connue, au moins en partie.
+
+## Peut-on prévoir le prix à 3, 6 ou 12 mois avec ces données ?
+
+Chaque prévision utilise le bulletin réellement disponible à sa date, pas les chiffres révisés depuis.
+
+```{python}
+V.tab_fondamentaux()
+```
+
+::: {.legende}
+Gain d’erreur face au benchmark le plus difficile, depuis 2022. Négatif : le modèle fait moins bien. Pente de la courbe : écart entre échéances proche et éloignée.
+:::
+
+**Aucun modèle fondamental ne bat un benchmark simple.** Expliquer une crise par un déficit, une fois le déficit connu, ne suffit pas à l’annoncer. La période depuis 2022 compte aussi moins de cinq fenêtres de 12 mois indépendantes : ce test a peu de puissance.
+
+## Et le climat ?
+
+132 variables climatiques ont été soumises au LASSO. Aucune n’est retenue de façon stable : voir l’[interprétation](interpretation.qmd).
+
+Les stocks certifiés des bourses, la maladie du swollen shoot et l’orpaillage ne sont pas mesurés dans cette étude.
