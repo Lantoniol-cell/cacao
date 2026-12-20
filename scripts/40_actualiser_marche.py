@@ -5,6 +5,7 @@ Etapes :
 2. indicateurs du jour (data/live/indicateurs.json et indicateurs_historique.parquet) :
    HAR a 5 et 20 seances, ecarts aux MM60 et MM120, regime de volatilite ;
 3. actualites Google News (data/live/actualites.json) ;
+3b. V3 (sauf avec --sans-v3) : copie des resultats des laboratoires (42), prevision du jour et donnees des pages (41) ;
 4. rendu du site Quarto dans docs/ (francais) puis docs/en/ (anglais), sauf avec --sans-rendu ;
 5. envoi du seul dossier docs/ sur GitHub, sauf avec --sans-envoi (voir publier_docs).
 Chaque execution ajoute une ligne a data/live/journal.csv.
@@ -64,6 +65,16 @@ def main() -> None:
 
     articles = collecter(LIVE / "actualites.json")
     print(f"Actualites : {len(articles)} titres", flush=True)
+
+    if "--sans-v3" not in sys.argv:
+        # V3 : copie des resultats des laboratoires, prevision du jour et donnees des pages, AVANT le rendu.
+        # Un echec n'arrete pas la tache : les pages gardent les donnees precedentes, avec leur vraie date.
+        for script in ("42_copier_labos.py", "41_actualiser_v3.py"):
+            res = subprocess.run([sys.executable, "-W", "ignore", str(ROOT / "scripts" / script)], cwd=ROOT, capture_output=True, text=True,
+                                 env=os.environ | {"PYTHONIOENCODING": "utf-8"}, encoding="utf-8")
+            print(f"V3 {script} : {'ok' if res.returncode == 0 else 'ECHEC'}", flush=True)
+            if res.returncode != 0:
+                journal("v3_echec", f"{script} : " + (res.stdout + res.stderr)[-250:])
 
     if "--sans-rendu" not in sys.argv:
         env = os.environ | {"QUARTO_PYTHON": sys.executable}

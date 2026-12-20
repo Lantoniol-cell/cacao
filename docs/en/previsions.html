@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Forecasts &amp; Risk – CACAO</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-fb2cf5da987c927454429fc37d848ca3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+
+
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-xl " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">CACAO</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./marche.html"> 
+<span class="menu-text">Market</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-fundamentals" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Fundamentals</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-fundamentals">    
+        <li>
+    <a class="dropdown-item" href="./fondamentaux.html">
+ <span class="dropdown-text">Fundamental analysis</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./anticipations.html">
+ <span class="dropdown-text">Market expectations</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./donnees.html">
+ <span class="dropdown-text">Data</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-quantitative-analysis" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Quantitative analysis</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-quantitative-analysis">    
+        <li>
+    <a class="dropdown-item" href="./historique.html">
+ <span class="dropdown-text">Episodes and events</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./selection.html">
+ <span class="dropdown-text">LASSO selection</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./regression.html">
+ <span class="dropdown-text">Regression</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./interpretation.html">
+ <span class="dropdown-text">Interpretation</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./regimes.html">
+ <span class="dropdown-text">Regimes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./prevision.html">
+ <span class="dropdown-text">Historical forecasts (V2)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./evaluation.html">
+ <span class="dropdown-text">Model evaluation</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link active" href="./previsions.html" aria-current="page"> 
+<span class="menu-text">Forecasts &amp; Risk</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./suivi.html"> 
+<span class="menu-text">Live Tracking</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./laboratoire.html"> 
+<span class="menu-text">Research Lab</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./methode.html"> 
+<span class="menu-text">Method</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://lantoniol-cell.github.io/cacao/"> 
+<span class="menu-text">Français</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul class="collapse">
+  <li><a href="#synthese" id="toc-synthese" class="nav-link active" data-scroll-target="#synthese">Forecast summary</a></li>
+  <li><a href="#eventail" id="toc-eventail" class="nav-link" data-scroll-target="#eventail">Fan chart of future prices</a></li>
+  <li><a href="#distributions" id="toc-distributions" class="nav-link" data-scroll-target="#distributions">Distribution of future prices</a></li>
+  <li><a href="#volatilite" id="toc-volatilite" class="nav-link" data-scroll-target="#volatilite">Risk of high volatility over the next 20 sessions</a></li>
+  <li><a href="#calculateur" id="toc-calculateur" class="nav-link" data-scroll-target="#calculateur">Probability calculator</a></li>
+  <li><a href="#modeles" id="toc-modeles" class="nav-link" data-scroll-target="#modeles">Model comparison</a></li>
+  <li><a href="#limites" id="toc-limites" class="nav-link" data-scroll-target="#limites">Limits</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Forecasts &amp; Risk</h1>
+<p class="subtitle lead">Price distributions, intervals and probabilities, without claiming to know the direction</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div id="5aacb4f5" class="cell" data-execution_count="2">
+<div class="cell-output cell-output-display" data-execution_count="2">
+<script src="../v3/fraicheur.js" data-derniere="2026-12-18" data-max="4" data-calcul="2026-12-20 16:59:13 UTC"></script>
+</div>
+</div>
+<div class="reponse">
+<p>The site does not forecast the direction of the price: no tested model does so in a demonstrated way. It does estimate the likely size of moves, as distributions, intervals and probabilities, evaluated over 2012-2026.</p>
+</div>
+<section id="synthese" class="level2">
+<h2 class="anchored" data-anchor-id="synthese">Forecast summary</h2>
+<div id="6384a5af" class="cell" data-execution_count="3">
+<div class="cell-output cell-output-display" data-execution_count="3">
+<div class="v3-tuiles">
+<div class="v3-tuile forte"><div class="t">Latest available price</div><div class="v">5,658 $/t</div><div class="s">close of December 18, 2026 (New York, 1:30 pm)</div></div>
+<div class="v3-tuile"><div class="t">Forecasts computed on</div><div class="v">2026-12-20</div><div class="s">2026 · actual computation time</div></div>
+<div class="v3-tuile"><div class="t">80% interval, 20 sessions</div><div class="v">4,915 – 6,483</div><div class="s">estimated horizon date: January 20, 2027</div></div>
+<div class="v3-tuile forte"><div class="t">High volatility over the next 20 sessions</div><div class="v"><a href="#volatilite">49%</a></div><div class="s">estimated probability; historical frequency 20%</div></div>
+<div class="v3-tuile"><div class="t">Forecast volatility (20 sessions)</div><div class="v">39%</div><div class="s">annualised</div></div>
+</div>
+<p class="v3-source">Status : prospective forecast: issued before the first session of the horizon opened. Model : HAR-public-FHS 1.0 (HAR volatility regression, filtered historical residual distribution, no drift). Data : Yahoo Finance, CC=F (donnees publiques retardees), latest session in file December 18, 2026. The central price is the reference price: with no demonstrated directional signal, the forecast median stays at that level.</p>
+</div>
+</div>
+</section>
+<section id="eventail" class="level2">
+<h2 class="anchored" data-anchor-id="eventail">Fan chart of future prices</h2>
+<div id="f5f2238f" class="cell" data-execution_count="4">
+<div class="cell-output cell-output-display" data-execution_count="4">
+<p class="titre-fig">Cocoa in New York (CC=F): closing price and prediction intervals at 1, 5 and 20 sessions</p><div class="v3-graph" id="v3-eventail"></div>
+<div class="v3-legende"><span><i class="trait" style="background:#22201d"></i>closing price</span><span><i style="background:rgba(154,85,40,.40)"></i>50%</span><span><i style="background:rgba(154,85,40,.24)"></i>80%</span><span><i style="background:rgba(154,85,40,.13)"></i>95%</span><span><i class="trait" style="background:#9a5528"></i>central reference path (unchanged price)</span></div>
+<p class="v3-source">$/t. Source: Yahoo Finance (CC=F), site computations. The bands join the starting point to the intervals computed at the evaluated horizons only (1, 5 and 20 sessions): between two horizons the drawing is a simple link, and nothing is extended beyond 20 sessions. Hover over a horizon to see its quantiles.</p>
+</div>
+</div>
+</section>
+<section id="distributions" class="level2">
+<h2 class="anchored" data-anchor-id="distributions">Distribution of future prices</h2>
+<div id="5cc34f19" class="cell" data-execution_count="5">
+<div class="cell-output cell-output-display" data-execution_count="5">
+<p class="titre-fig">Density of the price at the horizon, by horizon</p><div class="v3-graph" id="v3-distributions"></div>
+<div class="v3-legende"><span><i style="background:#c69a78"></i>1 session</span><span><i style="background:#9a5528"></i>5 sessions</span><span><i style="background:#2f6690"></i>20 sessions</span></div>
+<p class="v3-source">Exceedance probability: probability that the closing price at the horizon is above each level. Density: estimated from the 199 forecast quantiles, smoothed. Short ticks at the bottom: 10%, 50% and 90% quantiles. Hovering shows, for each horizon, the probability of ending above or below the price pointed at. The spread widens with the horizon, roughly as the square root of the number of sessions.</p>
+<div class="table-large">
+<table class="res caption-top table table-sm table-striped small">
+<caption>Forecast table ($/t)</caption>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Horizon</th>
+<th data-quarto-table-cell-role="th">Estimated date</th>
+<th class="n" data-quarto-table-cell-role="th">Central price</th>
+<th class="n" data-quarto-table-cell-role="th">q 2.5%</th>
+<th class="n" data-quarto-table-cell-role="th">q 10%</th>
+<th class="n" data-quarto-table-cell-role="th">q 25%</th>
+<th class="n" data-quarto-table-cell-role="th">q 50%</th>
+<th class="n" data-quarto-table-cell-role="th">q 75%</th>
+<th class="n" data-quarto-table-cell-role="th">q 90%</th>
+<th class="n" data-quarto-table-cell-role="th">q 97.5%</th>
+<th class="n" data-quarto-table-cell-role="th">80% interval</th>
+<th class="n" data-quarto-table-cell-role="th">95% interval</th>
+<th class="n" data-quarto-table-cell-role="th">Annualised volatility</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1&nbsp;session</td>
+<td>2026-12-21</td>
+<td class="n">5,658</td>
+<td class="n">5,379</td>
+<td class="n">5,493</td>
+<td class="n">5,577</td>
+<td class="n">5,657</td>
+<td class="n">5,742</td>
+<td class="n">5,833</td>
+<td class="n">5,945</td>
+<td class="n">5,493 – 5,833</td>
+<td class="n">5,379 – 5,945</td>
+<td class="n">34%</td>
+</tr>
+<tr class="even">
+<td>5&nbsp;sessions</td>
+<td>2026-12-28</td>
+<td class="n">5,658</td>
+<td class="n">5,037</td>
+<td class="n">5,268</td>
+<td class="n">5,459</td>
+<td class="n">5,660</td>
+<td class="n">5,863</td>
+<td class="n">6,070</td>
+<td class="n">6,349</td>
+<td class="n">5,268 – 6,070</td>
+<td class="n">5,037 – 6,349</td>
+<td class="n">34%</td>
+</tr>
+<tr class="odd">
+<td>20&nbsp;sessions</td>
+<td>2027-01-20</td>
+<td class="n">5,658</td>
+<td class="n">4,465</td>
+<td class="n">4,915</td>
+<td class="n">5,262</td>
+<td class="n">5,661</td>
+<td class="n">6,091</td>
+<td class="n">6,483</td>
+<td class="n">7,046</td>
+<td class="n">4,915 – 6,483</td>
+<td class="n">4,465 – 7,046</td>
+<td class="n">39%</td>
+</tr>
+</tbody>
+</table>
+</div><p class="v3-source">Quantiles of the closing price at the horizon. Central price: reference price, as no drift is demonstrated; the forecast median differs by a few dollars because of residual skewness. The actual horizon is the n-th trading session; the date shown estimates it with the US holiday calendar.</p>
+<div class="table-large">
+<table class="res caption-top table table-sm table-striped small">
+<caption>Probabilities of extreme moves</caption>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Event</th>
+<th class="n" data-quarto-table-cell-role="th">1 session</th>
+<th class="n" data-quarto-table-cell-role="th">5 sessions</th>
+<th class="n" data-quarto-table-cell-role="th">20 sessions</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Rise of more than 3% at the horizon</td>
+<td class="n">10.7%</td>
+<td class="n">28.9%</td>
+<td class="n">39.6%</td>
+</tr>
+<tr class="even">
+<td>Fall of more than 3% at the horizon</td>
+<td class="n">9.4%</td>
+<td class="n">28.4%</td>
+<td class="n">39.0%</td>
+</tr>
+<tr class="odd">
+<td>±3% touched during the period (experimental)</td>
+<td class="n">29.4%</td>
+<td class="n">91.5%</td>
+<td class="n">100.0%</td>
+</tr>
+<tr class="even">
+<td>Rise of more than 5% at the horizon</td>
+<td class="n">2.7%</td>
+<td class="n">17.9%</td>
+<td class="n">33.0%</td>
+</tr>
+<tr class="odd">
+<td>Fall of more than 5% at the horizon</td>
+<td class="n">2.4%</td>
+<td class="n">16.9%</td>
+<td class="n">31.5%</td>
+</tr>
+<tr class="even">
+<td>±5% touched during the period (experimental)</td>
+<td class="n">6.6%</td>
+<td class="n">56.2%</td>
+<td class="n">99.4%</td>
+</tr>
+<tr class="odd">
+<td>Rise of more than 10% at the horizon</td>
+<td class="n">0.1%</td>
+<td class="n">4.6%</td>
+<td class="n">18.9%</td>
+</tr>
+<tr class="even">
+<td>Fall of more than 10% at the horizon</td>
+<td class="n">0.1%</td>
+<td class="n">3.4%</td>
+<td class="n">16.3%</td>
+</tr>
+<tr class="odd">
+<td>±10% touched during the period (experimental)</td>
+<td class="n">0.3%</td>
+<td class="n">8.2%</td>
+<td class="n">69.5%</td>
+</tr>
+</tbody>
+</table>
+</div><p class="v3-source">The probabilities of rises and falls are almost symmetric: the engine contains no directional information. Over 2012-2026, the engine's absolute-move probabilities do not significantly beat a simple EWMA (tests P4 and P5 not retained).</p>
+</div>
+</div>
+</section>
+<section id="volatilite" class="level2">
+<h2 class="anchored" data-anchor-id="volatilite">Risk of high volatility over the next 20 sessions</h2>
+<div id="a5826591" class="cell" data-execution_count="6">
+<div class="cell-output cell-output-display" data-execution_count="6">
+<div class="v3-tuiles">
+<div class="v3-tuile forte"><div class="t">Estimated probability</div><div class="v">49%</div><div class="s">computed on December 20, 2026</div></div>
+<div class="v3-tuile"><div class="t">Horizon</div><div class="v">20 sessions</div><div class="s">about one month of trading</div></div>
+<div class="v3-tuile"><div class="t">High-volatility threshold</div><div class="v">38%</div><div class="s">annualised realised volatility over 20 sessions</div></div>
+<div class="v3-tuile"><div class="t">Historical frequency</div><div class="v">20%</div><div class="s">share of 20-session periods above the threshold, 2005-2026</div></div>
+</div>
+<p><b>Definition.</b> A high-volatility episode is a 20-session period whose realised volatility (annualised standard deviation of daily close-to-close returns) exceeds the 80th percentile of all 20-session periods known at the date of computation. The threshold is thus set from past data only; by construction, about one period in five exceeds it.</p>
+<p>It is the only one of the Risk Engine's 14 main tests retained after Holm correction (corrected p &lt; 0.001). On the New York tradable series, 2012-2026, the engine's Brier score (0.061) is 56% lower than that of the frequency over the last three years, the hardest of the pre-specified benchmarks, and 17% lower than that of a persistence rule added later as a precaution.</p>
+<div class="v3-bandeau "><p>These percentages measure a reduction in the squared error of the probabilities (Brier score), not a success rate, let alone a success rate on the direction of the price. They mainly confirm a known fact: volatility persists and clusters in time.</p></div>
+<p class="titre-fig">Out-of-sample estimated probability, CC=F, 2012-2026 (one value per week)</p><div class="v3-graph" id="v3-p7-historique"></div>
+<div class="v3-legende"><span><i class="trait" style="background:#9a5528"></i>HAR engine</span><span><i class="trait" style="background:#2f6690"></i>persistence</span><span><i class="trait" style="background:#5f5a52"></i>frequency over the last 3 years</span><span><i style="background:#ece5da"></i>episode actually observed in the following 20 sessions</span></div>
+<p class="v3-source">Each point is computed with a model estimated on earlier years only (yearly chronological validation). Public Yahoo CC=F data; the main test uses the New York tradable series (licensed Bloomberg data), of which only aggregated results are published.</p>
+<div class="columns"><div class="column" style="flex:1 1 48%">
+<p class="titre-fig">Calibration: forecast probability and observed frequency</p><div class="v3-graph" id="v3-p7-calibration"></div>
+<div class="v3-legende"><span><i style="background:#9a5528"></i>tradable series</span><span><i style="background:#2f6690"></i>CC=F</span></div>
+<p class="v3-source">Deciles of forecast probability, 2012-2026. On the diagonal, a 30% probability corresponds to 30% observed episodes.</p>
+</div><div class="column" style="flex:1 1 48%">
+<div class="table-large">
+<table class="res caption-top table table-sm table-striped small">
+<caption>Brier score (lower = better)</caption>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Method</th>
+<th class="n" data-quarto-table-cell-role="th">Brier, tradable series</th>
+<th class="n" data-quarto-table-cell-role="th">Engine gain</th>
+<th class="n" data-quarto-table-cell-role="th">Brier, CC=F</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>HAR engine (retained)</td>
+<td class="n">0.0610</td>
+<td class="n">–</td>
+<td class="n">0.0926</td>
+</tr>
+<tr class="even">
+<td>Frequency over the last 3 years (hardest benchmark)</td>
+<td class="n">0.1377</td>
+<td class="n">+56%</td>
+<td class="n">0.1960</td>
+</tr>
+<tr class="odd">
+<td>Frequency over the whole training history</td>
+<td class="n">0.1933</td>
+<td class="n">+68%</td>
+<td class="n">0.2120</td>
+</tr>
+<tr class="even">
+<td>Persistence (logistic regression on the last 20 sessions' volatility)</td>
+<td class="n">0.0735</td>
+<td class="n">+17%</td>
+<td class="n">0.1042</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="table-large">
+<table class="res caption-top table table-sm table-striped small">
+<caption>Gain by period</caption>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Period</th>
+<th class="n" data-quarto-table-cell-role="th">Gain against the 3-year frequency</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2012-2026 (all)</td>
+<td class="n">+56%</td>
+</tr>
+<tr class="even">
+<td>2012-2021</td>
+<td class="n">+20%</td>
+</tr>
+<tr class="odd">
+<td>2022-2026</td>
+<td class="n">+85%</td>
+</tr>
+<tr class="even">
+<td>without 2024-2025</td>
+<td class="n">+21%</td>
+</tr>
+<tr class="odd">
+<td>public series CC=F</td>
+<td class="n">+53%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div></div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Detailed methodology
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>A HAR regression forecasts the log of the volatility over the next 20 sessions from past volatilities over 5, 20 and 60 sessions.</li>
+<li>The probability of exceeding the threshold comes from the empirical distribution of this regression’s past errors.</li>
+<li>Validation: each year from 2012 to 2026 is forecast with a model estimated on earlier years, leaving a 20-session gap.</li>
+<li>Decision rule set before computation (frozen protocol, hash 1e26ebcc): Holm-corrected p below 5% over 14 tests, positive gain in 2012-2021, 2022-2026 and without 2024-2025, check on the public series.</li>
+<li>The persistence benchmark was added after the result (amendment A2), to check that the gain did not come only from a benchmark that was too simple. It could only remove the conclusion.</li>
+</ol>
+<p><strong>Limits.</strong> Most of the gain comes from 2022-2026, when volatility stayed high for a long time; over 2012-2021 the gain is more modest (+20%). The threshold is relative to history: it does not say whether volatility is “dangerous”. No low, medium or high category is offered, as there is no statistical basis for setting their boundaries.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="calculateur" class="level2">
+<h2 class="anchored" data-anchor-id="calculateur">Probability calculator</h2>
+<p>Choose a horizon and a target price (or a percentage change). The calculator separates two different questions:</p>
+<ul>
+<li><strong>The price at the horizon</strong>: where will the price be at the close of the last session of the horizon?</li>
+<li><strong>The price reached at any time</strong>: will the price touch the level at least once along the way, even if it comes back afterwards?</li>
+</ul>
+<div id="e40d4b53" class="cell" data-execution_count="7">
+<div class="cell-output cell-output-display" data-execution_count="7">
+<p>The second probability is always at least the first. Over 2012-2026 (New York tradable series, 20 sessions), a ±10% move was reached during the period in 38% of cases, against 19% at the horizon: about twice as often.</p>
+<div id="v3-calculateur"></div>
+</div>
+</div>
+<div class="v3-bandeau alerte">
+<p><span class="etiquette">Experimental feature</span></p>
+<p>The probability of touching a level comes from a simulation of sessions (closes, highs and lows). Its first version overstated crossings; the scale was corrected after this result was seen (Risk Engine amendment A2). The corrected version is well calibrated on past data (±5%: 85% forecast, 86% observed), but it is not a hypothesis confirmed by a pre-specified test.</p>
+</div>
+</section>
+<section id="modeles" class="level2">
+<h2 class="anchored" data-anchor-id="modeles">Model comparison</h2>
+<p>Six ways of forecasting the return distribution were compared out of sample (2012-2026), with the same chronological split. The CRPS measures the gap between the forecast distribution and what happened: the lower, the better. Coverage is the share of returns that fell inside the interval.</p>
+<div class="v3-bandeau">
+<p>The HAR engine is well calibrated: its 80% and 95% intervals contain roughly 80% and 95% of returns. But it does no better than a GARCH(1,1) or a simple EWMA: CRPS differences stay below 0.2% and none is significant (tests P1 to P3). It clearly beats only the fixed historical distribution, a benchmark that is too easy.</p>
+</div>
+<div id="d7162d44" class="cell" data-execution_count="8">
+<div class="cell-output cell-output-display" data-execution_count="8">
+<div class="table-large">
+<table class="res caption-top table table-sm table-striped small">
+<caption>New York tradable series, log returns, 2012-2026</caption>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Horizon</th>
+<th data-quarto-table-cell-role="th">Method</th>
+<th class="n" data-quarto-table-cell-role="th">CRPS</th>
+<th class="n" data-quarto-table-cell-role="th">Gain against the hardest benchmark</th>
+<th class="n" data-quarto-table-cell-role="th">Cov. 50%</th>
+<th class="n" data-quarto-table-cell-role="th">Cov. 80%</th>
+<th class="n" data-quarto-table-cell-role="th">Cov. 95%</th>
+<th class="n" data-quarto-table-cell-role="th">Cov. 95%, 2022-2026</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>HAR, filtered historical residuals (engine)</td>
+<td class="n">0.01100</td>
+<td class="n">+0.1%</td>
+<td class="n">48%</td>
+<td class="n">79%</td>
+<td class="n">96%</td>
+<td class="n">94%</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>HAR, normal</td>
+<td class="n">0.01102</td>
+<td class="n">−0.0%</td>
+<td class="n">55%</td>
+<td class="n">82%</td>
+<td class="n">95%</td>
+<td class="n">94%</td>
+</tr>
+<tr class="odd">
+<td>1</td>
+<td>HAR, Student t</td>
+<td class="n">0.01100</td>
+<td class="n">+0.1%</td>
+<td class="n">49%</td>
+<td class="n">79%</td>
+<td class="n">95%</td>
+<td class="n">94%</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>Fixed historical distribution (3 years)</td>
+<td class="n">0.01128</td>
+<td class="n c-neg">−2.4%</td>
+<td class="n">48%</td>
+<td class="n">77%</td>
+<td class="n">94%</td>
+<td class="n c-neg">90%</td>
+</tr>
+<tr class="odd">
+<td>1</td>
+<td>EWMA, normal</td>
+<td class="n">0.01102</td>
+<td class="n">−0.0%</td>
+<td class="n">52%</td>
+<td class="n">80%</td>
+<td class="n">93%</td>
+<td class="n">93%</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>GARCH(1,1), Student</td>
+<td class="n">0.01102</td>
+<td class="n">+0.0%</td>
+<td class="n">48%</td>
+<td class="n">78%</td>
+<td class="n">95%</td>
+<td class="n">94%</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>HAR, filtered historical residuals (engine)</td>
+<td class="n">0.02496</td>
+<td class="n">−0.0%</td>
+<td class="n">52%</td>
+<td class="n">80%</td>
+<td class="n">95%</td>
+<td class="n">93%</td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td>HAR, normal</td>
+<td class="n">0.02499</td>
+<td class="n">−0.1%</td>
+<td class="n">55%</td>
+<td class="n">82%</td>
+<td class="n">95%</td>
+<td class="n">93%</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>HAR, Student t</td>
+<td class="n">0.02496</td>
+<td class="n">−0.0%</td>
+<td class="n">51%</td>
+<td class="n">80%</td>
+<td class="n">95%</td>
+<td class="n">93%</td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td>Fixed historical distribution (3 years)</td>
+<td class="n">0.02564</td>
+<td class="n c-neg">−2.8%</td>
+<td class="n">48%</td>
+<td class="n">77%</td>
+<td class="n">93%</td>
+<td class="n c-neg">90%</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>EWMA, normal</td>
+<td class="n">0.02496</td>
+<td class="n">−0.0%</td>
+<td class="n">51%</td>
+<td class="n">79%</td>
+<td class="n">93%</td>
+<td class="n">92%</td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td>GARCH(1,1), Student</td>
+<td class="n">0.02495</td>
+<td class="n">+0.0%</td>
+<td class="n">53%</td>
+<td class="n">80%</td>
+<td class="n">94%</td>
+<td class="n">92%</td>
+</tr>
+<tr class="odd">
+<td>20</td>
+<td>HAR, filtered historical residuals (engine)</td>
+<td class="n">0.05027</td>
+<td class="n">+0.0%</td>
+<td class="n">51%</td>
+<td class="n">81%</td>
+<td class="n">94%</td>
+<td class="n c-neg">88%</td>
+</tr>
+<tr class="even">
+<td>20</td>
+<td>HAR, normal</td>
+<td class="n">0.05029</td>
+<td class="n">−0.1%</td>
+<td class="n">50%</td>
+<td class="n">82%</td>
+<td class="n">94%</td>
+<td class="n c-neg">89%</td>
+</tr>
+<tr class="odd">
+<td>20</td>
+<td>HAR, Student t</td>
+<td class="n">0.05030</td>
+<td class="n">−0.1%</td>
+<td class="n">49%</td>
+<td class="n">82%</td>
+<td class="n">94%</td>
+<td class="n c-neg">89%</td>
+</tr>
+<tr class="even">
+<td>20</td>
+<td>Fixed historical distribution (3 years)</td>
+<td class="n">0.05233</td>
+<td class="n c-neg">−4.1%</td>
+<td class="n">47%</td>
+<td class="n">76%</td>
+<td class="n">92%</td>
+<td class="n c-neg">86%</td>
+</tr>
+<tr class="odd">
+<td>20</td>
+<td>EWMA, normal</td>
+<td class="n">0.05027</td>
+<td class="n">+0.0%</td>
+<td class="n">48%</td>
+<td class="n">80%</td>
+<td class="n">94%</td>
+<td class="n c-neg">90%</td>
+</tr>
+<tr class="even">
+<td>20</td>
+<td>GARCH(1,1), Student</td>
+<td class="n">0.05040</td>
+<td class="n">−0.3%</td>
+<td class="n">51%</td>
+<td class="n">83%</td>
+<td class="n">95%</td>
+<td class="n c-neg">90%</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="v3-source">Hardest benchmark: the best, at each horizon, among the historical distribution, EWMA and GARCH. Blue: gain above 1%; brown: loss of more than 1% or 95% coverage below 92%. The average interval width was not stored by the Risk Engine and is therefore not shown. Source: cacao-risk-engine, m1_scores.</p>
+<p class="titre-fig">Coverage of the 95% interval during the 2022-2026 crisis (20 sessions)</p>
+<div class="v3-graph" data-v3-barres="{&quot;items&quot;: [{&quot;n&quot;: &quot;HAR, filtered historical residuals (engine)&quot;, &quot;v&quot;: -0.07068999999999992, &quot;c&quot;: &quot;#9a5528&quot;, &quot;info&quot;: &quot;HAR, filtered historical residuals (engine)<br>2012-2026 : 93.6%<br>2022-2026 : 87.9%&quot;}, {&quot;n&quot;: &quot;HAR, normal&quot;, &quot;v&quot;: -0.0641219999999999, &quot;c&quot;: &quot;#c69a78&quot;, &quot;info&quot;: &quot;HAR, normal<br>2012-2026 : 93.7%<br>2022-2026 : 88.6%&quot;}, {&quot;n&quot;: &quot;HAR, Student t&quot;, &quot;v&quot;: -0.06247899999999995, &quot;c&quot;: &quot;#c69a78&quot;, &quot;info&quot;: &quot;HAR, Student t<br>2012-2026 : 93.8%<br>2022-2026 : 88.8%&quot;}, {&quot;n&quot;: &quot;Fixed historical distribution (3 years)&quot;, &quot;v&quot;: -0.08546799999999999, &quot;c&quot;: &quot;#c69a78&quot;, &quot;info&quot;: &quot;Fixed historical distribution (3 years)<br>2012-2026 : 91.7%<br>2022-2026 : 86.5%&quot;}, {&quot;n&quot;: &quot;EWMA, normal&quot;, &quot;v&quot;: -0.05098499999999995, &quot;c&quot;: &quot;#c69a78&quot;, &quot;info&quot;: &quot;EWMA, normal<br>2012-2026 : 93.7%<br>2022-2026 : 89.9%&quot;}, {&quot;n&quot;: &quot;GARCH(1,1), Student&quot;, &quot;v&quot;: -0.05180599999999991, &quot;c&quot;: &quot;#c69a78&quot;, &quot;info&quot;: &quot;GARCH(1,1), Student<br>2012-2026 : 94.5%<br>2022-2026 : 89.8%&quot;}], &quot;marge&quot;: 270, &quot;min&quot;: -0.12, &quot;max&quot;: 0.01, &quot;titre&quot;: &quot;couverture&quot;}"></div>
+<p class="v3-source">Gap to the nominal 95% coverage. All models were caught out by the crisis: their intervals were too narrow for the 2024 surge.</p>
+<div class="table-large">
+<table class="res caption-top table table-sm table-striped small">
+<caption>1% tails at 1 session (Kupiec test: low p = badly calibrated tail)</caption>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Method</th>
+<th data-quarto-table-cell-role="th">Tail</th>
+<th class="n" data-quarto-table-cell-role="th">Observed frequency</th>
+<th class="n" data-quarto-table-cell-role="th">Kupiec p</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>HAR, filtered historical residuals (engine)</td>
+<td>lower 1% tail</td>
+<td class="n">0.64%</td>
+<td class="n">0.017</td>
+</tr>
+<tr class="even">
+<td>HAR, filtered historical residuals (engine)</td>
+<td>upper 1% tail</td>
+<td class="n">0.80%</td>
+<td class="n">0.198</td>
+</tr>
+<tr class="odd">
+<td>HAR, normal</td>
+<td>lower 1% tail</td>
+<td class="n">0.96%</td>
+<td class="n">0.794</td>
+</tr>
+<tr class="even">
+<td>HAR, normal</td>
+<td>upper 1% tail</td>
+<td class="n">1.22%</td>
+<td class="n">0.182</td>
+</tr>
+<tr class="odd">
+<td>HAR, Student t</td>
+<td>lower 1% tail</td>
+<td class="n">0.72%</td>
+<td class="n">0.068</td>
+</tr>
+<tr class="even">
+<td>HAR, Student t</td>
+<td>upper 1% tail</td>
+<td class="n">0.51%</td>
+<td class="n">&lt; 0.001</td>
+</tr>
+<tr class="odd">
+<td>Fixed historical distribution (3 years)</td>
+<td>lower 1% tail</td>
+<td class="n">1.52%</td>
+<td class="n">0.003</td>
+</tr>
+<tr class="even">
+<td>Fixed historical distribution (3 years)</td>
+<td>upper 1% tail</td>
+<td class="n">1.68%</td>
+<td class="n">&lt; 0.001</td>
+</tr>
+<tr class="odd">
+<td>EWMA, normal</td>
+<td>lower 1% tail</td>
+<td class="n">1.52%</td>
+<td class="n">0.003</td>
+</tr>
+<tr class="even">
+<td>EWMA, normal</td>
+<td>upper 1% tail</td>
+<td class="n">1.46%</td>
+<td class="n">0.008</td>
+</tr>
+<tr class="odd">
+<td>GARCH(1,1), Student</td>
+<td>lower 1% tail</td>
+<td class="n">0.82%</td>
+<td class="n">0.266</td>
+</tr>
+<tr class="even">
+<td>GARCH(1,1), Student</td>
+<td>upper 1% tail</td>
+<td class="n">0.77%</td>
+<td class="n">0.143</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+<section id="limites" class="level2">
+<h2 class="anchored" data-anchor-id="limites">Limits</h2>
+<ul>
+<li>No direction: the distribution is centred on today’s price. A probability of a rise close to 50% is not a forecast; it is the absence of one.</li>
+<li>The intervals assume that the future resembles the model’s past errors. In 2022-2026, the 95% interval at 20 sessions covered only 88% of cases.</li>
+<li>The public data (Yahoo CC=F) follow the nearest contract: jumps at contract rolls (detected and excluded from the volatility calculation), and highs and lows that are sometimes inconsistent.</li>
+<li>Real-time tracking only starts on 20 December 2026: see <a href="./suivi.html">live forecast tracking</a>.</li>
+<li>This is not investment advice.</li>
+</ul>
+<div id="24e45512" class="cell" data-execution_count="9">
+<div class="cell-output cell-output-display" data-execution_count="9">
+<script src="../v3/donnees/donnees_prevision.js"></script><script src="../v3/donnees/donnees_risque.js"></script><script src="../v3/v3.js"></script>
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script>
+
+// Bouton de langue : pointe vers la meme page dans la version francaise (dossier parent).
+
+(function () {
+
+  var page = location.pathname.split('/').pop() || 'index.html';
+
+  document.querySelectorAll('a.nav-link').forEach(function (a) {
+
+    if (a.textContent.trim() === 'Français') { a.href = '../' + page + location.hash; a.setAttribute('hreflang', 'fr'); }
+
+  });
+
+})();
+
+</script>
+
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Individual research project, emlyon. Model results, not investment advice.</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item">
+    <a class="nav-link" href="./marche.html">
+<p>Today’s price and news</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="https://github.com/Lantoniol-cell/cacao">
+<p>GitHub</p>
+</a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

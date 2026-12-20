@@ -1,6 +1,8 @@
 ---
 title: "Fundamental analysis"
 subtitle: "Production, consumption and stocks: what do they say about the price?"
+execute:
+  freeze: false
 ---
 
 ```{python}
@@ -12,6 +14,7 @@ import _lib2 as V
 L.langue('en')
 F = L.faits()
 G = V.faits()
+import _lib3 as W
 ```
 
 When the world consumes more cocoa than it produces, stocks fall and the price should rise. This logic shows in the major recent episodes, but it did not help with forecasting.
@@ -34,6 +37,10 @@ Two reservations: without the years 2023–2026, the link weakens (−0.27) and 
 
 Around publications, the New York price in fact moves no more than usual. This is consistent with information that is already known, at least in part.
 
+```{python}
+W.fond_icco_maj()
+```
+
 ## Can these data forecast the price 3, 6 or 12 months ahead?
 
 Each forecast uses the bulletin actually available at its date, not figures revised since.
@@ -47,6 +54,34 @@ Error gain against the hardest benchmark, since 2022. Negative: the model does w
 :::
 
 **No fundamental model beats a simple benchmark.** Explaining a crisis by a deficit, once the deficit is known, is not enough to announce it. The period since 2022 also contains fewer than five independent 12-month windows: this test has little power.
+
+## What the labs show {#laboratoires-fondamentaux}
+
+Three labs revisited the question with other data and other models. Their conclusions point the same way: an economically important factor is not necessarily able to forecast future returns, because the price already reflects it by the time it is published.
+
+```{python}
+W.fond_laboratoires()
+```
+
+::: {.v3-source}
+Sources: cacao-fundamentals (30 tests), advanced lab (hypotheses H1 to H3), Risk Engine (P8 to P11). All details are in the [research lab](laboratoire.qmd).
+:::
+
+## Climate and satellites {#climat-et-satellites}
+
+The advanced lab tried to forecast the Ivorian and Ghanaian harvests before their publication, using rainfall (CHIRPS), temperature, soil moisture and radiation (NASA POWER), and satellite vegetation (MODIS NDVI and EVI), weighted by cocoa production zones (MapSPAM). Indicators are computed by crop season and dated when they became available.
+
+```{python}
+W.fond_climat()
+```
+
+::: {.v3-bandeau}
+Satellite indices measure the greenness of vegetation over a 250 m to 1 km pixel, not the condition of cocoa trees: forest, shade and other crops mix in, and clouds often mask the rainy season. Production zones are weighted by the MapSPAM 2010 map, published around 2019: it is applied retroactively to earlier years and is outdated for recent ones (cocoa has spread to western Côte d'Ivoire). Finally, only 18 to 19 seasons per country are evaluated, and FAOSTAT's Ivorian production figures align poorly with crop seasons.
+:::
+
+::: {.v3-source}
+Source: advanced lab (crop_modeles, crop_ndvi), chronological validation by season, 2006-2024; limits detailed in the lab's reports/limites.md.
+:::
 
 ## What about the climate?
 

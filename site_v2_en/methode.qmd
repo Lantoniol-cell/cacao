@@ -4,6 +4,8 @@ subtitle: "How the results are obtained, and their limits"
 aliases:
   - exploratoire.html
   - strategies.html
+execute:
+  freeze: false
 ---
 
 ```{python}
@@ -15,6 +17,7 @@ import _lib2 as V
 L.langue('en')
 F = L.faits()
 G = V.faits()
+import _lib3 as W
 ```
 
 ## The principle: no information from the future
@@ -93,3 +96,9 @@ The rules for each family were written and dated before its computations. Holm c
 The full rules are in points 19 to 27 of [`protocole.md`](https://github.com/Lantoniol-cell/cacao/blob/main/protocole.md) (in French). The code is in [`src/cacao/lasso.py`](https://github.com/Lantoniol-cell/cacao/blob/main/src/cacao/lasso.py) and [`scripts/54_lasso_ols.py`](https://github.com/Lantoniol-cell/cacao/blob/main/scripts/54_lasso_ols.py), with automated tests, including one that checks that no variable uses the future. The other families are in scripts 59 to 64. Results are in `outputs/metriques/`, and the random seed is fixed at 42. Earlier analyses remain in the [repository history](https://github.com/Lantoniol-cell/cacao/tree/612c430).
 
 Individual project for the machine learning in finance course (emlyon). The code, computations and writing were done with the help of Claude Code (Anthropic).
+
+## V3 methods {#methodes-v3}
+
+```{python}
+W.methode_v3()
+```

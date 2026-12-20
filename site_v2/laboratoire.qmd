@@ -1,0 +1,128 @@
+---
+title: "Laboratoire de recherche"
+subtitle: "Cinq programmes, tous les tests, y compris les échecs"
+execute:
+  freeze: false
+---
+
+```{python}
+#| include: false
+import sys
+sys.path.insert(0, '../site_v2')
+import _lib as L
+import _lib2 as V
+L.langue('fr')
+F = L.faits()
+G = V.faits()
+import _lib3 as W
+```
+
+::: {.reponse}
+Cinq programmes de recherche, `{python} W.D()['chiffres']['tests']` tests de décision, `{python} W.D()['chiffres']['retenus']` résultats retenus. Tous les résultats retenus portent sur la volatilité ou la dispersion des prix ; aucun ne porte sur leur direction.
+:::
+
+## Chiffres clés {#chiffres}
+
+```{python}
+W.labo_chiffres()
+```
+
+## Les cinq programmes {#programmes}
+
+### Projet principal — économétrie et déterminants du prix {#prog-projet-principal}
+
+LASSO sur 287 variables (prix, marchés, change, météo, géopolitique, fondamentaux) puis OLS sur les variables retenues ; apprentissage automatique (gradient boosting, ridge, forêts) ; modèles autorégressifs, GARCH, HAR, régimes de Markov, hybrides ; fondamentaux ICCO à 3-12 mois ; 116 stratégies de tendance avec coûts. Validation chronologique annuelle, examen final 2022-2026.
+
+**Retenu :** aucun aujourd’hui. Le lien entre prix et révisions ICCO (V2, p corrigée 0,019 sur 2 tests) a été réexaminé dans le Risk Engine avec 14 tests : p corrigée 0,055. La conclusion la plus récente prime.
+
+### Cacao Lab — compétition de modèles {#prog-cacao-lab}
+
+18 modèles exécutés, plus leur combinaison : ARIMA, ETS, TAR, Markov switching, GARCH, HAR-RV, ridge, LASSO, elastic net, GAM, random forest, extra trees, XGBoost, LightGBM, CatBoost, SVR, LSTM, GRU. Rendement et volatilité, horizons 1 à 60 séances, 2010-2026, réplication sur la série négociable.
+
+**Retenu :** la volatilité de la séance suivante (ARIMA, ETS, GAM, HAR-RV avec plus hauts et plus bas) et à 5 séances (combinaison) : erreur 12 à 14 % plus faible que le HAR de référence à 1 séance, confirmé sur la série négociable.
+
+### Cacao Fundamentals — fondamentaux {#prog-cacao-fundamentals}
+
+Production, broyages, stocks, ratio stocks/broyages, surplus et déficits (ICCO), stocks certifiés ICE, FAOSTAT ; 10 modèles (MCO, ridge, elastic net, GAM, VAR, Markov, forêts, XGBoost, combinaison) à 20, 60 et 120 séances ; scénarios descriptifs.
+
+**Retenu :** aucun des 30 tests : les fondamentaux n’ont pas prévu le rendement à 20, 60 ou 120 séances.
+
+### Advanced Forecasting — données nouvelles et méthodes avancées {#prog-advanced-forecasting}
+
+Prévision des récoltes ivoirienne et ghanéenne (pluie CHIRPS, NASA POWER, MODIS NDVI/EVI, zones MapSPAM), surprises agricoles, dérive après publication ICCO, volatilité implicite, classifieur sélectif, momentum (TSMOM), moyenne dynamique de modèles (DMA), distributions des rendements.
+
+**Retenu :** la distribution HAR bat la distribution historique à 1, 5 et 20 séances. Résultat relativisé ensuite : face à GARCH et EWMA, le gain disparaît (Risk Engine).
+
+### Risk Engine — prévisions probabilistes et risques {#prog-risk-engine}
+
+Moteur probabiliste HAR (formes normale, Student, résidus historiques), calibration, mouvements extrêmes et franchissements de seuils, forte volatilité, anticipation des révisions ICCO, surprises de broyages européens, relations Londres-New York.
+
+**Retenu :** la probabilité d’un épisode de forte volatilité à 20 séances (P7).
+
+## Explorer toutes les expériences {#explorer}
+
+Chaque ligne est un test de décision tel qu’il figure dans les fichiers de résultats. « Gain » : amélioration relative de la métrique face au benchmark (négatif : moins bien). Les métriques diffèrent d’un programme à l’autre : ne comparer que des lignes de même cible, horizon et métrique.
+
+```{python}
+W.labo_explorer()
+```
+
+::: {.v3-source}
+Statuts : retenu (règle de décision fixée à l’avance remplie) ; négatif (règle non remplie) ; non robuste (significatif mais tombe lors d’un contrôle prévu) ; remplacé (retenu puis infirmé par un réexamen plus récent) ; non réalisable (données manquantes). Sources : fichiers de décision de chaque programme, copiés en lecture.
+:::
+
+## Comparaisons homogènes {#comparaisons}
+
+Les métriques ne sont comparées qu’à cible, horizon, période et benchmark identiques.
+
+### Prévision des rendements {#cmp-rendement}
+
+```{python}
+W.labo_heat("rendement")
+```
+
+::: {.v3-source}
+Cacao Lab, gain d’erreur 2010-2026 face à la marche aléatoire (prix inchangé), CC=F. Brun : moins bien que la marche aléatoire. Aucun modèle ne fait mieux de façon significative.
+:::
+
+### Prévision de la direction {#cmp-direction}
+
+```{python}
+W.labo_direction()
+```
+
+### Prévision de la volatilité {#cmp-volatilite}
+
+```{python}
+W.labo_heat("volatilite")
+```
+
+::: {.v3-source}
+Cacao Lab, gain d’erreur 2010-2026 face au benchmark le plus dur (HAR ou volatilité passée). Bleu : meilleur que le benchmark ; encadré : retenu après correction de Holm.
+:::
+
+### Prévision des distributions {#cmp-distribution}
+
+```{python}
+W.labo_distribution()
+```
+
+### Prévision des événements extrêmes {#cmp-extremes}
+
+```{python}
+W.labo_extremes()
+```
+
+## Conclusions scientifiques {#conclusions}
+
+Pourquoi les recherches sur la direction du prix n’ont-elles pas abouti ? Les raisons ne sont pas toutes de même nature :
+
+```{python}
+W.labo_raisons()
+```
+
+Les résultats négatifs les plus solides sont ceux qui tiennent avec beaucoup de données et des benchmarks simples : à 1 et 5 séances, plusieurs milliers de prévisions et 18 modèles, dont des réseaux de neurones, ne battent pas « le prix ne bouge pas ». À ces horizons, l’absence d’effet exploitable est bien établie. À 60 et 120 séances, en revanche, il y a trop peu de périodes indépendantes pour exclure un effet modeste.
+
+```{python}
+W.scripts("donnees_labo.js", outils=("labo_libelles.js", "labo.js"))
+```

@@ -1,0 +1,66 @@
+---
+title: "Suivi prospectif"
+subtitle: "Des prévisions enregistrées avant que le résultat soit connu"
+execute:
+  freeze: false
+---
+
+```{python}
+#| include: false
+import sys
+sys.path.insert(0, '../site_v2')
+import _lib as L
+import _lib2 as V
+L.langue('fr')
+F = L.faits()
+G = V.faits()
+import _lib3 as W
+```
+
+```{python}
+W.fraicheur()
+```
+
+::: {.reponse}
+Une prévision n’est vraiment testée que si elle a été publiée avant que le résultat soit connu. Cette page enregistre chaque prévision au moment de son calcul, sans jamais la modifier, puis la compare au prix observé.
+:::
+
+## Registre des prévisions {#registre}
+
+```{python}
+W.suivi_registre()
+```
+
+::: {.v3-source}
+Horodatage UTC de l’émission réelle. Statut « prospective » : émise avant l’ouverture de la première séance de l’horizon (4 h 45 à New York). Échéance : estimée tant qu’elle n’est pas atteinte, puis observée. Score : perte quantile moyenne relative au prix de référence (plus bas = meilleur), calculée sur les 9 quantiles enregistrés. Le registre complet est publié avec le site : [registre_v3.csv](v3/donnees/registre_v3.csv).
+:::
+
+## Vérification des registres existants {#audit}
+
+Les laboratoires ont tenu leurs propres registres. Aucun n’est prospectif au sens strict : tous ont été écrits après l’ouverture de la première séance de leur horizon. Ils sont conservés tels quels et classés ici, sans être comptés dans les performances.
+
+```{python}
+W.suivi_audit()
+```
+
+::: {.v3-bandeau .alerte}
+Le cas du prix du 17 décembre 2026 : les deux registres qui partent de ce prix (laboratoire avancé, Risk Engine) ont été calculés le 19 et le 20 décembre, alors que la clôture du 18 décembre (5 658 $/t, +4,4 %) était déjà connue. Leur horizon d’une séance était donc échu à l’émission : ce sont des prévisions rétrospectives, utiles comme démonstration seulement. Le Risk Engine utilisait de plus une copie des prix arrêtée au 17 décembre, qui ne repérait pas le changement d’échéance du 15 décembre.
+:::
+
+## Tableau de bord des performances {#performances}
+
+```{python}
+W.suivi_performances()
+```
+
+## Mise à jour {#automatisation}
+
+1. Chaque soir, après la mise à jour des cours par la tâche existante, le moteur calcule les prévisions à 1, 5 et 20 séances à partir de la dernière clôture, avant la construction du site.
+2. Les nouvelles lignes sont ajoutées au registre ; une ligne existante n’est jamais réécrite (identifiant unique par date de référence, horizon et modèle).
+3. Les prévisions arrivées à échéance sont comparées au prix observé ; les scores et les graphiques sont recalculés.
+4. Chaque ligne garde la version du modèle et l’empreinte du code et des données utilisés.
+5. Si les cours ne sont plus à jour, le site l’affiche et n’émet pas de nouvelle prévision.
+
+```{python}
+W.scripts("donnees_suivi.js", outils=("suivi.js",))
+```

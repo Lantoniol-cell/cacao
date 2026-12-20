@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Economic interpretation – The price of cocoa</title>
+<title>Economic interpretation – CACAO</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -43,7 +43,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-06d6948925a4694cc6dab87a1f40b774.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-fb2cf5da987c927454429fc37d848ca3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -61,10 +61,7 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 <script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
 
-
-
 <script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
-
 
 
 </head>
@@ -73,11 +70,11 @@ ul.task-list li input[type="checkbox"] {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+    <nav class="navbar navbar-expand-xl " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">The price of cocoa</span>
+    <span class="navbar-title">CACAO</span>
     </a>
   </div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
@@ -87,17 +84,36 @@ ul.task-list li input[type="checkbox"] {
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
     <a class="nav-link" href="./index.html"> 
-<span class="menu-text">Summary</span></a>
+<span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./donnees.html"> 
-<span class="menu-text">Data</span></a>
+    <a class="nav-link" href="./marche.html"> 
+<span class="menu-text">Market</span></a>
   </li>  
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-history" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">History</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-fundamentals" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Fundamentals</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-history">    
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-fundamentals">    
+        <li>
+    <a class="dropdown-item" href="./fondamentaux.html">
+ <span class="dropdown-text">Fundamental analysis</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./anticipations.html">
+ <span class="dropdown-text">Market expectations</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./donnees.html">
+ <span class="dropdown-text">Data</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-quantitative-analysis" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Quantitative analysis</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-quantitative-analysis">    
         <li>
     <a class="dropdown-item" href="./historique.html">
  <span class="dropdown-text">Episodes and events</span></a>
@@ -114,23 +130,31 @@ ul.task-list li input[type="checkbox"] {
     <a class="dropdown-item" href="./interpretation.html">
  <span class="dropdown-text">Interpretation</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="./regimes.html">
+ <span class="dropdown-text">Regimes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./prevision.html">
+ <span class="dropdown-text">Historical forecasts (V2)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./evaluation.html">
+ <span class="dropdown-text">Model evaluation</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item">
-    <a class="nav-link" href="./regimes.html"> 
-<span class="menu-text">Regimes</span></a>
+    <a class="nav-link" href="./previsions.html"> 
+<span class="menu-text">Forecasts &amp; Risk</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./prevision.html"> 
-<span class="menu-text">Forecasting</span></a>
+    <a class="nav-link" href="./suivi.html"> 
+<span class="menu-text">Live Tracking</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./fondamentaux.html"> 
-<span class="menu-text">Fundamentals</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./evaluation.html"> 
-<span class="menu-text">Evaluation</span></a>
+    <a class="nav-link" href="./laboratoire.html"> 
+<span class="menu-text">Research Lab</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./methode.html"> 
@@ -188,10 +212,14 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<div class="v3-bandeau maj">
+<p><span class="etiquette">V3 update, December 2026</span></p>
+<p>The later labs (18 machine-learning models, fundamentals, climate, satellites) confirm this conclusion: no variable announces returns in a stable way. See the <a href="./laboratoire.html#comparaisons">research lab</a>.</p>
+</div>
 <section id="the-most-frequently-kept-variables" class="level2">
 <h2 class="anchored" data-anchor-id="the-most-frequently-kept-variables">The most frequently kept variables</h2>
 <p>The table shows every variable kept in at least 5 years for the same return or volatility target. “Robust” requires four conditions at once: stability, frequency above noise, constant sign and valid significance.</p>
-<div id="67ede542" class="cell" data-execution_count="2">
+<div id="b6815035" class="cell" data-execution_count="2">
 <div class="cell-output cell-output-display" data-execution_count="2">
 <div class="table-large">
 <table class="res caption-top table table-sm table-striped small">
@@ -303,7 +331,7 @@ Climate</td>
 </div>
 <section id="economic-reading" class="level3">
 <h3 class="anchored" data-anchor-id="economic-reading">Economic reading</h3>
-<div id="420cc581" class="cell" data-execution_count="3">
+<div id="db8304c6" class="cell" data-execution_count="3">
 <div class="cell-output cell-output-display" data-execution_count="3">
 <ul><li><b>Past cocoa volatility, 60 sessions.</b> Turbulence persists: a market that has been nervous for three months usually stays so in the following weeks.</li><li><b>US 3-month yield, 60-session change.</b> Higher short-term rates raise the cost of financing inventories and weigh on commodities in general. Plausible mechanism, not confirmed here: over 2016–2026, the measured effect is nil.</li><li><b>Lindt participation share, 60-session change.</b> A rising chocolate-maker share would precede dearer cocoa. It may reflect market mood; no direct mechanism is established.</li><li><b>Past cocoa return, 20 sessions.</b> After a strong one-month rise, the LASSO expects a correction. Consistent with overreaction, but the effect does not help forecasting.</li><li><b>6-month rainfall, Ghana, anomaly.</b> Six very wet months in Ghana would precede more turbulence: humidity favours black pod disease. But the frequency is below the noise threshold.</li></ul>
 </div>
@@ -313,7 +341,7 @@ Climate</td>
 </section>
 <section id="families-compared" class="level2">
 <h2 class="anchored" data-anchor-id="families-compared">Families compared</h2>
-<div id="17787fd8" class="cell" data-execution_count="4">
+<div id="614c763a" class="cell" data-execution_count="4">
 <div class="cell-output cell-output-display" data-execution_count="4">
 <div class="table-large">
 <table class="res caption-top table table-sm table-striped small">
@@ -412,13 +440,13 @@ Climate</td>
 <section id="explaining-is-not-forecasting-the-same-period-analysis" class="level2">
 <h2 class="anchored" data-anchor-id="explaining-is-not-forecasting-the-same-period-analysis">Explaining is not forecasting: the same-period analysis</h2>
 <p>Here the 20-session cocoa return is related to changes in the factors over roughly the <strong>same</strong> 20 sessions. This is not a forecast: those changes would already have to be known.</p>
-<div id="775c5a08" class="cell" data-execution_count="5">
+<div id="266a6a35" class="cell" data-execution_count="5">
 <div class="cell-output cell-output-display">
 <p class="titre-fig">Same period: managed-money positions have the clearest link with the price</p>
 </div>
 <div class="cell-output cell-output-display">
 <div style="height:400px; width:100%;">                        <script>window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
-        <script charset="utf-8" src="https://cdn.plot.ly/plotly-4.1.1.min.js" integrity="sha256-O24V1F27f8pb0glCkelh3cVHLNiHAJ5gCaVtq2aNch8=" crossorigin="anonymous"></script>                <div id="0e684dc3-1bdb-4f72-90c2-b8a8f0cc554f" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("0e684dc3-1bdb-4f72-90c2-b8a8f0cc554f")) {                    Plotly.newPlot(                        "0e684dc3-1bdb-4f72-90c2-b8a8f0cc554f",                        [{"hoverinfo":"skip","line":{"color":"#cfc9be","width":3},"mode":"lines","x":[-0.0036307348152138895,0.022644925835174915],"y":["Minimum temperature, Brazil, anomaly","Minimum temperature, Brazil, anomaly"],"type":"scatter"},{"hoverinfo":"skip","line":{"color":"#cfc9be","width":3},"mode":"lines","x":[-0.002251685102995721,0.022664997875932798],"y":["Solar radiation, Cameroon, anomaly","Solar radiation, Cameroon, anomaly"],"type":"scatter"},{"hoverinfo":"skip","line":{"color":"#9a5528","width":3},"mode":"lines","x":[-0.02699937222530365,-0.002268607732532065],"y":["7-day rainfall, world average, anomaly","7-day rainfall, world average, anomaly"],"type":"scatter"},{"hoverinfo":"skip","line":{"color":"#9a5528","width":3},"mode":"lines","x":[0.0032510113837006128,0.024154939045737914],"y":["7-day rainfall, Brazil, anomaly","7-day rainfall, Brazil, anomaly"],"type":"scatter"},{"hoverinfo":"skip","line":{"color":"#9a5528","width":3},"mode":"lines","x":[-0.01972594219033076,-0.004564526685984103],"y":["Share of protest events, Cameroon","Share of protest events, Cameroon"],"type":"scatter"},{"hoverinfo":"skip","line":{"color":"#9a5528","width":3},"mode":"lines","x":[0.016279669748724912,0.03799856404981921],"y":["Net position of managed money, 20-session change","Net position of managed money, 20-session change"],"type":"scatter"},{"customdata":["0.155","0.129","0.031","0.021","0.005","\u003c 0.001"],"hovertemplate":"%{y}\u003cbr\u003e%{x:.3f}\u003cbr\u003ep = %{customdata}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":["#8b857b","#8b857b","#9a5528","#9a5528","#9a5528","#9a5528"],"line":{"color":"#fff","width":2},"size":10},"mode":"markers","x":{"dtype":"f8","bdata":"+s1cwnR4gz8zFw07OueEPwWf9OJs+I2\u002faa49M04QjD+QjrbFmd+Iv39JGU5byps\u002f"},"y":["Minimum temperature, Brazil, anomaly","Solar radiation, Cameroon, anomaly","7-day rainfall, world average, anomaly","7-day rainfall, Brazil, anomaly","Share of protest events, Cameroon","Net position of managed money, 20-session change"],"type":"scatter"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05},"margin":{"b":0,"l":0,"r":0,"t":30}}},"shapes":[{"line":{"color":"#22201d","width":1},"type":"line","x0":0,"x1":0,"xref":"x","y0":0,"y1":1,"yref":"y domain"}],"xaxis":{"title":{"text":"Effect of one s.d. (log return)"},"gridcolor":"#ebe7e0","zeroline":false,"linecolor":"#cfc9be"},"yaxis":{"tickfont":{"size":11.5},"showgrid":false,"gridcolor":"#ebe7e0","zeroline":false,"linecolor":"#cfc9be","showticklabels":false,"showline":false,"range":[-0.6,5.75]},"margin":{"l":8,"r":12,"t":14,"b":50},"font":{"family":"system-ui, -apple-system, \"Segoe UI\", sans-serif","size":12.5,"color":"#5f5a52"},"legend":{"orientation":"h","x":0,"xanchor":"left","y":1.01,"yanchor":"bottom"},"hoverlabel":{"font":{"color":"#22201d"},"bgcolor":"#fff","bordercolor":"#cfc9be"},"meta":{"titre":"Same period: managed-money positions have the clearest link with the price"},"height":400,"paper_bgcolor":"#fff","plot_bgcolor":"#fff","showlegend":false,"separators":".,","annotations":[{"bgcolor":"rgba(255,255,255,.8)","borderpad":0,"font":{"color":"#22201d","size":12},"showarrow":false,"text":"Minimum temperature, Brazil, anomaly","x":0,"xanchor":"left","xref":"paper","y":"Minimum temperature, Brazil, anomaly","yshift":17},{"bgcolor":"rgba(255,255,255,.8)","borderpad":0,"font":{"color":"#22201d","size":12},"showarrow":false,"text":"Solar radiation, Cameroon, anomaly","x":0,"xanchor":"left","xref":"paper","y":"Solar radiation, Cameroon, anomaly","yshift":17},{"bgcolor":"rgba(255,255,255,.8)","borderpad":0,"font":{"color":"#22201d","size":12},"showarrow":false,"text":"7-day rainfall, world average, anomaly","x":0,"xanchor":"left","xref":"paper","y":"7-day rainfall, world average, anomaly","yshift":17},{"bgcolor":"rgba(255,255,255,.8)","borderpad":0,"font":{"color":"#22201d","size":12},"showarrow":false,"text":"7-day rainfall, Brazil, anomaly","x":0,"xanchor":"left","xref":"paper","y":"7-day rainfall, Brazil, anomaly","yshift":17},{"bgcolor":"rgba(255,255,255,.8)","borderpad":0,"font":{"color":"#22201d","size":12},"showarrow":false,"text":"Share of protest events, Cameroon","x":0,"xanchor":"left","xref":"paper","y":"Share of protest events, Cameroon","yshift":17},{"bgcolor":"rgba(255,255,255,.8)","borderpad":0,"font":{"color":"#22201d","size":12},"showarrow":false,"text":"Net position of managed money, 20-session change","x":0,"xanchor":"left","xref":"paper","y":"Net position of managed money, 20-session change","yshift":17}]},                        {"displayModeBar": false, "responsive": true}                    )                };            </script>        </div>
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-4.1.1.min.js" integrity="sha256-O24V1F27f8pb0glCkelh3cVHLNiHAJ5gCaVtq2aNch8=" crossorigin="anonymous"></script>                <div id="82068f7d-92a5-4c67-b648-2c0d5ebb7b9d" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("82068f7d-92a5-4c67-b648-2c0d5ebb7b9d")) {                    Plotly.newPlot(                        "82068f7d-92a5-4c67-b648-2c0d5ebb7b9d",                        [{"hoverinfo":"skip","line":{"color":"#cfc9be","width":3},"mode":"lines","x":[-0.0036307348152138895,0.022644925835174915],"y":["Minimum temperature, Brazil, anomaly","Minimum temperature, Brazil, anomaly"],"type":"scatter"},{"hoverinfo":"skip","line":{"color":"#cfc9be","width":3},"mode":"lines","x":[-0.002251685102995721,0.022664997875932798],"y":["Solar radiation, Cameroon, anomaly","Solar radiation, Cameroon, anomaly"],"type":"scatter"},{"hoverinfo":"skip","line":{"color":"#9a5528","width":3},"mode":"lines","x":[-0.02699937222530365,-0.002268607732532065],"y":["7-day rainfall, world average, anomaly","7-day rainfall, world average, anomaly"],"type":"scatter"},{"hoverinfo":"skip","line":{"color":"#9a5528","width":3},"mode":"lines","x":[0.0032510113837006128,0.024154939045737914],"y":["7-day rainfall, Brazil, anomaly","7-day rainfall, Brazil, anomaly"],"type":"scatter"},{"hoverinfo":"skip","line":{"color":"#9a5528","width":3},"mode":"lines","x":[-0.01972594219033076,-0.004564526685984103],"y":["Share of protest events, Cameroon","Share of protest events, Cameroon"],"type":"scatter"},{"hoverinfo":"skip","line":{"color":"#9a5528","width":3},"mode":"lines","x":[0.016279669748724912,0.03799856404981921],"y":["Net position of managed money, 20-session change","Net position of managed money, 20-session change"],"type":"scatter"},{"customdata":["0.155","0.129","0.031","0.021","0.005","\u003c 0.001"],"hovertemplate":"%{y}\u003cbr\u003e%{x:.3f}\u003cbr\u003ep = %{customdata}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":["#8b857b","#8b857b","#9a5528","#9a5528","#9a5528","#9a5528"],"line":{"color":"#fff","width":2},"size":10},"mode":"markers","x":{"dtype":"f8","bdata":"+s1cwnR4gz8zFw07OueEPwWf9OJs+I2\u002faa49M04QjD+QjrbFmd+Iv39JGU5byps\u002f"},"y":["Minimum temperature, Brazil, anomaly","Solar radiation, Cameroon, anomaly","7-day rainfall, world average, anomaly","7-day rainfall, Brazil, anomaly","Share of protest events, Cameroon","Net position of managed money, 20-session change"],"type":"scatter"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05},"margin":{"b":0,"l":0,"r":0,"t":30}}},"shapes":[{"line":{"color":"#22201d","width":1},"type":"line","x0":0,"x1":0,"xref":"x","y0":0,"y1":1,"yref":"y domain"}],"xaxis":{"title":{"text":"Effect of one s.d. (log return)"},"gridcolor":"#ebe7e0","zeroline":false,"linecolor":"#cfc9be"},"yaxis":{"tickfont":{"size":11.5},"showgrid":false,"gridcolor":"#ebe7e0","zeroline":false,"linecolor":"#cfc9be","showticklabels":false,"showline":false,"range":[-0.6,5.75]},"margin":{"l":8,"r":12,"t":14,"b":50},"font":{"family":"system-ui, -apple-system, \"Segoe UI\", sans-serif","size":12.5,"color":"#5f5a52"},"legend":{"orientation":"h","x":0,"xanchor":"left","y":1.01,"yanchor":"bottom"},"hoverlabel":{"font":{"color":"#22201d"},"bgcolor":"#fff","bordercolor":"#cfc9be"},"meta":{"titre":"Same period: managed-money positions have the clearest link with the price"},"height":400,"paper_bgcolor":"#fff","plot_bgcolor":"#fff","showlegend":false,"separators":".,","annotations":[{"bgcolor":"rgba(255,255,255,.8)","borderpad":0,"font":{"color":"#22201d","size":12},"showarrow":false,"text":"Minimum temperature, Brazil, anomaly","x":0,"xanchor":"left","xref":"paper","y":"Minimum temperature, Brazil, anomaly","yshift":17},{"bgcolor":"rgba(255,255,255,.8)","borderpad":0,"font":{"color":"#22201d","size":12},"showarrow":false,"text":"Solar radiation, Cameroon, anomaly","x":0,"xanchor":"left","xref":"paper","y":"Solar radiation, Cameroon, anomaly","yshift":17},{"bgcolor":"rgba(255,255,255,.8)","borderpad":0,"font":{"color":"#22201d","size":12},"showarrow":false,"text":"7-day rainfall, world average, anomaly","x":0,"xanchor":"left","xref":"paper","y":"7-day rainfall, world average, anomaly","yshift":17},{"bgcolor":"rgba(255,255,255,.8)","borderpad":0,"font":{"color":"#22201d","size":12},"showarrow":false,"text":"7-day rainfall, Brazil, anomaly","x":0,"xanchor":"left","xref":"paper","y":"7-day rainfall, Brazil, anomaly","yshift":17},{"bgcolor":"rgba(255,255,255,.8)","borderpad":0,"font":{"color":"#22201d","size":12},"showarrow":false,"text":"Share of protest events, Cameroon","x":0,"xanchor":"left","xref":"paper","y":"Share of protest events, Cameroon","yshift":17},{"bgcolor":"rgba(255,255,255,.8)","borderpad":0,"font":{"color":"#22201d","size":12},"showarrow":false,"text":"Net position of managed money, 20-session change","x":0,"xanchor":"left","xref":"paper","y":"Net position of managed money, 20-session change","yshift":17}]},                        {"displayModeBar": false, "responsive": true}                    )                };            </script>        </div>
 </div>
 </div>
 <div class="legende">
@@ -473,14 +501,23 @@ Climate</td>
 
 </main> <!-- /main -->
 <script>
+
 // Bouton de langue : pointe vers la meme page dans la version francaise (dossier parent).
+
 (function () {
+
   var page = location.pathname.split('/').pop() || 'index.html';
+
   document.querySelectorAll('a.nav-link').forEach(function (a) {
+
     if (a.textContent.trim() === 'Français') { a.href = '../' + page + location.hash; a.setAttribute('hreflang', 'fr'); }
+
   });
+
 })();
+
 </script>
+
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

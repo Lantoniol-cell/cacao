@@ -1,0 +1,66 @@
+---
+title: "Live Forecast Tracking"
+subtitle: "Forecasts recorded before the outcome is known"
+execute:
+  freeze: false
+---
+
+```{python}
+#| include: false
+import sys
+sys.path.insert(0, '../site_v2')
+import _lib as L
+import _lib2 as V
+L.langue('en')
+F = L.faits()
+G = V.faits()
+import _lib3 as W
+```
+
+```{python}
+W.fraicheur()
+```
+
+::: {.reponse}
+A forecast is only truly tested if it was published before the outcome was known. This page records each forecast when it is computed, never alters it, then compares it with the observed price.
+:::
+
+## Forecast register {#registre}
+
+```{python}
+W.suivi_registre()
+```
+
+::: {.v3-source}
+UTC timestamp of the actual issue. "Prospective" status: issued before the first session of the horizon opened (4:45 am New York). Horizon date: estimated until reached, then observed. Score: average quantile loss relative to the reference price (lower = better), computed on the 9 recorded quantiles. The full register is published with the site: [registre_v3.csv](../v3/donnees/registre_v3.csv).
+:::
+
+## Audit of existing registers {#audit}
+
+The labs kept their own registers. None is prospective in the strict sense: all were written after the first session of their horizon had opened. They are kept as they are and classified here, without being counted in the performance figures.
+
+```{python}
+W.suivi_audit()
+```
+
+::: {.v3-bandeau .alerte}
+The case of the 17 December 2026 price: the two registers starting from this price (advanced lab, Risk Engine) were computed on 19 and 20 December, when the 18 December close (5,658 $/t, +4.4%) was already known. Their one-session horizon had therefore expired at issue: they are retrospective forecasts, useful only as demonstrations. The Risk Engine also used a price copy ending on 17 December, which did not detect the 15 December contract roll.
+:::
+
+## Performance dashboard {#performances}
+
+```{python}
+W.suivi_performances()
+```
+
+## Updating {#automatisation}
+
+1. Each evening, after the existing task updates prices, the engine computes forecasts at 1, 5 and 20 sessions from the latest close, before the site is built.
+2. New rows are appended to the register; an existing row is never rewritten (unique identifier by reference date, horizon and model).
+3. Forecasts that have reached their horizon are compared with the observed price; scores and charts are recomputed.
+4. Each row keeps the model version and the fingerprint of the code and data used.
+5. If prices are no longer up to date, the site says so and issues no new forecast.
+
+```{python}
+W.scripts("donnees_suivi.js", outils=("suivi.js",))
+```

@@ -4,6 +4,8 @@ subtitle: "Comment les résultats sont obtenus, et leurs limites"
 aliases:
   - exploratoire.html
   - strategies.html
+execute:
+  freeze: false
 ---
 
 ```{python}
@@ -15,6 +17,7 @@ import _lib2 as V
 L.langue('fr')
 F = L.faits()
 G = V.faits()
+import _lib3 as W
 ```
 
 ## Le principe : aucune information du futur
@@ -93,3 +96,9 @@ Les règles de chaque famille ont été écrites et datées avant ses calculs. L
 Les règles complètes sont aux points 19 à 27 de [`protocole.md`](https://github.com/Lantoniol-cell/cacao/blob/main/protocole.md). Le code est dans [`src/cacao/lasso.py`](https://github.com/Lantoniol-cell/cacao/blob/main/src/cacao/lasso.py) et [`scripts/54_lasso_ols.py`](https://github.com/Lantoniol-cell/cacao/blob/main/scripts/54_lasso_ols.py), avec des tests automatiques, dont un qui vérifie qu’aucune variable n’utilise le futur. Les autres familles sont dans les scripts 59 à 64. Les résultats sont dans `outputs/metriques/`, et la graine aléatoire est fixée à 42. Les analyses précédentes restent dans l’[historique du dépôt](https://github.com/Lantoniol-cell/cacao/tree/612c430).
 
 Projet individuel du cours de machine learning en finance (emlyon). Le code, les calculs et la rédaction ont été réalisés avec l’aide de Claude Code (Anthropic).
+
+## Méthodes de la V3 {#methodes-v3}
+
+```{python}
+W.methode_v3()
+```

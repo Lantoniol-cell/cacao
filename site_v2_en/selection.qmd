@@ -12,7 +12,14 @@ import _lib2 as V
 L.langue('en')
 F = L.faits()
 G = V.faits()
+import _lib3 as W
 ```
+
+::: {.v3-bandeau .maj}
+[V3 update, December 2026]{.etiquette}
+
+The later labs (18 machine-learning models, fundamentals, climate, satellites) confirm this conclusion: no variable announces returns in a stable way. See the [research lab](laboratoire.qmd#comparaisons).
+:::
 
 With 287 variables, an ordinary regression would always find links, even in noise. The LASSO adds a **penalty λ**: each variable must “pay” for its place. The stronger λ, the more coefficients fall to zero. λ is chosen by testing on periods that come after the training period, never by random splitting.
 

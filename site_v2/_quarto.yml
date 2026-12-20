@@ -4,20 +4,31 @@ project:
   output-dir: ../docs
   render:
     - "*.qmd"
+  resources:
+    - v3/*.js
+    - v3/donnees/*
 
 lang: fr
 
 website:
-  title: "Le prix du cacao"
+  title: "CACAO"
   search: false
   navbar:
-    collapse-below: lg
+    collapse-below: xl
     left:
       - href: index.qmd
-        text: Synthèse
-      - href: donnees.qmd
-        text: Données
-      - text: Histoire
+        text: Accueil
+      - href: marche.qmd
+        text: Marché
+      - text: Fondamentaux
+        menu:
+          - href: fondamentaux.qmd
+            text: Analyse fondamentale
+          - href: anticipations.qmd
+            text: Anticipations du marché
+          - href: donnees.qmd
+            text: Données
+      - text: Analyse quantitative
         menu:
           - href: historique.qmd
             text: Épisodes et événements
@@ -27,14 +38,18 @@ website:
             text: Régression
           - href: interpretation.qmd
             text: Interprétation
-      - href: regimes.qmd
-        text: Régimes
-      - href: prevision.qmd
-        text: Prévision
-      - href: fondamentaux.qmd
-        text: Fondamentaux
-      - href: evaluation.qmd
-        text: Évaluation
+          - href: regimes.qmd
+            text: Régimes
+          - href: prevision.qmd
+            text: Prévisions historiques (V2)
+          - href: evaluation.qmd
+            text: Évaluation des modèles
+      - href: previsions.qmd
+        text: Prévisions & Risques
+      - href: suivi.qmd
+        text: Suivi prospectif
+      - href: laboratoire.qmd
+        text: Laboratoire de recherche
       - href: methode.qmd
         text: Méthode
     right:
@@ -51,7 +66,7 @@ website:
 
 format:
   html:
-    theme: [cosmo, _theme.scss]
+    theme: [cosmo, _theme.scss, v3/_v3.scss]
     toc: true
     toc-depth: 2
     echo: false

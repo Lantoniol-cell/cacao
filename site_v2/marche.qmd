@@ -60,6 +60,23 @@ def afficher(fig, hauteur, premier=False, explication="", etiquettes=True):
 MISE_EN_PAGE = dict(autosize=True, showlegend=False, separators=", ", margin=dict(t=40, b=40, l=60, r=95))
 ```
 
+## Row {height=90px}
+
+```{python}
+#| include: false
+# V3 : probabilite d'un episode de forte volatilite (P7) et controle d'anciennete des cours (_lib3.py)
+import sys
+sys.path.insert(0, "../site_v2")
+import _lib as _L
+import _lib3 as W
+_L.langue("fr")
+```
+
+```{python}
+display(W.fraicheur())
+Markdown(W.marche_p7())
+```
+
 ## Row {height=125px}
 
 ```{python}

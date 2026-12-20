@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Fundamental analysis – The price of cocoa</title>
+<title>Fundamental analysis – CACAO</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -43,7 +43,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-06d6948925a4694cc6dab87a1f40b774.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-fb2cf5da987c927454429fc37d848ca3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -61,10 +61,7 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 <script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
 
-
-
 <script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
-
 
 
 </head>
@@ -73,11 +70,11 @@ ul.task-list li input[type="checkbox"] {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+    <nav class="navbar navbar-expand-xl " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">The price of cocoa</span>
+    <span class="navbar-title">CACAO</span>
     </a>
   </div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
@@ -87,17 +84,36 @@ ul.task-list li input[type="checkbox"] {
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
     <a class="nav-link" href="./index.html"> 
-<span class="menu-text">Summary</span></a>
+<span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./donnees.html"> 
-<span class="menu-text">Data</span></a>
+    <a class="nav-link" href="./marche.html"> 
+<span class="menu-text">Market</span></a>
   </li>  
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-history" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">History</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-fundamentals" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Fundamentals</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-history">    
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-fundamentals">    
+        <li>
+    <a class="dropdown-item" href="./fondamentaux.html">
+ <span class="dropdown-text">Fundamental analysis</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./anticipations.html">
+ <span class="dropdown-text">Market expectations</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./donnees.html">
+ <span class="dropdown-text">Data</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-quantitative-analysis" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Quantitative analysis</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-quantitative-analysis">    
         <li>
     <a class="dropdown-item" href="./historique.html">
  <span class="dropdown-text">Episodes and events</span></a>
@@ -114,23 +130,31 @@ ul.task-list li input[type="checkbox"] {
     <a class="dropdown-item" href="./interpretation.html">
  <span class="dropdown-text">Interpretation</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="./regimes.html">
+ <span class="dropdown-text">Regimes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./prevision.html">
+ <span class="dropdown-text">Historical forecasts (V2)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./evaluation.html">
+ <span class="dropdown-text">Model evaluation</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item">
-    <a class="nav-link" href="./regimes.html"> 
-<span class="menu-text">Regimes</span></a>
+    <a class="nav-link" href="./previsions.html"> 
+<span class="menu-text">Forecasts &amp; Risk</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./prevision.html"> 
-<span class="menu-text">Forecasting</span></a>
+    <a class="nav-link" href="./suivi.html"> 
+<span class="menu-text">Live Tracking</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link active" href="./fondamentaux.html" aria-current="page"> 
-<span class="menu-text">Fundamentals</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./evaluation.html"> 
-<span class="menu-text">Evaluation</span></a>
+    <a class="nav-link" href="./laboratoire.html"> 
+<span class="menu-text">Research Lab</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./methode.html"> 
@@ -161,6 +185,8 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#the-world-balance" id="toc-the-world-balance" class="nav-link active" data-scroll-target="#the-world-balance">The world balance</a></li>
   <li><a href="#is-the-price-ahead-of-the-statistics" id="toc-is-the-price-ahead-of-the-statistics" class="nav-link" data-scroll-target="#is-the-price-ahead-of-the-statistics">Is the price ahead of the statistics?</a></li>
   <li><a href="#can-these-data-forecast-the-price-3-6-or-12-months-ahead" id="toc-can-these-data-forecast-the-price-3-6-or-12-months-ahead" class="nav-link" data-scroll-target="#can-these-data-forecast-the-price-3-6-or-12-months-ahead">Can these data forecast the price 3, 6 or 12 months ahead?</a></li>
+  <li><a href="#laboratoires-fondamentaux" id="toc-laboratoires-fondamentaux" class="nav-link" data-scroll-target="#laboratoires-fondamentaux">What the labs show</a></li>
+  <li><a href="#climat-et-satellites" id="toc-climat-et-satellites" class="nav-link" data-scroll-target="#climat-et-satellites">Climate and satellites</a></li>
   <li><a href="#what-about-the-climate" id="toc-what-about-the-climate" class="nav-link" data-scroll-target="#what-about-the-climate">What about the climate?</a></li>
   </ul>
 </nav>
@@ -191,13 +217,13 @@ ul.task-list li input[type="checkbox"] {
 <p>When the world consumes more cocoa than it produces, stocks fall and the price should rise. This logic shows in the major recent episodes, but it did not help with forecasting.</p>
 <section id="the-world-balance" class="level2">
 <h2 class="anchored" data-anchor-id="the-world-balance">The world balance</h2>
-<div id="2d2dae16" class="cell" data-execution_count="2">
+<div id="722de787" class="cell" data-execution_count="2">
 <div class="cell-output cell-output-display">
 <p class="titre-fig">World cocoa balance: surpluses and deficits by season</p>
 </div>
 <div class="cell-output cell-output-display">
 <div style="height:370px; width:100%;">                        <script>window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
-        <script charset="utf-8" src="https://cdn.plot.ly/plotly-4.1.1.min.js" integrity="sha256-O24V1F27f8pb0glCkelh3cVHLNiHAJ5gCaVtq2aNch8=" crossorigin="anonymous"></script>                <div id="517a9e76-fb94-45fd-9b06-832c2d6a8d24" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("517a9e76-fb94-45fd-9b06-832c2d6a8d24")) {                    Plotly.newPlot(                        "517a9e76-fb94-45fd-9b06-832c2d6a8d24",                        [{"customdata":["\u22126.7%","\u22121.1%","\u22120.5%","+8.5%","+2.3%","\u22123.9%","+1.2%","+0.9%","\u22123.6%","+7.7%","+0.5%","\u22120.4%","+0.4%","+4.3%","\u22126.0%","\u22122.0%","\u221210.3%","+1.0%"],"hovertemplate":"%{x} : %{y:,.0f} kt (%{customdata} of grindings)\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":["#9a5528","#9a5528","#9a5528","#2f6f9f","#2f6f9f","#9a5528","#2f6f9f","#2f6f9f","#9a5528","#2f6f9f","#2f6f9f","#9a5528","#2f6f9f","#2f6f9f","#9a5528","#9a5528","#9a5528","#2f6f9f"],"cornerradius":3},"x":["2006\u002f07","2007\u002f08","2009\u002f10","2010\u002f11","2011\u002f12","2012\u002f13","2013\u002f14","2014\u002f15","2015\u002f16","2016\u002f17","2017\u002f18","2018\u002f19","2019\u002f20","2020\u002f21","2021\u002f22","2022\u002f23","2023\u002f24","2024\u002f25"],"y":{"dtype":"f8","bdata":"AAAAAABAbsAAAAAAAIBEwAAAAAAAADLAAAAAAABQdEAAAAAAAIBWQAAAAAAAAGTAAAAAAACASkAAAAAAAABCQAAAAAAAwGLAAAAAAADwdEAAAAAAAAA2QAAAAAAAADXAAAAAAAAAM0AAAAAAAIBqQAAAAAAAIHPAAAAAAADAWMAAAAAAAOB+wAAAAAAAAEhA"},"type":"bar"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05},"margin":{"b":0,"l":0,"r":0,"t":30}}},"shapes":[{"line":{"color":"#22201d","width":1},"type":"line","x0":0,"x1":1,"xref":"x domain","y0":0,"y1":0,"yref":"y"}],"xaxis":{"type":"category","showgrid":false,"tickangle":-60,"gridcolor":"#ebe7e0","zeroline":false,"linecolor":"#cfc9be"},"yaxis":{"title":{"text":"Thousand tonnes"},"tickformat":",.0f","gridcolor":"#ebe7e0","zeroline":false,"linecolor":"#cfc9be"},"margin":{"l":65,"r":20,"t":14,"b":50},"font":{"family":"system-ui, -apple-system, \"Segoe UI\", sans-serif","size":12.5,"color":"#5f5a52"},"legend":{"orientation":"h","x":0,"xanchor":"left","y":1.01,"yanchor":"bottom"},"hoverlabel":{"font":{"color":"#22201d"},"bgcolor":"#fff","bordercolor":"#cfc9be"},"meta":{"titre":"World cocoa balance: surpluses and deficits by season"},"height":370,"paper_bgcolor":"#fff","plot_bgcolor":"#fff","showlegend":false,"separators":".,"},                        {"displayModeBar": false, "responsive": true}                    )                };            </script>        </div>
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-4.1.1.min.js" integrity="sha256-O24V1F27f8pb0glCkelh3cVHLNiHAJ5gCaVtq2aNch8=" crossorigin="anonymous"></script>                <div id="a875352e-662c-401c-a85a-917bb21cf918" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("a875352e-662c-401c-a85a-917bb21cf918")) {                    Plotly.newPlot(                        "a875352e-662c-401c-a85a-917bb21cf918",                        [{"customdata":["\u22126.7%","\u22121.1%","\u22120.5%","+8.5%","+2.3%","\u22123.9%","+1.2%","+0.9%","\u22123.6%","+7.7%","+0.5%","\u22120.4%","+0.4%","+4.3%","\u22126.0%","\u22122.0%","\u221210.3%","+1.0%"],"hovertemplate":"%{x} : %{y:,.0f} kt (%{customdata} of grindings)\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":["#9a5528","#9a5528","#9a5528","#2f6f9f","#2f6f9f","#9a5528","#2f6f9f","#2f6f9f","#9a5528","#2f6f9f","#2f6f9f","#9a5528","#2f6f9f","#2f6f9f","#9a5528","#9a5528","#9a5528","#2f6f9f"],"cornerradius":3},"x":["2006\u002f07","2007\u002f08","2009\u002f10","2010\u002f11","2011\u002f12","2012\u002f13","2013\u002f14","2014\u002f15","2015\u002f16","2016\u002f17","2017\u002f18","2018\u002f19","2019\u002f20","2020\u002f21","2021\u002f22","2022\u002f23","2023\u002f24","2024\u002f25"],"y":{"dtype":"f8","bdata":"AAAAAABAbsAAAAAAAIBEwAAAAAAAADLAAAAAAABQdEAAAAAAAIBWQAAAAAAAAGTAAAAAAACASkAAAAAAAABCQAAAAAAAwGLAAAAAAADwdEAAAAAAAAA2QAAAAAAAADXAAAAAAAAAM0AAAAAAAIBqQAAAAAAAIHPAAAAAAADAWMAAAAAAAOB+wAAAAAAAAEhA"},"type":"bar"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05},"margin":{"b":0,"l":0,"r":0,"t":30}}},"shapes":[{"line":{"color":"#22201d","width":1},"type":"line","x0":0,"x1":1,"xref":"x domain","y0":0,"y1":0,"yref":"y"}],"xaxis":{"type":"category","showgrid":false,"tickangle":-60,"gridcolor":"#ebe7e0","zeroline":false,"linecolor":"#cfc9be"},"yaxis":{"title":{"text":"Thousand tonnes"},"tickformat":",.0f","gridcolor":"#ebe7e0","zeroline":false,"linecolor":"#cfc9be"},"margin":{"l":65,"r":20,"t":14,"b":50},"font":{"family":"system-ui, -apple-system, \"Segoe UI\", sans-serif","size":12.5,"color":"#5f5a52"},"legend":{"orientation":"h","x":0,"xanchor":"left","y":1.01,"yanchor":"bottom"},"hoverlabel":{"font":{"color":"#22201d"},"bgcolor":"#fff","bordercolor":"#cfc9be"},"meta":{"titre":"World cocoa balance: surpluses and deficits by season"},"height":370,"paper_bgcolor":"#fff","plot_bgcolor":"#fff","showlegend":false,"separators":".,"},                        {"displayModeBar": false, "responsive": true}                    )                };            </script>        </div>
 </div>
 </div>
 <div class="legende">
@@ -209,12 +235,17 @@ ul.task-list li input[type="checkbox"] {
 <p>The ICCO revises its estimates from one edition to the next. Over 47 revisions, the price tended to <strong>rise before</strong> those moving towards a deficit, and fall before the others (rank correlation of −0.39, adjusted p of 0.019). The market seems to learn the state of supply before its official publication.</p>
 <p>Two reservations: without the years 2023–2026, the link weakens (−0.27) and is no longer significant (p = 0.11); and a correlation does not say through which channel the information travels.</p>
 <p>Around publications, the New York price in fact moves no more than usual. This is consistent with information that is already known, at least in part.</p>
+<div id="a0d7c918" class="cell" data-execution_count="3">
+<div class="cell-output cell-output-display" data-execution_count="3">
+<div class="v3-bandeau maj"><p><span class="etiquette">V3 update, December 2026</span></p><p>This result was re-examined in the Risk Engine with revisions of production, grindings, stocks and the balance (14 tests in total). The −0.386 correlation is reproduced exactly, but its corrected p rises to 0.055: the link is no longer retained. A regression built on this link also forecasts the next revision less well than "zero revision". Details on the <a href="anticipations.html#icco">Market expectations</a> page.</p></div>
+</div>
+</div>
 </section>
 <section id="can-these-data-forecast-the-price-3-6-or-12-months-ahead" class="level2">
 <h2 class="anchored" data-anchor-id="can-these-data-forecast-the-price-3-6-or-12-months-ahead">Can these data forecast the price 3, 6 or 12 months ahead?</h2>
 <p>Each forecast uses the bulletin actually available at its date, not figures revised since.</p>
-<div id="42903d53" class="cell" data-execution_count="3">
-<div class="cell-output cell-output-display" data-execution_count="3">
+<div id="711d6263" class="cell" data-execution_count="4">
+<div class="cell-output cell-output-display" data-execution_count="4">
 <div class="table-large">
 <table class="res caption-top table table-sm table-striped small">
 <thead>
@@ -265,6 +296,114 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <p><strong>No fundamental model beats a simple benchmark.</strong> Explaining a crisis by a deficit, once the deficit is known, is not enough to announce it. The period since 2022 also contains fewer than five independent 12-month windows: this test has little power.</p>
 </section>
+<section id="laboratoires-fondamentaux" class="level2">
+<h2 class="anchored" data-anchor-id="laboratoires-fondamentaux">What the labs show</h2>
+<p>Three labs revisited the question with other data and other models. Their conclusions point the same way: an economically important factor is not necessarily able to forecast future returns, because the price already reflects it by the time it is published.</p>
+<div id="090f58dc" class="cell" data-execution_count="5">
+<div class="cell-output cell-output-display" data-execution_count="5">
+<div class="table-large">
+<table class="res caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Question</th>
+<th data-quarto-table-cell-role="th">Data</th>
+<th data-quarto-table-cell-role="th">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Do fundamentals forecast returns at 20, 60, 120 sessions?</td>
+<td>ICCO (production, grindings, stocks, stocks-to-grindings ratio, balance), ICE certified stocks, FAOSTAT</td>
+<td>No: 0 of 30 tests retained; all models do worse than the random walk</td>
+</tr>
+<tr class="even">
+<td>Can Ivorian and Ghanaian production be forecast?</td>
+<td>rainfall, temperature, soil moisture, vegetation</td>
+<td>No: no better than "no change" (H1)</td>
+</tr>
+<tr class="odd">
+<td>Does the price drift after an ICCO release?</td>
+<td>ICCO bulletins</td>
+<td>No: no gain after correction (H3)</td>
+</tr>
+<tr class="even">
+<td>Does the price lead revisions of production, grindings, stocks, balance?</td>
+<td>47 ICCO revisions</td>
+<td>Expected sign for supply (ρ from −0.28 to −0.39), none for grindings; not retained after correction</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="v3-source">
+<p>Sources: cacao-fundamentals (30 tests), advanced lab (hypotheses H1 to H3), Risk Engine (P8 to P11). All details are in the <a href="./laboratoire.html">research lab</a>.</p>
+</div>
+</section>
+<section id="climat-et-satellites" class="level2">
+<h2 class="anchored" data-anchor-id="climat-et-satellites">Climate and satellites</h2>
+<p>The advanced lab tried to forecast the Ivorian and Ghanaian harvests before their publication, using rainfall (CHIRPS), temperature, soil moisture and radiation (NASA POWER), and satellite vegetation (MODIS NDVI and EVI), weighted by cocoa production zones (MapSPAM). Indicators are computed by crop season and dated when they became available.</p>
+<div id="cc1833eb" class="cell" data-execution_count="6">
+<div class="cell-output cell-output-display" data-execution_count="6">
+<div class="table-large">
+<table class="res caption-top table table-sm table-striped small">
+<caption>Forecast of the change in production (root mean squared error, log)</caption>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Country</th>
+<th data-quarto-table-cell-role="th">Forecast date</th>
+<th data-quarto-table-cell-role="th">Best climate model</th>
+<th class="n" data-quarto-table-cell-role="th">Error</th>
+<th class="n" data-quarto-table-cell-role="th">"No change"</th>
+<th class="n" data-quarto-table-cell-role="th">Past mean</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Côte d'Ivoire</td>
+<td>A (start of season)</td>
+<td>retards</td>
+<td class="n">0.113</td>
+<td class="n">0.112</td>
+<td class="n">0.111</td>
+</tr>
+<tr class="even">
+<td>Côte d'Ivoire</td>
+<td>B (mid-season)</td>
+<td>elasticnet</td>
+<td class="n">0.113</td>
+<td class="n">0.112</td>
+<td class="n">0.113</td>
+</tr>
+<tr class="odd">
+<td>Ghana</td>
+<td>A (start of season)</td>
+<td>ridge</td>
+<td class="n">0.166</td>
+<td class="n">0.159</td>
+<td class="n">0.170</td>
+</tr>
+<tr class="even">
+<td>Ghana</td>
+<td>B (mid-season)</td>
+<td>simple</td>
+<td class="n">0.165</td>
+<td class="n">0.159</td>
+<td class="n">0.169</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul><li>No climate model clearly beats the two naive references; several do worse.</li><li>Adding MODIS vegetation changes nothing: error from 0.123 to 0.183, against 0.112 to 0.161 for "no change". Half of the images (51%) are hampered by clouds.</li><li>In sample, some correlations are strong (up to 0.49 in absolute value in Ghana), but with 24 seasons and dozens of indicators such values also arise by chance: they do not hold out of sample.</li><li>From climate to price: the harvest "surprise" estimated this way does not forecast returns at 5, 20, 60 or 120 sessions (hypothesis H2, no gain after correction).</li></ul>
+</div>
+</div>
+<div class="v3-bandeau">
+<p>Satellite indices measure the greenness of vegetation over a 250 m to 1 km pixel, not the condition of cocoa trees: forest, shade and other crops mix in, and clouds often mask the rainy season. Production zones are weighted by the MapSPAM 2010 map, published around 2019: it is applied retroactively to earlier years and is outdated for recent ones (cocoa has spread to western Côte d’Ivoire). Finally, only 18 to 19 seasons per country are evaluated, and FAOSTAT’s Ivorian production figures align poorly with crop seasons.</p>
+</div>
+<div class="v3-source">
+<p>Source: advanced lab (crop_modeles, crop_ndvi), chronological validation by season, 2006-2024; limits detailed in the lab’s reports/limites.md.</p>
+</div>
+</section>
 <section id="what-about-the-climate" class="level2">
 <h2 class="anchored" data-anchor-id="what-about-the-climate">What about the climate?</h2>
 <p>132 climate variables were submitted to the LASSO. None is kept consistently: see the <a href="./interpretation.html">interpretation</a>.</p>
@@ -275,14 +414,23 @@ ul.task-list li input[type="checkbox"] {
 
 </main> <!-- /main -->
 <script>
+
 // Bouton de langue : pointe vers la meme page dans la version francaise (dossier parent).
+
 (function () {
+
   var page = location.pathname.split('/').pop() || 'index.html';
+
   document.querySelectorAll('a.nav-link').forEach(function (a) {
+
     if (a.textContent.trim() === 'Français') { a.href = '../' + page + location.hash; a.setAttribute('hreflang', 'fr'); }
+
   });
+
 })();
+
 </script>
+
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

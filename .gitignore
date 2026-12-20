@@ -25,3 +25,6 @@ outputs/*.log
 site_v2/_freeze/
 site_v2_en/_freeze/
 apercu_v2/
+
+# V3 : donnees des pages generees chaque soir (publiees via docs/v3/donnees/)
+site_v2/v3/donnees/

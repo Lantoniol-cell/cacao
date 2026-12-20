@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Market data and variables – The price of cocoa</title>
+<title>Market data and variables – CACAO</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -43,7 +43,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-06d6948925a4694cc6dab87a1f40b774.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-fb2cf5da987c927454429fc37d848ca3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -73,11 +73,11 @@ ul.task-list li input[type="checkbox"] {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+    <nav class="navbar navbar-expand-xl " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">The price of cocoa</span>
+    <span class="navbar-title">CACAO</span>
     </a>
   </div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
@@ -87,17 +87,36 @@ ul.task-list li input[type="checkbox"] {
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
     <a class="nav-link" href="./index.html"> 
-<span class="menu-text">Summary</span></a>
+<span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link active" href="./donnees.html" aria-current="page"> 
-<span class="menu-text">Data</span></a>
+    <a class="nav-link" href="./marche.html"> 
+<span class="menu-text">Market</span></a>
   </li>  
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-history" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">History</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-fundamentals" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Fundamentals</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-history">    
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-fundamentals">    
+        <li>
+    <a class="dropdown-item" href="./fondamentaux.html">
+ <span class="dropdown-text">Fundamental analysis</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./anticipations.html">
+ <span class="dropdown-text">Market expectations</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./donnees.html">
+ <span class="dropdown-text">Data</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-quantitative-analysis" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Quantitative analysis</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-quantitative-analysis">    
         <li>
     <a class="dropdown-item" href="./historique.html">
  <span class="dropdown-text">Episodes and events</span></a>
@@ -114,23 +133,31 @@ ul.task-list li input[type="checkbox"] {
     <a class="dropdown-item" href="./interpretation.html">
  <span class="dropdown-text">Interpretation</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="./regimes.html">
+ <span class="dropdown-text">Regimes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./prevision.html">
+ <span class="dropdown-text">Historical forecasts (V2)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./evaluation.html">
+ <span class="dropdown-text">Model evaluation</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item">
-    <a class="nav-link" href="./regimes.html"> 
-<span class="menu-text">Regimes</span></a>
+    <a class="nav-link" href="./previsions.html"> 
+<span class="menu-text">Forecasts &amp; Risk</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./prevision.html"> 
-<span class="menu-text">Forecasting</span></a>
+    <a class="nav-link" href="./suivi.html"> 
+<span class="menu-text">Live Tracking</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./fondamentaux.html"> 
-<span class="menu-text">Fundamentals</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./evaluation.html"> 
-<span class="menu-text">Evaluation</span></a>
+    <a class="nav-link" href="./laboratoire.html"> 
+<span class="menu-text">Research Lab</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./methode.html"> 
@@ -358,14 +385,23 @@ $('dc').textContent=`${R.length} series · ${p+1} / ${M}`;$('dp').disabled=p===0
 
 </main> <!-- /main -->
 <script>
+
 // Bouton de langue : pointe vers la meme page dans la version francaise (dossier parent).
+
 (function () {
+
   var page = location.pathname.split('/').pop() || 'index.html';
+
   document.querySelectorAll('a.nav-link').forEach(function (a) {
+
     if (a.textContent.trim() === 'Français') { a.href = '../' + page + location.hash; a.setAttribute('hreflang', 'fr'); }
+
   });
+
 })();
+
 </script>
+
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

@@ -12,7 +12,14 @@ import _lib2 as V
 L.langue('en')
 F = L.faits()
 G = V.faits()
+import _lib3 as W
 ```
+
+::: {.v3-bandeau .maj}
+[V3 update, December 2026]{.etiquette}
+
+The later labs (18 machine-learning models, fundamentals, climate, satellites) confirm this conclusion: no variable announces returns in a stable way. See the [research lab](laboratoire.qmd#comparaisons).
+:::
 
 The variables kept by the LASSO enter a linear regression. A coefficient reads as the effect of a one **standard deviation** rise in the variable, which puts all variables on the same scale.
 

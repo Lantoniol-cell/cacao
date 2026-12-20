@@ -15,7 +15,14 @@ import _lib2 as V
 L.langue('fr')
 F = L.faits()
 G = V.faits()
+import _lib3 as W
 ```
+
+::: {.v3-bandeau .maj}
+[Actualisation V3, décembre 2026]{.etiquette}
+
+Les laboratoires suivants (18 modèles d’apprentissage automatique, fondamentaux, climat, satellites) confirment cette conclusion : aucune variable n’annonce le rendement de façon stable. Voir le [laboratoire de recherche](laboratoire.qmd#comparaisons).
+:::
 
 ## Les variables les plus souvent retenues
 

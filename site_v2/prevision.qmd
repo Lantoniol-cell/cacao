@@ -12,7 +12,14 @@ import _lib2 as V
 L.langue('fr')
 F = L.faits()
 G = V.faits()
+import _lib3 as W
 ```
+
+::: {.v3-bandeau .maj}
+[Actualisation V3, décembre 2026]{.etiquette}
+
+Les fourchettes de cette page sont figées au 3 novembre 2026 (fin de l’étude V2) : elles servent à juger les modèles sur le passé. Les prévisions à jour, recalculées à partir du dernier cours, sont sur la page [Prévisions & Risques](previsions.qmd).
+:::
 
 ## Prix prévu et prix observé
 

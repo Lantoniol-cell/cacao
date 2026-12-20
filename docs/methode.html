@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Méthodologie – Le prix du cacao</title>
+<title>Méthodologie – CACAO</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -43,7 +43,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-06d6948925a4694cc6dab87a1f40b774.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-fb2cf5da987c927454429fc37d848ca3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "Pas de résultats",
@@ -61,10 +61,7 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 <script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
 
-
-
 <script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
-
 
 
 </head>
@@ -73,11 +70,11 @@ ul.task-list li input[type="checkbox"] {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site web">
+    <nav class="navbar navbar-expand-xl " data-bs-theme="dark" aria-label="Site web">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">Le prix du cacao</span>
+    <span class="navbar-title">CACAO</span>
     </a>
   </div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Basculer la navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
@@ -87,17 +84,36 @@ ul.task-list li input[type="checkbox"] {
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
     <a class="nav-link" href="./index.html"> 
-<span class="menu-text">Synthèse</span></a>
+<span class="menu-text">Accueil</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./donnees.html"> 
-<span class="menu-text">Données</span></a>
+    <a class="nav-link" href="./marche.html"> 
+<span class="menu-text">Marché</span></a>
   </li>  
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-histoire" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Histoire</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-fondamentaux" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Fondamentaux</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-histoire">    
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-fondamentaux">    
+        <li>
+    <a class="dropdown-item" href="./fondamentaux.html">
+ <span class="dropdown-text">Analyse fondamentale</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./anticipations.html">
+ <span class="dropdown-text">Anticipations du marché</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./donnees.html">
+ <span class="dropdown-text">Données</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-analyse-quantitative" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Analyse quantitative</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-analyse-quantitative">    
         <li>
     <a class="dropdown-item" href="./historique.html">
  <span class="dropdown-text">Épisodes et événements</span></a>
@@ -114,23 +130,31 @@ ul.task-list li input[type="checkbox"] {
     <a class="dropdown-item" href="./interpretation.html">
  <span class="dropdown-text">Interprétation</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="./regimes.html">
+ <span class="dropdown-text">Régimes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./prevision.html">
+ <span class="dropdown-text">Prévisions historiques (V2)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./evaluation.html">
+ <span class="dropdown-text">Évaluation des modèles</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item">
-    <a class="nav-link" href="./regimes.html"> 
-<span class="menu-text">Régimes</span></a>
+    <a class="nav-link" href="./previsions.html"> 
+<span class="menu-text">Prévisions &amp; Risques</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./prevision.html"> 
-<span class="menu-text">Prévision</span></a>
+    <a class="nav-link" href="./suivi.html"> 
+<span class="menu-text">Suivi prospectif</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./fondamentaux.html"> 
-<span class="menu-text">Fondamentaux</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./evaluation.html"> 
-<span class="menu-text">Évaluation</span></a>
+    <a class="nav-link" href="./laboratoire.html"> 
+<span class="menu-text">Laboratoire de recherche</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link active" href="./methode.html" aria-current="page"> 
@@ -165,6 +189,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#les-autres-familles-de-modèles" id="toc-les-autres-familles-de-modèles" class="nav-link" data-scroll-target="#les-autres-familles-de-modèles">Les autres familles de modèles</a></li>
   <li><a href="#limites" id="toc-limites" class="nav-link" data-scroll-target="#limites">Limites</a></li>
   <li><a href="#reproduire" id="toc-reproduire" class="nav-link" data-scroll-target="#reproduire">Reproduire</a></li>
+  <li><a href="#methodes-v3" id="toc-methodes-v3" class="nav-link" data-scroll-target="#methodes-v3">Méthodes de la V3</a></li>
   </ul>
 </nav>
     </div>
@@ -198,7 +223,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="les-résultats-du-lasso-tiennent-ils-si-lon-change-la-méthode" class="level2">
 <h2 class="anchored" data-anchor-id="les-résultats-du-lasso-tiennent-ils-si-lon-change-la-méthode">Les résultats du LASSO tiennent-ils si l’on change la méthode&nbsp;?</h2>
 <p>Gain d’erreur face à la moyenne historique (rendements) ou au HAR (volatilité), sur 2022-2026. Négatif&nbsp;: le modèle fait moins bien.</p>
-<div id="453f96f1" class="cell" data-execution_count="2">
+<div id="4b6783f8" class="cell" data-execution_count="2">
 <div class="cell-output cell-output-display" data-execution_count="2">
 <div class="table-large">
 <table class="res caption-top table table-sm table-striped small">
@@ -298,7 +323,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="quelle-taille-de-signal-peut-on-détecter" class="level2">
 <h2 class="anchored" data-anchor-id="quelle-taille-de-signal-peut-on-détecter">Quelle taille de signal peut-on détecter&nbsp;?</h2>
 <p>Ne rien trouver ne suffit pas&nbsp;: encore faut-il que la méthode soit capable de trouver. On garde les vraies variables, mais on <strong>simule</strong> une cible qui contient un effet connu, puis on regarde si le LASSO le retrouve. Le tableau donne la part des 200 essais où la variable, ou une variable du même groupe, est retenue.</p>
-<div id="e1c9dd86" class="cell" data-execution_count="3">
+<div id="10dfe67a" class="cell" data-execution_count="3">
 <div class="cell-output cell-output-display" data-execution_count="3">
 <div class="table-large">
 <table class="res caption-top table table-sm table-striped small">
@@ -467,20 +492,41 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="reproduire">Reproduire</h2>
 <p>Les règles complètes sont aux points 19 à 27 de <a href="https://github.com/Lantoniol-cell/cacao/blob/main/protocole.md"><code>protocole.md</code></a>. Le code est dans <a href="https://github.com/Lantoniol-cell/cacao/blob/main/src/cacao/lasso.py"><code>src/cacao/lasso.py</code></a> et <a href="https://github.com/Lantoniol-cell/cacao/blob/main/scripts/54_lasso_ols.py"><code>scripts/54_lasso_ols.py</code></a>, avec des tests automatiques, dont un qui vérifie qu’aucune variable n’utilise le futur. Les autres familles sont dans les scripts 59 à 64. Les résultats sont dans <code>outputs/metriques/</code>, et la graine aléatoire est fixée à 42. Les analyses précédentes restent dans l’<a href="https://github.com/Lantoniol-cell/cacao/tree/612c430">historique du dépôt</a>.</p>
 <p>Projet individuel du cours de machine learning en finance (emlyon). Le code, les calculs et la rédaction ont été réalisés avec l’aide de Claude Code (Anthropic).</p>
+</section>
+<section id="methodes-v3" class="level2">
+<h2 class="anchored" data-anchor-id="methodes-v3">Méthodes de la V3</h2>
+<div id="b74af927" class="cell" data-execution_count="4">
+<div class="cell-output cell-output-display" data-execution_count="4">
+<ul><li><b>Moteur de prévision</b> : régression HAR du logarithme de la volatilité future sur les volatilités passées (5, 20, 60 séances), estimée sur tout l'historique public ; distribution des rendements par résidus historiques filtrés ; aucune dérive. Version HAR-public-FHS 1.0.</li>
+<li><b>Données</b> : Yahoo Finance CC=F, mis à jour chaque soir par la tâche existante. Les sauts de changement d'échéance sont repérés par une règle mécanique (volume revenu au-dessus de 1 000 contrats après 3 séances sous 100) ; elle reproduit les 106 sauts de la base d'étude.</li>
+<li><b>Registre prospectif</b> : ajout seul, horodatage UTC réel, statut fixé à l'émission (prospective seulement avant l'ouverture de la première séance de l'horizon), version du modèle et empreintes du code et des données.</li>
+<li><b>Fraîcheur</b> : si le dernier cours a plus de 4 jours, les pages le signalent ; une prévision n'est jamais présentée comme récente si elle ne l'est pas.</li>
+<li><b>Résultats affichés</b> : repris des fichiers de résultats des laboratoires, sans nouveau calcul statistique ; seuls des résultats agrégés des données Bloomberg sous licence sont publiés.</li></ul>
+</div>
+</div>
 
 
 </section>
 
 </main> <!-- /main -->
 <script>
+
 // Bouton de langue : pointe vers la meme page dans la version anglaise (dossier en/).
+
 (function () {
+
   var page = location.pathname.split('/').pop() || 'index.html';
+
   document.querySelectorAll('a.nav-link').forEach(function (a) {
+
     if (a.textContent.trim() === 'English') { a.href = 'en/' + page + location.hash; a.setAttribute('hreflang', 'en'); }
+
   });
+
 })();
+
 </script>
+
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

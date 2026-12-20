@@ -12,7 +12,14 @@ import _lib2 as V
 L.langue('en')
 F = L.faits()
 G = V.faits()
+import _lib3 as W
 ```
+
+::: {.v3-bandeau .maj}
+[V3 update, December 2026]{.etiquette}
+
+The Risk Engine extends this page: the probability of a high-volatility episode over the next 20 sessions is forecast better than by the past frequency and by simple persistence. See [Forecasts & Risk](previsions.qmd#volatilite).
+:::
 
 A Markov model assumes that the market moves from one state to another, each with its own volatility. Estimated over the whole period, it finds three: about `{python} L.nb(G['vols'][0], 0)`, `{python} L.nb(G['vols'][1], 0)` and `{python} L.nb(G['vols'][2], 0)`% annual volatility.
 

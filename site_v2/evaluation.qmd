@@ -3,6 +3,8 @@ title: "Évaluation des modèles"
 subtitle: "Toutes les comparaisons, y compris les échecs"
 aliases:
   - resultats.html
+execute:
+  freeze: false
 ---
 
 ```{python}
@@ -14,6 +16,11 @@ import _lib2 as V
 L.langue('fr')
 F = L.faits()
 G = V.faits()
+import _lib3 as W
+```
+
+```{python}
+W.evaluation_maj()
 ```
 
 ## Le bilan

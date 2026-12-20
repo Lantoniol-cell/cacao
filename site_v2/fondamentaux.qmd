@@ -1,6 +1,8 @@
 ---
 title: "Analyse fondamentale"
 subtitle: "Production, consommation et stocks : que disent-ils du prix ?"
+execute:
+  freeze: false
 ---
 
 ```{python}
@@ -12,6 +14,7 @@ import _lib2 as V
 L.langue('fr')
 F = L.faits()
 G = V.faits()
+import _lib3 as W
 ```
 
 Quand le monde consomme plus de cacao qu’il n’en produit, les stocks baissent et le prix devrait monter. Cette logique se voit dans les grands épisodes récents, mais elle n’a pas aidé à prévoir.
@@ -34,6 +37,10 @@ Deux réserves : sans les années 2023-2026, le lien s’affaiblit (−0,27) et
 
 Autour des publications, le prix de New York ne bouge d’ailleurs pas plus que d’ordinaire. C’est cohérent avec une information déjà connue, au moins en partie.
 
+```{python}
+W.fond_icco_maj()
+```
+
 ## Peut-on prévoir le prix à 3, 6 ou 12 mois avec ces données ?
 
 Chaque prévision utilise le bulletin réellement disponible à sa date, pas les chiffres révisés depuis.
@@ -47,6 +54,34 @@ Gain d’erreur face au benchmark le plus difficile, depuis 2022. Négatif : le
 :::
 
 **Aucun modèle fondamental ne bat un benchmark simple.** Expliquer une crise par un déficit, une fois le déficit connu, ne suffit pas à l’annoncer. La période depuis 2022 compte aussi moins de cinq fenêtres de 12 mois indépendantes : ce test a peu de puissance.
+
+## Ce que montrent les laboratoires {#laboratoires-fondamentaux}
+
+Trois laboratoires ont repris la question avec d’autres données et d’autres modèles. Leurs conclusions vont dans le même sens : un facteur économiquement important n’est pas forcément capable de prévoir les rendements futurs, parce que le prix l’intègre déjà quand il est publié.
+
+```{python}
+W.fond_laboratoires()
+```
+
+::: {.v3-source}
+Sources : cacao-fundamentals (30 tests), laboratoire avancé (hypothèses H1 à H3), Risk Engine (P8 à P11). Tous les détails sont dans le [laboratoire de recherche](laboratoire.qmd).
+:::
+
+## Climat et satellites {#climat-et-satellites}
+
+Le laboratoire avancé a tenté de prévoir les récoltes de Côte d’Ivoire et du Ghana avant leur publication, avec la pluie (CHIRPS), la température, l’humidité du sol et le rayonnement (NASA POWER), et la végétation vue par satellite (MODIS NDVI et EVI), pondérés par les zones de production de cacao (MapSPAM). Les indicateurs sont calculés par saison agricole et datés au moment où ils étaient disponibles.
+
+```{python}
+W.fond_climat()
+```
+
+::: {.v3-bandeau}
+Les indices satellitaires mesurent la verdure de la végétation sur un pixel de 250 m à 1 km, pas l’état des cacaoyers : forêt, ombrage et autres cultures s’y mêlent, et les nuages masquent souvent la saison des pluies. Les zones de production sont pondérées par la carte MapSPAM 2010, publiée vers 2019 : elle est appliquée rétroactivement aux années antérieures et périmée pour les années récentes (le cacao s’est étendu vers l’ouest ivoirien). Enfin, seules 18 à 19 campagnes par pays sont évaluées, et les productions ivoiriennes de FAOSTAT s’alignent mal sur les campagnes.
+:::
+
+::: {.v3-source}
+Source : laboratoire avancé (crop_modeles, crop_ndvi), validation chronologique par saison, 2006-2024 ; limites détaillées dans reports/limites.md du laboratoire.
+:::
 
 ## Et le climat ?
 

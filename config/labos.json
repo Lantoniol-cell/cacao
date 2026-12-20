@@ -1,0 +1,105 @@
+{
+ "_lisez_moi": [
+  "Liste declarative des laboratoires dont la V3 affiche les resultats.",
+  "scripts/42_copier_labos.py copie chaque fichier, en lecture seule, de <dossier>/<resultats>/<fichier> vers data/labos/<prefixe><fichier>.",
+  "Les chemins sont relatifs a la racine du projet. Ajouter un laboratoire : une entree ici, puis sa lecture dans src/cacao/v3/synthese.py (inventaire)."
+ ],
+ "labos": [
+  {
+   "programme": "Projet principal",
+   "projet": "Projet CACAO",
+   "dossier": ".",
+   "resultats": "outputs/metriques",
+   "prefixe": "projet_",
+   "fichiers": [
+    "lasso_decisions.csv",
+    "phase2_comparaisons.csv",
+    "pt15_inference.csv",
+    "v2_phase2_decisions.csv",
+    "v2_phase3_decisions.csv",
+    "v2_phase4_icco_tests.csv",
+    "v2_phase5_decisions.csv",
+    "v2_phase5_revisions.csv",
+    "v2_phase6_decisions.csv"
+   ]
+  },
+  {
+   "programme": "Cacao Lab",
+   "projet": "cacao-lab",
+   "dossier": "../cacao-lab",
+   "resultats": "results",
+   "prefixe": "lab_",
+   "fichiers": [
+    "decisions.csv",
+    "decisions_negociable.csv",
+    "metriques.csv",
+    "prospectif.csv",
+    "prospectif_negociable.csv"
+   ]
+  },
+  {
+   "programme": "Cacao Fundamentals",
+   "projet": "cacao-fundamentals",
+   "dossier": "../cacao-fundamentals",
+   "resultats": "results",
+   "prefixe": "fond_",
+   "fichiers": [
+    "decisions.csv"
+   ],
+   "sans_prefixe": [
+    "relations.csv",
+    "scenarios.csv"
+   ]
+  },
+  {
+   "programme": "Advanced Forecasting",
+   "projet": "cacao-advanced-forecasting",
+   "dossier": "../cacao-advanced-forecasting",
+   "resultats": "results",
+   "prefixe": "avance_",
+   "fichiers": [
+    "crop_correlations_en_echantillon.csv",
+    "crop_indicateurs.csv",
+    "crop_modeles.csv",
+    "crop_ndvi.csv",
+    "crop_ndvi_previsions.csv",
+    "crop_transmission.csv",
+    "decisions.csv",
+    "distribution_couverture.csv",
+    "prospective.csv",
+    "robustesse_h8.csv"
+   ]
+  },
+  {
+   "programme": "Risk Engine",
+   "projet": "cacao-risk-engine",
+   "dossier": "../cacao-risk-engine",
+   "resultats": "results",
+   "prefixe": "risk_",
+   "fichiers": [
+    "decisions.csv",
+    "m1_kupiec.csv",
+    "m1_pit.csv",
+    "m1_previsions.parquet",
+    "m1_scores.csv",
+    "m2_calibration.csv",
+    "m2_decisions.csv",
+    "m2_previsions.parquet",
+    "m2_scores.csv",
+    "m3_decisions.csv",
+    "m3_descriptif.csv",
+    "m3_editions.csv",
+    "m3_hors_echantillon.csv",
+    "m4_decisions.csv",
+    "m4_evenements.csv",
+    "m4_robustesse.csv",
+    "m5_cointegration.csv",
+    "m5_correlations.csv",
+    "m5_couverture.csv",
+    "m5_decisions.csv",
+    "m5_refutation.csv",
+    "prospective.csv"
+   ]
+  }
+ ]
+}

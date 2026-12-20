@@ -12,7 +12,14 @@ import _lib2 as V
 L.langue('fr')
 F = L.faits()
 G = V.faits()
+import _lib3 as W
 ```
+
+::: {.v3-bandeau .maj}
+[Actualisation V3, décembre 2026]{.etiquette}
+
+Les laboratoires suivants (18 modèles d’apprentissage automatique, fondamentaux, climat, satellites) confirment cette conclusion : aucune variable n’annonce le rendement de façon stable. Voir le [laboratoire de recherche](laboratoire.qmd#comparaisons).
+:::
 
 Avec 287 variables, une régression classique trouverait toujours des liens, même dans du bruit. Le LASSO ajoute une **pénalité λ** : chaque variable doit « payer » sa place. Plus λ est fort, plus les coefficients tombent à zéro. On choisit λ en testant sur des années postérieures à celles d’entraînement, jamais par un tirage au hasard.
 

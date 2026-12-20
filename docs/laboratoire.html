@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Laboratoire de recherche – CACAO</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-fb2cf5da987c927454429fc37d848ca3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "language": {
+    "search-no-results-text": "Pas de résultats",
+    "search-matching-documents-text": "documents trouvés",
+    "search-copy-link-title": "Copier le lien vers la recherche",
+    "search-hide-matches-text": "Cacher les correspondances additionnelles",
+    "search-more-match-text": "correspondance de plus dans ce document",
+    "search-more-matches-text": "correspondances de plus dans ce document",
+    "search-clear-button-title": "Effacer",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Annuler",
+    "search-submit-button-title": "Envoyer",
+    "search-label": "Recherche"
+  }
+}</script>
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+
+
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Aller au contenu principal</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-xl " data-bs-theme="dark" aria-label="Site web">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">CACAO</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Basculer la navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Accueil</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./marche.html"> 
+<span class="menu-text">Marché</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-fondamentaux" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Fondamentaux</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-fondamentaux">    
+        <li>
+    <a class="dropdown-item" href="./fondamentaux.html">
+ <span class="dropdown-text">Analyse fondamentale</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./anticipations.html">
+ <span class="dropdown-text">Anticipations du marché</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./donnees.html">
+ <span class="dropdown-text">Données</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-analyse-quantitative" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Analyse quantitative</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-analyse-quantitative">    
+        <li>
+    <a class="dropdown-item" href="./historique.html">
+ <span class="dropdown-text">Épisodes et événements</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./selection.html">
+ <span class="dropdown-text">Sélection LASSO</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./regression.html">
+ <span class="dropdown-text">Régression</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./interpretation.html">
+ <span class="dropdown-text">Interprétation</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./regimes.html">
+ <span class="dropdown-text">Régimes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./prevision.html">
+ <span class="dropdown-text">Prévisions historiques (V2)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./evaluation.html">
+ <span class="dropdown-text">Évaluation des modèles</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="./previsions.html"> 
+<span class="menu-text">Prévisions &amp; Risques</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./suivi.html"> 
+<span class="menu-text">Suivi prospectif</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="./laboratoire.html" aria-current="page"> 
+<span class="menu-text">Laboratoire de recherche</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./methode.html"> 
+<span class="menu-text">Méthode</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://lantoniol-cell.github.io/cacao/en/"> 
+<span class="menu-text">English</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Sur cette page</h2>
+   
+  <ul class="collapse">
+  <li><a href="#chiffres" id="toc-chiffres" class="nav-link active" data-scroll-target="#chiffres">Chiffres clés</a></li>
+  <li><a href="#programmes" id="toc-programmes" class="nav-link" data-scroll-target="#programmes">Les cinq programmes</a></li>
+  <li><a href="#explorer" id="toc-explorer" class="nav-link" data-scroll-target="#explorer">Explorer toutes les expériences</a></li>
+  <li><a href="#comparaisons" id="toc-comparaisons" class="nav-link" data-scroll-target="#comparaisons">Comparaisons homogènes</a></li>
+  <li><a href="#conclusions" id="toc-conclusions" class="nav-link" data-scroll-target="#conclusions">Conclusions scientifiques</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Laboratoire de recherche</h1>
+<p class="subtitle lead">Cinq programmes, tous les tests, y compris les échecs</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="reponse">
+<p>Cinq programmes de recherche, 499 tests de décision, 9 résultats retenus. Tous les résultats retenus portent sur la volatilité ou la dispersion des prix&nbsp;; aucun ne porte sur leur direction.</p>
+</div>
+<section id="chiffres" class="level2">
+<h2 class="anchored" data-anchor-id="chiffres">Chiffres clés</h2>
+<div id="07932292" class="cell" data-execution_count="2">
+<div class="cell-output cell-output-display" data-execution_count="2">
+<div class="v3-tuiles">
+<div class="v3-tuile"><div class="t">Programmes de recherche</div><div class="v">5</div><div class="s">projet principal et quatre laboratoires</div></div>
+<div class="v3-tuile forte"><div class="t">Tests de décision</div><div class="v">499</div><div class="s">plus 136 réplications sur la série négociable, non comptées</div></div>
+<div class="v3-tuile forte"><div class="t">Hypothèses retenues</div><div class="v">9</div><div class="s">selon la règle fixée avant chaque calcul</div></div>
+<div class="v3-tuile"><div class="t">Non retenues</div><div class="v">490</div><div class="s">dont 3 non robustes et 1 remplacée</div></div>
+<div class="v3-tuile"><div class="t">Spécifications de modèles</div><div class="v">82</div><div class="s">noms distincts dans les fichiers de décision</div></div>
+<div class="v3-tuile"><div class="t">Périodes</div><div class="v">2005-2026</div><div class="s">tests hors échantillon 2010/2012-2026 ; examen final 2022-2026</div></div>
+<div class="v3-tuile"><div class="t">Horizons évalués</div><div class="v">1 → 120</div><div class="s">séances (1, 5, 20, 60, 120), et 3, 6, 12 mois</div></div>
+<div class="v3-tuile"><div class="t">Familles de données</div><div class="v">10</div><div class="s">prix, courbe, marchés liés, change, météo, satellite, fondamentaux ICCO/ICE/FAOSTAT, broyages, options, géopolitique</div></div>
+</div>
+<div class="v3-bandeau "><p>Ces 499 tests ne sont pas des expériences indépendantes : ils réutilisent la même histoire des prix (2005-2026), souvent les mêmes années de test, et beaucoup comparent des variantes proches. C'est pourquoi chaque programme applique une correction pour tests multiples (Holm ou FDR) et pourquoi le seul juge vraiment indépendant sera le suivi prospectif. Ce total corrige un décompte antérieur de 417, qui omettait le LASSO et les phases 2, 3, 4 et 6 de la V2.</p></div>
+<div class="table-large">
+<table class="res caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Programme</th>
+<th class="n" data-quarto-table-cell-role="th">Tests</th>
+<th class="n" data-quarto-table-cell-role="th">Retenus</th>
+<th class="n" data-quarto-table-cell-role="th">Non robustes ou remplacés</th>
+<th class="n" data-quarto-table-cell-role="th">Négatifs</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Projet principal — économétrie et déterminants du prix</td>
+<td class="n">292</td>
+<td class="n">0</td>
+<td class="n">1</td>
+<td class="n">291</td>
+</tr>
+<tr class="even">
+<td>Cacao Lab — compétition de modèles</td>
+<td class="n">136</td>
+<td class="n">5</td>
+<td class="n">0</td>
+<td class="n">131</td>
+</tr>
+<tr class="odd">
+<td>Cacao Fundamentals — fondamentaux</td>
+<td class="n">30</td>
+<td class="n">0</td>
+<td class="n">0</td>
+<td class="n">30</td>
+</tr>
+<tr class="even">
+<td>Advanced Forecasting — données nouvelles et méthodes avancées</td>
+<td class="n">27</td>
+<td class="n">3</td>
+<td class="n">1</td>
+<td class="n">23</td>
+</tr>
+<tr class="odd">
+<td>Risk Engine — prévisions probabilistes et risques</td>
+<td class="n">14</td>
+<td class="n">1</td>
+<td class="n">2</td>
+<td class="n">11</td>
+</tr>
+<tr class="even">
+<td><strong>Total</strong></td>
+<td class="n"><strong>499</strong></td>
+<td class="n"><strong>9</strong></td>
+<td class="n"><strong>4</strong></td>
+<td class="n"><strong>486</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+<section id="programmes" class="level2">
+<h2 class="anchored" data-anchor-id="programmes">Les cinq programmes</h2>
+<section id="prog-projet-principal" class="level3">
+<h3 class="anchored" data-anchor-id="prog-projet-principal">Projet principal — économétrie et déterminants du prix</h3>
+<p>LASSO sur 287 variables (prix, marchés, change, météo, géopolitique, fondamentaux) puis OLS sur les variables retenues&nbsp;; apprentissage automatique (gradient boosting, ridge, forêts)&nbsp;; modèles autorégressifs, GARCH, HAR, régimes de Markov, hybrides&nbsp;; fondamentaux ICCO à 3-12 mois&nbsp;; 116 stratégies de tendance avec coûts. Validation chronologique annuelle, examen final 2022-2026.</p>
+<p><strong>Retenu&nbsp;:</strong> aucun aujourd’hui. Le lien entre prix et révisions ICCO (V2, p corrigée 0,019 sur 2 tests) a été réexaminé dans le Risk Engine avec 14 tests&nbsp;: p corrigée 0,055. La conclusion la plus récente prime.</p>
+</section>
+<section id="prog-cacao-lab" class="level3">
+<h3 class="anchored" data-anchor-id="prog-cacao-lab">Cacao Lab — compétition de modèles</h3>
+<p>18 modèles exécutés, plus leur combinaison&nbsp;: ARIMA, ETS, TAR, Markov switching, GARCH, HAR-RV, ridge, LASSO, elastic net, GAM, random forest, extra trees, XGBoost, LightGBM, CatBoost, SVR, LSTM, GRU. Rendement et volatilité, horizons 1 à 60 séances, 2010-2026, réplication sur la série négociable.</p>
+<p><strong>Retenu&nbsp;:</strong> la volatilité de la séance suivante (ARIMA, ETS, GAM, HAR-RV avec plus hauts et plus bas) et à 5 séances (combinaison)&nbsp;: erreur 12 à 14&nbsp;% plus faible que le HAR de référence à 1 séance, confirmé sur la série négociable.</p>
+</section>
+<section id="prog-cacao-fundamentals" class="level3">
+<h3 class="anchored" data-anchor-id="prog-cacao-fundamentals">Cacao Fundamentals — fondamentaux</h3>
+<p>Production, broyages, stocks, ratio stocks/broyages, surplus et déficits (ICCO), stocks certifiés ICE, FAOSTAT&nbsp;; 10 modèles (MCO, ridge, elastic net, GAM, VAR, Markov, forêts, XGBoost, combinaison) à 20, 60 et 120 séances&nbsp;; scénarios descriptifs.</p>
+<p><strong>Retenu&nbsp;:</strong> aucun des 30 tests&nbsp;: les fondamentaux n’ont pas prévu le rendement à 20, 60 ou 120 séances.</p>
+</section>
+<section id="prog-advanced-forecasting" class="level3">
+<h3 class="anchored" data-anchor-id="prog-advanced-forecasting">Advanced Forecasting — données nouvelles et méthodes avancées</h3>
+<p>Prévision des récoltes ivoirienne et ghanéenne (pluie CHIRPS, NASA POWER, MODIS NDVI/EVI, zones MapSPAM), surprises agricoles, dérive après publication ICCO, volatilité implicite, classifieur sélectif, momentum (TSMOM), moyenne dynamique de modèles (DMA), distributions des rendements.</p>
+<p><strong>Retenu&nbsp;:</strong> la distribution HAR bat la distribution historique à 1, 5 et 20 séances. Résultat relativisé ensuite&nbsp;: face à GARCH et EWMA, le gain disparaît (Risk Engine).</p>
+</section>
+<section id="prog-risk-engine" class="level3">
+<h3 class="anchored" data-anchor-id="prog-risk-engine">Risk Engine — prévisions probabilistes et risques</h3>
+<p>Moteur probabiliste HAR (formes normale, Student, résidus historiques), calibration, mouvements extrêmes et franchissements de seuils, forte volatilité, anticipation des révisions ICCO, surprises de broyages européens, relations Londres-New York.</p>
+<p><strong>Retenu&nbsp;:</strong> la probabilité d’un épisode de forte volatilité à 20 séances (P7).</p>
+</section>
+</section>
+<section id="explorer" class="level2">
+<h2 class="anchored" data-anchor-id="explorer">Explorer toutes les expériences</h2>
+<p>Chaque ligne est un test de décision tel qu’il figure dans les fichiers de résultats. «&nbsp;Gain&nbsp;»&nbsp;: amélioration relative de la métrique face au benchmark (négatif&nbsp;: moins bien). Les métriques diffèrent d’un programme à l’autre&nbsp;: ne comparer que des lignes de même cible, horizon et métrique.</p>
+<div id="8069a7b0" class="cell" data-execution_count="3">
+<div class="cell-output cell-output-display" data-execution_count="3">
+<div id="v3-lab-filtres" class="v3-controles"></div><div id="v3-lab-compte" class="compte"></div><div id="v3-lab-table" class="table-large"></div><div id="v3-lab-pages" class="v3-pagination"></div>
+</div>
+</div>
+<div class="v3-source">
+<p>Statuts&nbsp;: retenu (règle de décision fixée à l’avance remplie)&nbsp;; négatif (règle non remplie)&nbsp;; non robuste (significatif mais tombe lors d’un contrôle prévu)&nbsp;; remplacé (retenu puis infirmé par un réexamen plus récent)&nbsp;; non réalisable (données manquantes). Sources&nbsp;: fichiers de décision de chaque programme, copiés en lecture.</p>
+</div>
+</section>
+<section id="comparaisons" class="level2">
+<h2 class="anchored" data-anchor-id="comparaisons">Comparaisons homogènes</h2>
+<p>Les métriques ne sont comparées qu’à cible, horizon, période et benchmark identiques.</p>
+<section id="cmp-rendement" class="level3">
+<h3 class="anchored" data-anchor-id="cmp-rendement">Prévision des rendements</h3>
+<div id="1223274a" class="cell" data-execution_count="4">
+<div class="cell-output cell-output-display" data-execution_count="4">
+<div id="v3-lab-heat-rendement" class="table-large"></div>
+</div>
+</div>
+<div class="v3-source">
+<p>Cacao Lab, gain d’erreur 2010-2026 face à la marche aléatoire (prix inchangé), CC=F. Brun&nbsp;: moins bien que la marche aléatoire. Aucun modèle ne fait mieux de façon significative.</p>
+</div>
+</section>
+<section id="cmp-direction" class="level3">
+<h3 class="anchored" data-anchor-id="cmp-direction">Prévision de la direction</h3>
+<div id="63967f76" class="cell" data-execution_count="5">
+<div class="cell-output cell-output-display" data-execution_count="5">
+<div class="table-large">
+<table class="res caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Programme</th>
+<th data-quarto-table-cell-role="th">Modèle</th>
+<th class="n" data-quarto-table-cell-role="th">h</th>
+<th data-quarto-table-cell-role="th">Benchmark</th>
+<th class="n" data-quarto-table-cell-role="th">Gain</th>
+<th class="n" data-quarto-table-cell-role="th">p corrigée</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Projet principal</td>
+<td>Logistic LASSO</td>
+<td class="n">1</td>
+<td>benchmark le plus dur</td>
+<td class="n">+0,0 %</td>
+<td class="n">1,000</td>
+</tr>
+<tr class="even">
+<td>Projet principal</td>
+<td>Logistic LASSO</td>
+<td class="n">5</td>
+<td>benchmark le plus dur</td>
+<td class="n">−0,0 %</td>
+<td class="n">1,000</td>
+</tr>
+<tr class="odd">
+<td>Projet principal</td>
+<td>Logistic LASSO</td>
+<td class="n">20</td>
+<td>benchmark le plus dur</td>
+<td class="n">+0,0 %</td>
+<td class="n">1,000</td>
+</tr>
+<tr class="even">
+<td>Projet principal</td>
+<td>Logistic LASSO</td>
+<td class="n">60</td>
+<td>benchmark le plus dur</td>
+<td class="n">−0,0 %</td>
+<td class="n">1,000</td>
+</tr>
+<tr class="odd">
+<td>Projet principal</td>
+<td>Logistic LASSO</td>
+<td class="n">120</td>
+<td>benchmark le plus dur</td>
+<td class="n">+0,0 %</td>
+<td class="n">1,000</td>
+</tr>
+<tr class="even">
+<td>Advanced Forecasting</td>
+<td>classifieur sélectif (logit)</td>
+<td class="n">5</td>
+<td>marche aléatoire</td>
+<td class="n">+0,1 %</td>
+<td class="n">1,000</td>
+</tr>
+<tr class="odd">
+<td>Advanced Forecasting</td>
+<td>classifieur sélectif (logit)</td>
+<td class="n">20</td>
+<td>marche aléatoire</td>
+<td class="n">+0,6 %</td>
+<td class="n">1,000</td>
+</tr>
+<tr class="even">
+<td>Advanced Forecasting</td>
+<td>classifieur sélectif (logit)</td>
+<td class="n">60</td>
+<td>marche aléatoire</td>
+<td class="n">−5,8 %</td>
+<td class="n">1,000</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="v3-source">Score de Brier pour le sens (hausse ou baisse). Aucun gain significatif : le sens du prix n'est pas prévisible avec ces données.</p>
+</div>
+</div>
+</section>
+<section id="cmp-volatilite" class="level3">
+<h3 class="anchored" data-anchor-id="cmp-volatilite">Prévision de la volatilité</h3>
+<div id="04c1bc83" class="cell" data-execution_count="6">
+<div class="cell-output cell-output-display" data-execution_count="6">
+<div id="v3-lab-heat-volatilite" class="table-large"></div>
+</div>
+</div>
+<div class="v3-source">
+<p>Cacao Lab, gain d’erreur 2010-2026 face au benchmark le plus dur (HAR ou volatilité passée). Bleu&nbsp;: meilleur que le benchmark&nbsp;; encadré&nbsp;: retenu après correction de Holm.</p>
+</div>
+</section>
+<section id="cmp-distribution" class="level3">
+<h3 class="anchored" data-anchor-id="cmp-distribution">Prévision des distributions</h3>
+<div id="371db5f9" class="cell" data-execution_count="7">
+<div class="cell-output cell-output-display" data-execution_count="7">
+<div class="table-large">
+<table class="res caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Méthode</th>
+<th class="n" data-quarto-table-cell-role="th">CRPS h=1</th>
+<th class="n" data-quarto-table-cell-role="th">CRPS h=5</th>
+<th class="n" data-quarto-table-cell-role="th">CRPS h=20</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>HAR, résidus filtrés</td>
+<td class="n">0,01100</td>
+<td class="n">0,02496</td>
+<td class="n c-pos">0,05027</td>
+</tr>
+<tr class="even">
+<td>HAR, normale</td>
+<td class="n">0,01102</td>
+<td class="n">0,02499</td>
+<td class="n">0,05029</td>
+</tr>
+<tr class="odd">
+<td>HAR, Student</td>
+<td class="n c-pos">0,01100</td>
+<td class="n">0,02496</td>
+<td class="n">0,05030</td>
+</tr>
+<tr class="even">
+<td>historique 3 ans</td>
+<td class="n c-neg2">0,01128</td>
+<td class="n c-neg2">0,02564</td>
+<td class="n c-neg2">0,05233</td>
+</tr>
+<tr class="odd">
+<td>EWMA</td>
+<td class="n">0,01102</td>
+<td class="n">0,02496</td>
+<td class="n">0,05027</td>
+</tr>
+<tr class="even">
+<td>GARCH-t</td>
+<td class="n">0,01102</td>
+<td class="n c-pos">0,02495</td>
+<td class="n">0,05040</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="v3-source">Série négociable, 2012-2026. Bleu : meilleur CRPS de la colonne ; brun : plus de 2 % au-dessus. Les cinq méthodes à volatilité conditionnelle (trois variantes du HAR, EWMA, GARCH) sont à moins de 0,3 % les unes des autres.</p>
+</div>
+</div>
+</section>
+<section id="cmp-extremes" class="level3">
+<h3 class="anchored" data-anchor-id="cmp-extremes">Prévision des événements extrêmes</h3>
+<div id="9df33eab" class="cell" data-execution_count="8">
+<div class="cell-output cell-output-display" data-execution_count="8">
+<div class="table-large">
+<table class="res caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Événement</th>
+<th class="n" data-quarto-table-cell-role="th">Brier moteur</th>
+<th data-quarto-table-cell-role="th">Benchmark le plus dur</th>
+<th class="n" data-quarto-table-cell-role="th">Brier benchmark</th>
+<th class="n" data-quarto-table-cell-role="th">Gain</th>
+<th class="n" data-quarto-table-cell-role="th">p corrigée</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>|variation| &gt; 5 % en 5 séances (P4)</td>
+<td class="n">0,1472</td>
+<td>EWMA</td>
+<td class="n">0,1481</td>
+<td class="n">+0,6 %</td>
+<td class="n">0,685</td>
+</tr>
+<tr class="even">
+<td>|variation| &gt; 10 % en 20 séances (P5)</td>
+<td class="n">0,1324</td>
+<td>EWMA</td>
+<td class="n">0,1323</td>
+<td class="n">−0,1 %</td>
+<td class="n">1,000</td>
+</tr>
+<tr class="odd">
+<td>±5 % touché en 20 séances (P6)</td>
+<td class="n">0,1200</td>
+<td>fréquence 3 ans</td>
+<td class="n">0,1230</td>
+<td class="n">+2,4 %</td>
+<td class="n">0,786</td>
+</tr>
+<tr class="even">
+<td>forte volatilité à 20 séances (P7)</td>
+<td class="n">0,0610</td>
+<td>fréquence 3 ans</td>
+<td class="n">0,1377</td>
+<td class="n c-pos2">+55,7 %</td>
+<td class="n">&lt; 0,001</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="v3-source">Série négociable, 2012-2026. Seul l'épisode de forte volatilité est retenu.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="conclusions" class="level2">
+<h2 class="anchored" data-anchor-id="conclusions">Conclusions scientifiques</h2>
+<p>Pourquoi les recherches sur la direction du prix n’ont-elles pas abouti&nbsp;? Les raisons ne sont pas toutes de même nature&nbsp;:</p>
+<div id="8561e9f2" class="cell" data-execution_count="9">
+<div class="cell-output cell-output-display" data-execution_count="9">
+<div class="table-large">
+<table class="res caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Raison</th>
+<th data-quarto-table-cell-role="th">Ce que cela veut dire</th>
+<th data-quarto-table-cell-role="th">Exemples</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Absence de preuve de prévisibilité</td>
+<td>le test ne peut ni confirmer ni exclure un effet</td>
+<td>fondamentaux à 60-120 séances, révisions ICCO (p corrigée 0,055)</td>
+</tr>
+<tr class="even">
+<td>Preuve d'absence d'un effet suffisamment important</td>
+<td>beaucoup de données, intervalles étroits autour de zéro</td>
+<td>rendements à 1 et 5 séances : 18 modèles, des milliers de prévisions</td>
+</tr>
+<tr class="odd">
+<td>Insuffisance des données</td>
+<td>la donnée utile n'existe pas ou n'est pas datée</td>
+<td>arrivées aux ports, consensus d'analystes, premières publications ECA</td>
+</tr>
+<tr class="even">
+<td>Faible puissance statistique</td>
+<td>trop peu de périodes indépendantes</td>
+<td>12 mois depuis 2022 : moins de 5 fenêtres indépendantes ; 47 révisions ICCO ; 38 trimestres ECA</td>
+</tr>
+<tr class="odd">
+<td>Instabilité des relations</td>
+<td>un effet présent sur une période disparaît sur une autre</td>
+<td>modèles de volatilité utiles en 2023-2025 et nuisibles en 2020-2021 ; ECA avant et après 2021</td>
+</tr>
+<tr class="even">
+<td>Artefacts méthodologiques</td>
+<td>le résultat vient de la construction des données ou du benchmark</td>
+<td>écart Londres-New York et changements d'échéance ; gain du HAR face à un benchmark historique trop faible ; simulation des franchissements avant correction</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<p>Les résultats négatifs les plus solides sont ceux qui tiennent avec beaucoup de données et des benchmarks simples&nbsp;: à 1 et 5 séances, plusieurs milliers de prévisions et 18 modèles, dont des réseaux de neurones, ne battent pas «&nbsp;le prix ne bouge pas&nbsp;». À ces horizons, l’absence d’effet exploitable est bien établie. À 60 et 120 séances, en revanche, il y a trop peu de périodes indépendantes pour exclure un effet modeste.</p>
+<div id="02ae351b" class="cell" data-execution_count="10">
+<div class="cell-output cell-output-display" data-execution_count="10">
+<script src="v3/donnees/donnees_labo.js"></script><script src="v3/labo_libelles.js"></script><script src="v3/labo.js"></script><script src="v3/v3.js"></script>
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script>
+
+// Bouton de langue : pointe vers la meme page dans la version anglaise (dossier en/).
+
+(function () {
+
+  var page = location.pathname.split('/').pop() || 'index.html';
+
+  document.querySelectorAll('a.nav-link').forEach(function (a) {
+
+    if (a.textContent.trim() === 'English') { a.href = 'en/' + page + location.hash; a.setAttribute('hreflang', 'en'); }
+
+  });
+
+})();
+
+</script>
+
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copié");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copié");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Code défilable","output":"Sortie défilable"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Projet de recherche individuel, emlyon. Résultats de modèles, pas un conseil d’investissement.</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item">
+    <a class="nav-link" href="./marche.html">
+<p>Cours et actualités du jour</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="https://github.com/Lantoniol-cell/cacao">
+<p>GitHub</p>
+</a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

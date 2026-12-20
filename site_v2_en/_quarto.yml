@@ -8,16 +8,24 @@ project:
 lang: en
 
 website:
-  title: "The price of cocoa"
+  title: "CACAO"
   search: false
   navbar:
-    collapse-below: lg
+    collapse-below: xl
     left:
       - href: index.qmd
-        text: Summary
-      - href: donnees.qmd
-        text: Data
-      - text: History
+        text: Home
+      - href: marche.qmd
+        text: Market
+      - text: Fundamentals
+        menu:
+          - href: fondamentaux.qmd
+            text: Fundamental analysis
+          - href: anticipations.qmd
+            text: Market expectations
+          - href: donnees.qmd
+            text: Data
+      - text: Quantitative analysis
         menu:
           - href: historique.qmd
             text: Episodes and events
@@ -27,14 +35,18 @@ website:
             text: Regression
           - href: interpretation.qmd
             text: Interpretation
-      - href: regimes.qmd
-        text: Regimes
-      - href: prevision.qmd
-        text: Forecasting
-      - href: fondamentaux.qmd
-        text: Fundamentals
-      - href: evaluation.qmd
-        text: Evaluation
+          - href: regimes.qmd
+            text: Regimes
+          - href: prevision.qmd
+            text: Historical forecasts (V2)
+          - href: evaluation.qmd
+            text: Model evaluation
+      - href: previsions.qmd
+        text: Forecasts & Risk
+      - href: suivi.qmd
+        text: Live Tracking
+      - href: laboratoire.qmd
+        text: Research Lab
       - href: methode.qmd
         text: Method
     right:
@@ -51,7 +63,7 @@ website:
 
 format:
   html:
-    theme: [cosmo, ../site_v2/_theme.scss]
+    theme: [cosmo, ../site_v2/_theme.scss, ../site_v2/v3/_v3.scss]
     toc: true
     toc-depth: 2
     echo: false

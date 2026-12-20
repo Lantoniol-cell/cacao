@@ -1,0 +1,101 @@
+---
+title: "Prévisions & Risques"
+subtitle: "Distributions de prix, intervalles et probabilités, sans prétendre connaître la direction"
+execute:
+  freeze: false
+---
+
+```{python}
+#| include: false
+import sys
+sys.path.insert(0, '../site_v2')
+import _lib as L
+import _lib2 as V
+L.langue('fr')
+F = L.faits()
+G = V.faits()
+import _lib3 as W
+```
+
+```{python}
+W.fraicheur()
+```
+
+::: {.reponse}
+Le site ne prévoit pas la direction du prix : aucun modèle testé n’y parvient de façon démontrée. Il estime en revanche l’ampleur probable des mouvements, sous forme de distributions, d’intervalles et de probabilités, évaluées sur 2012-2026.
+:::
+
+## Synthèse des prévisions {#synthese}
+
+```{python}
+W.prev_synthese()
+```
+
+## Éventail des prix futurs {#eventail}
+
+```{python}
+W.prev_eventail()
+```
+
+## Distribution des prix futurs {#distributions}
+
+```{python}
+W.prev_distributions()
+```
+
+## Risque de forte volatilité dans les 20 prochaines séances {#volatilite}
+
+```{python}
+W.prev_volatilite()
+```
+
+::: {.callout-note collapse="true" appearance="minimal" title="Méthodologie détaillée"}
+1. Une régression HAR prévoit le logarithme de la volatilité des 20 prochaines séances à partir des volatilités passées sur 5, 20 et 60 séances.
+2. La probabilité de dépasser le seuil vient de la distribution empirique des erreurs passées de cette régression.
+3. Validation : chaque année de 2012 à 2026 est prévue avec un modèle estimé sur les années antérieures, en laissant un écart de 20 séances.
+4. Décision fixée avant le calcul (protocole figé, empreinte 1e26ebcc) : p corrigée de Holm sous 5 % sur 14 tests, gain positif en 2012-2021, en 2022-2026 et sans 2024-2025, contrôle sur la série publique.
+5. Le benchmark de persistance a été ajouté après le résultat (amendement A2), pour vérifier que le gain ne venait pas seulement d’un benchmark trop simple. Il ne pouvait que retirer la conclusion.
+
+**Limites.** L’essentiel du gain vient de 2022-2026, quand la volatilité est restée durablement élevée ; sur 2012-2021, le gain est plus modeste (+20 %). Le seuil est relatif à l’historique : il ne dit pas si la volatilité est « dangereuse ». Aucune catégorie faible, moyenne ou élevée n’est proposée, faute de base statistique pour en fixer les bornes.
+:::
+
+## Calculateur de probabilités {#calculateur}
+
+Choisissez un horizon et un prix cible (ou une variation en pourcentage). Le calculateur sépare deux questions différentes :
+
+- **Le prix à l’échéance** : où sera le prix à la clôture de la dernière séance de l’horizon ?
+- **Le prix atteint à un moment quelconque** : le prix touchera-t-il le seuil au moins une fois en cours de route, même s’il revient ensuite ?
+
+```{python}
+W.prev_calculateur_intro()
+```
+
+::: {.v3-bandeau .alerte}
+[Fonction expérimentale]{.etiquette}
+
+La probabilité de toucher un seuil vient d’une simulation de séances (clôtures, plus hauts et plus bas). Sa première version surestimait les franchissements ; l’échelle a été corrigée après avoir vu ce résultat (amendement A2 du Risk Engine). La version corrigée est bien calibrée sur le passé (±5 % : 85 % prévu, 86 % observé), mais ce n’est pas une hypothèse confirmée par un test fixé à l’avance.
+:::
+
+## Comparaison des modèles {#modeles}
+
+Six façons de prévoir la distribution des rendements ont été comparées hors échantillon (2012-2026), avec le même découpage chronologique. Le CRPS mesure l’écart entre la distribution prévue et ce qui s’est passé : plus il est bas, mieux c’est. La couverture indique la part des rendements tombés dans l’intervalle.
+
+::: {.v3-bandeau}
+Le moteur HAR est correctement calibré : ses intervalles à 80 % et 95 % contiennent à peu près 80 % et 95 % des rendements. Mais il ne fait pas mieux qu’un GARCH(1,1) ou qu’une simple EWMA : les écarts de CRPS restent inférieurs à 0,2 % et aucun n’est significatif (tests P1 à P3). Il ne bat nettement que la distribution historique fixe, un benchmark trop facile.
+:::
+
+```{python}
+W.prev_modeles()
+```
+
+## Limites {#limites}
+
+- Aucune direction : la distribution est centrée sur le prix du jour. Une probabilité de hausse proche de 50 % n’est pas une prévision, c’est l’absence de prévision.
+- Les intervalles supposent que l’avenir ressemble aux erreurs passées du modèle. En 2022-2026, l’intervalle à 95 % à 20 séances n’a couvert que 88 % des cas.
+- Les données publiques (Yahoo CC=F) suivent le contrat le plus proche : sauts lors des changements d’échéance (repérés et exclus du calcul de volatilité), plus hauts et plus bas parfois incohérents.
+- Le suivi en temps réel ne commence que le 20 décembre 2026 : voir le [suivi prospectif](suivi.qmd).
+- Ce n’est pas un conseil d’investissement.
+
+```{python}
+W.scripts("donnees_prevision.js", "donnees_risque.js")
+```

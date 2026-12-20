@@ -3,6 +3,8 @@ title: "Model evaluation"
 subtitle: "Every comparison, including the failures"
 aliases:
   - resultats.html
+execute:
+  freeze: false
 ---
 
 ```{python}
@@ -14,6 +16,11 @@ import _lib2 as V
 L.langue('en')
 F = L.faits()
 G = V.faits()
+import _lib3 as W
+```
+
+```{python}
+W.evaluation_maj()
 ```
 
 ## The overall record

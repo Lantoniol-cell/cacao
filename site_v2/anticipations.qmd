@@ -1,0 +1,72 @@
+---
+title: "Anticipations du marché"
+subtitle: "Le prix devance-t-il les statistiques et les autres marchés ?"
+execute:
+  freeze: false
+---
+
+```{python}
+#| include: false
+import sys
+sys.path.insert(0, '../site_v2')
+import _lib as L
+import _lib2 as V
+L.langue('fr')
+F = L.faits()
+G = V.faits()
+import _lib3 as W
+```
+
+::: {.reponse}
+Le prix semble souvent « en avance » sur les statistiques officielles. Mais aucune de ces relations n’a permis de prévoir les rendements de façon fiable une fois les contrôles appliqués.
+:::
+
+## Le prix et les révisions de l’ICCO {#icco}
+
+L’ICCO révise chaque trimestre son estimation de la campagne en cours. La question : le prix a-t-il bougé dans le sens de la révision avant qu’elle soit publiée ? On mesure le rendement entre deux éditions et la révision annoncée par la seconde.
+
+```{python}
+W.antic_icco_resume()
+```
+
+```{python}
+W.antic_icco_details()
+```
+
+::: {.v3-bandeau .maj}
+[Ce que dit le résultat]{.etiquette}
+
+Il est compatible avec un marché qui apprend l’état de l’offre avant l’ICCO, par d’autres canaux (arrivées aux ports, rapports de terrain). Il ne démontre ni un lien de cause à effet, ni une capacité à prévoir le prix : c’est le prix qui « prévoit » la révision, pas l’inverse, et même cela ne passe plus la correction pour tests multiples dans le dernier réexamen. Le Projet principal (V2) l’avait retenu avec une correction sur 2 tests (p = 0,019) ; le réexamen sur 14 tests prime.
+:::
+
+```{python}
+W.antic_icco_graphique()
+```
+
+## Les broyages européens {#broyages}
+
+```{python}
+W.antic_eca_intro()
+```
+
+```{python}
+W.antic_eca_details()
+```
+
+## Londres et New York {#londres}
+
+Le cacao cote à Londres (en livres, surtout du cacao africain) et à New York (en dollars). Les deux prix évoluent ensemble, avec des écarts liés au change, à l’origine des fèves et aux règles de livraison.
+
+```{python}
+W.antic_londres()
+```
+
+Pourquoi le signal n’est finalement pas retenu : il disparaît quand on retire les fenêtres de changement d’échéance (p de 0,10 à 0,16, gain négatif sur 2012-2021). L’écart semble donc refléter en partie la mécanique des contrats qui arrivent à échéance à des dates différentes à Londres et à New York, plus qu’une information sur le prix.
+
+::: {.v3-source}
+Données Bloomberg sous licence (prix de Londres, série négociable, change) : seuls des résultats agrégés sont publiés, ce qui explique l’absence de graphique des prix de Londres. Le suivi en temps réel de cette piste demanderait une autre source de prix de Londres.
+:::
+
+```{python}
+W.scripts("donnees_risque.js")
+```

@@ -1,0 +1,72 @@
+---
+title: "Market expectations"
+subtitle: "Does the price lead statistics and other markets?"
+execute:
+  freeze: false
+---
+
+```{python}
+#| include: false
+import sys
+sys.path.insert(0, '../site_v2')
+import _lib as L
+import _lib2 as V
+L.langue('en')
+F = L.faits()
+G = V.faits()
+import _lib3 as W
+```
+
+::: {.reponse}
+The price often seems to be "ahead" of official statistics. But none of these relations made it possible to forecast returns reliably once the checks were applied.
+:::
+
+## Prices and ICCO revisions {#icco}
+
+The ICCO revises its estimate of the current season every quarter. The question: did the price move in the direction of the revision before it was published? We measure the return between two editions and the revision announced by the second.
+
+```{python}
+W.antic_icco_resume()
+```
+
+```{python}
+W.antic_icco_details()
+```
+
+::: {.v3-bandeau .maj}
+[What the result says]{.etiquette}
+
+It is consistent with a market that learns about supply before the ICCO does, through other channels (port arrivals, field reports). It demonstrates neither a causal link nor an ability to forecast the price: it is the price that "forecasts" the revision, not the other way round, and even that no longer survives the multiple-testing correction in the latest re-examination. The main project (V2) had retained it with a correction over 2 tests (p = 0.019); the re-examination over 14 tests prevails.
+:::
+
+```{python}
+W.antic_icco_graphique()
+```
+
+## European grindings {#broyages}
+
+```{python}
+W.antic_eca_intro()
+```
+
+```{python}
+W.antic_eca_details()
+```
+
+## London and New York {#londres}
+
+Cocoa trades in London (in pounds, mostly African cocoa) and New York (in dollars). The two prices move together, with gaps due to exchange rates, bean origin and delivery rules.
+
+```{python}
+W.antic_londres()
+```
+
+Why the signal is ultimately not retained: it disappears when contract-roll windows are removed (p from 0.10 to 0.16, negative gain over 2012-2021). The spread therefore seems to reflect partly the mechanics of contracts expiring on different dates in London and New York, rather than information about the price.
+
+::: {.v3-source}
+Licensed Bloomberg data (London prices, tradable series, FX): only aggregated results are published, which is why there is no chart of London prices. Tracking this lead in real time would require another source of London prices.
+:::
+
+```{python}
+W.scripts("donnees_risque.js")
+```

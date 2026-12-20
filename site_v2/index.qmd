@@ -1,6 +1,8 @@
 ---
 title: "Le prix du cacao : l’expliquer, le prévoir ?"
 subtitle: "Étude des contrats à terme de New York, 2005-2026"
+execute:
+  freeze: false
 ---
 
 ```{python}
@@ -12,6 +14,17 @@ import _lib2 as V
 L.langue('fr')
 F = L.faits()
 G = V.faits()
+import _lib3 as W
+```
+
+## Tableau de bord {#tableau-de-bord}
+
+```{python}
+W.accueil_tableau_de_bord()
+```
+
+```{python}
+W.fraicheur()
 ```
 
 ::: {.reponse}

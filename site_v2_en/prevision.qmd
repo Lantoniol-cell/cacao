@@ -12,7 +12,14 @@ import _lib2 as V
 L.langue('en')
 F = L.faits()
 G = V.faits()
+import _lib3 as W
 ```
+
+::: {.v3-bandeau .maj}
+[V3 update, December 2026]{.etiquette}
+
+The ranges on this page are frozen at 3 November 2026 (end of the V2 study): they are used to judge the models on past data. Up-to-date forecasts, recomputed from the latest price, are on the [Forecasts & Risk](previsions.qmd) page.
+:::
 
 ## Forecast price and observed price
 

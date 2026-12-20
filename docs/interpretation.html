@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Interprétation économique – Le prix du cacao</title>
+<title>Interprétation économique – CACAO</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -43,7 +43,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-06d6948925a4694cc6dab87a1f40b774.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-fb2cf5da987c927454429fc37d848ca3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "Pas de résultats",
@@ -61,10 +61,7 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 <script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
 
-
-
 <script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
-
 
 
 </head>
@@ -73,11 +70,11 @@ ul.task-list li input[type="checkbox"] {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site web">
+    <nav class="navbar navbar-expand-xl " data-bs-theme="dark" aria-label="Site web">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">Le prix du cacao</span>
+    <span class="navbar-title">CACAO</span>
     </a>
   </div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Basculer la navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
@@ -87,17 +84,36 @@ ul.task-list li input[type="checkbox"] {
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
     <a class="nav-link" href="./index.html"> 
-<span class="menu-text">Synthèse</span></a>
+<span class="menu-text">Accueil</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./donnees.html"> 
-<span class="menu-text">Données</span></a>
+    <a class="nav-link" href="./marche.html"> 
+<span class="menu-text">Marché</span></a>
   </li>  
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-histoire" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Histoire</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-fondamentaux" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Fondamentaux</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-histoire">    
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-fondamentaux">    
+        <li>
+    <a class="dropdown-item" href="./fondamentaux.html">
+ <span class="dropdown-text">Analyse fondamentale</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./anticipations.html">
+ <span class="dropdown-text">Anticipations du marché</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./donnees.html">
+ <span class="dropdown-text">Données</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-analyse-quantitative" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Analyse quantitative</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-analyse-quantitative">    
         <li>
     <a class="dropdown-item" href="./historique.html">
  <span class="dropdown-text">Épisodes et événements</span></a>
@@ -114,23 +130,31 @@ ul.task-list li input[type="checkbox"] {
     <a class="dropdown-item" href="./interpretation.html">
  <span class="dropdown-text">Interprétation</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="./regimes.html">
+ <span class="dropdown-text">Régimes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./prevision.html">
+ <span class="dropdown-text">Prévisions historiques (V2)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./evaluation.html">
+ <span class="dropdown-text">Évaluation des modèles</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item">
-    <a class="nav-link" href="./regimes.html"> 
-<span class="menu-text">Régimes</span></a>
+    <a class="nav-link" href="./previsions.html"> 
+<span class="menu-text">Prévisions &amp; Risques</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./prevision.html"> 
-<span class="menu-text">Prévision</span></a>
+    <a class="nav-link" href="./suivi.html"> 
+<span class="menu-text">Suivi prospectif</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./fondamentaux.html"> 
-<span class="menu-text">Fondamentaux</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./evaluation.html"> 
-<span class="menu-text">Évaluation</span></a>
+    <a class="nav-link" href="./laboratoire.html"> 
+<span class="menu-text">Laboratoire de recherche</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./methode.html"> 
@@ -188,10 +212,14 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<div class="v3-bandeau maj">
+<p><span class="etiquette">Actualisation V3, décembre 2026</span></p>
+<p>Les laboratoires suivants (18 modèles d’apprentissage automatique, fondamentaux, climat, satellites) confirment cette conclusion&nbsp;: aucune variable n’annonce le rendement de façon stable. Voir le <a href="./laboratoire.html#comparaisons">laboratoire de recherche</a>.</p>
+</div>
 <section id="les-variables-les-plus-souvent-retenues" class="level2">
 <h2 class="anchored" data-anchor-id="les-variables-les-plus-souvent-retenues">Les variables les plus souvent retenues</h2>
 <p>Le tableau montre toutes les variables retenues au moins 5 années pour un même objectif de rendement ou de volatilité. «&nbsp;Robuste&nbsp;» demande quatre conditions à la fois&nbsp;: stabilité, fréquence au-dessus du bruit, signe constant et significativité valide.</p>
-<div id="4bba672b" class="cell" data-execution_count="2">
+<div id="3d778a9c" class="cell" data-execution_count="2">
 <div class="cell-output cell-output-display" data-execution_count="2">
 <div class="table-large">
 <table class="res caption-top table table-sm table-striped small">
@@ -303,7 +331,7 @@ Climat</td>
 </div>
 <section id="lecture-économique" class="level3">
 <h3 class="anchored" data-anchor-id="lecture-économique">Lecture économique</h3>
-<div id="c5a914c3" class="cell" data-execution_count="3">
+<div id="6018869a" class="cell" data-execution_count="3">
 <div class="cell-output cell-output-display" data-execution_count="3">
 <ul><li><b>Volatilité passée du cacao, 60 séances.</b> Les périodes agitées durent : un marché nerveux depuis trois mois le reste en général dans les semaines suivantes.</li><li><b>Taux américain 3 mois, variation sur 60 séances.</b> Une hausse des taux courts renchérit le financement des stocks et pèse sur les matières premières en général. Mécanisme plausible, non confirmé ici : sur 2016-2026, l’effet mesuré est nul.</li><li><b>Action Lindt (bon de participation), variation sur 60 séances.</b> Une action chocolatière en hausse précéderait un cacao plus cher. Elle peut refléter l’humeur des marchés ; aucun mécanisme direct n’est établi.</li><li><b>Rendement passé du cacao, 20 séances.</b> Après une forte hausse sur un mois, le LASSO attend une correction. Compatible avec une réaction excessive, mais l’effet n’aide pas à prévoir.</li><li><b>Pluie sur 6 mois, Ghana, anomalie.</b> Six mois très pluvieux au Ghana précéderaient plus d’agitation : l’humidité favorise la pourriture brune. Mais la fréquence reste sous le seuil de bruit.</li></ul>
 </div>
@@ -313,7 +341,7 @@ Climat</td>
 </section>
 <section id="les-familles-comparées" class="level2">
 <h2 class="anchored" data-anchor-id="les-familles-comparées">Les familles comparées</h2>
-<div id="e619e472" class="cell" data-execution_count="4">
+<div id="ea1040d1" class="cell" data-execution_count="4">
 <div class="cell-output cell-output-display" data-execution_count="4">
 <div class="table-large">
 <table class="res caption-top table table-sm table-striped small">
@@ -412,13 +440,13 @@ Climat</td>
 <section id="expliquer-nest-pas-prévoir-lanalyse-sur-la-même-période" class="level2">
 <h2 class="anchored" data-anchor-id="expliquer-nest-pas-prévoir-lanalyse-sur-la-même-période">Expliquer n’est pas prévoir&nbsp;: l’analyse sur la même période</h2>
 <p>On relie ici le rendement du cacao sur 20 séances aux variations des facteurs pendant ces <strong>mêmes</strong> 20 séances environ. Ce n’est pas une prévision&nbsp;: il faudrait déjà connaître ces variations.</p>
-<div id="86e425c0" class="cell" data-execution_count="5">
+<div id="78d2c0e9" class="cell" data-execution_count="5">
 <div class="cell-output cell-output-display">
 <p class="titre-fig">Même période : les positions des fonds ont le lien le plus net avec le prix</p>
 </div>
 <div class="cell-output cell-output-display">
 <div style="height:400px; width:100%;">                        <script>window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
-        <script charset="utf-8" src="https://cdn.plot.ly/plotly-4.1.1.min.js" integrity="sha256-O24V1F27f8pb0glCkelh3cVHLNiHAJ5gCaVtq2aNch8=" crossorigin="anonymous"></script>                <div id="830805a4-0d28-4a24-883f-0a65abf34a0f" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("830805a4-0d28-4a24-883f-0a65abf34a0f")) {                    Plotly.newPlot(                        "830805a4-0d28-4a24-883f-0a65abf34a0f",                        [{"hoverinfo":"skip","line":{"color":"#cfc9be","width":3},"mode":"lines","x":[-0.0036307348152138895,0.022644925835174915],"y":["Temp\u00e9rature minimale, Br\u00e9sil, anomalie","Temp\u00e9rature minimale, Br\u00e9sil, anomalie"],"type":"scatter"},{"hoverinfo":"skip","line":{"color":"#cfc9be","width":3},"mode":"lines","x":[-0.002251685102995721,0.022664997875932798],"y":["Rayonnement solaire, Cameroun, anomalie","Rayonnement solaire, Cameroun, anomalie"],"type":"scatter"},{"hoverinfo":"skip","line":{"color":"#9a5528","width":3},"mode":"lines","x":[-0.02699937222530365,-0.002268607732532065],"y":["Pluie sur 7 jours, moyenne mondiale, anomalie","Pluie sur 7 jours, moyenne mondiale, anomalie"],"type":"scatter"},{"hoverinfo":"skip","line":{"color":"#9a5528","width":3},"mode":"lines","x":[0.0032510113837006128,0.024154939045737914],"y":["Pluie sur 7 jours, Br\u00e9sil, anomalie","Pluie sur 7 jours, Br\u00e9sil, anomalie"],"type":"scatter"},{"hoverinfo":"skip","line":{"color":"#9a5528","width":3},"mode":"lines","x":[-0.01972594219033076,-0.004564526685984103],"y":["Part d\u2019\u00e9v\u00e9nements de protestation, Cameroun","Part d\u2019\u00e9v\u00e9nements de protestation, Cameroun"],"type":"scatter"},{"hoverinfo":"skip","line":{"color":"#9a5528","width":3},"mode":"lines","x":[0.016279669748724912,0.03799856404981921],"y":["Position nette des fonds, variation sur 20 s\u00e9ances","Position nette des fonds, variation sur 20 s\u00e9ances"],"type":"scatter"},{"customdata":["0,155","0,129","0,031","0,021","0,005","\u003c 0,001"],"hovertemplate":"%{y}\u003cbr\u003e%{x:.3f}\u003cbr\u003ep = %{customdata}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":["#8b857b","#8b857b","#9a5528","#9a5528","#9a5528","#9a5528"],"line":{"color":"#fff","width":2},"size":10},"mode":"markers","x":{"dtype":"f8","bdata":"+s1cwnR4gz8zFw07OueEPwWf9OJs+I2\u002faa49M04QjD+QjrbFmd+Iv39JGU5byps\u002f"},"y":["Temp\u00e9rature minimale, Br\u00e9sil, anomalie","Rayonnement solaire, Cameroun, anomalie","Pluie sur 7 jours, moyenne mondiale, anomalie","Pluie sur 7 jours, Br\u00e9sil, anomalie","Part d\u2019\u00e9v\u00e9nements de protestation, Cameroun","Position nette des fonds, variation sur 20 s\u00e9ances"],"type":"scatter"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05},"margin":{"b":0,"l":0,"r":0,"t":30}}},"shapes":[{"line":{"color":"#22201d","width":1},"type":"line","x0":0,"x1":0,"xref":"x","y0":0,"y1":1,"yref":"y domain"}],"xaxis":{"title":{"text":"Effet d\u2019un \u00e9cart-type (rendement log.)"},"gridcolor":"#ebe7e0","zeroline":false,"linecolor":"#cfc9be"},"yaxis":{"tickfont":{"size":11.5},"showgrid":false,"gridcolor":"#ebe7e0","zeroline":false,"linecolor":"#cfc9be","showticklabels":false,"showline":false,"range":[-0.6,5.75]},"margin":{"l":8,"r":12,"t":14,"b":50},"font":{"family":"system-ui, -apple-system, \"Segoe UI\", sans-serif","size":12.5,"color":"#5f5a52"},"legend":{"orientation":"h","x":0,"xanchor":"left","y":1.01,"yanchor":"bottom"},"hoverlabel":{"font":{"color":"#22201d"},"bgcolor":"#fff","bordercolor":"#cfc9be"},"meta":{"titre":"M\u00eame p\u00e9riode : les positions des fonds ont le lien le plus net avec le prix"},"height":400,"paper_bgcolor":"#fff","plot_bgcolor":"#fff","showlegend":false,"separators":",\u202f","annotations":[{"bgcolor":"rgba(255,255,255,.8)","borderpad":0,"font":{"color":"#22201d","size":12},"showarrow":false,"text":"Temp\u00e9rature minimale, Br\u00e9sil, anomalie","x":0,"xanchor":"left","xref":"paper","y":"Temp\u00e9rature minimale, Br\u00e9sil, anomalie","yshift":17},{"bgcolor":"rgba(255,255,255,.8)","borderpad":0,"font":{"color":"#22201d","size":12},"showarrow":false,"text":"Rayonnement solaire, Cameroun, anomalie","x":0,"xanchor":"left","xref":"paper","y":"Rayonnement solaire, Cameroun, anomalie","yshift":17},{"bgcolor":"rgba(255,255,255,.8)","borderpad":0,"font":{"color":"#22201d","size":12},"showarrow":false,"text":"Pluie sur 7 jours, moyenne mondiale, anomalie","x":0,"xanchor":"left","xref":"paper","y":"Pluie sur 7 jours, moyenne mondiale, anomalie","yshift":17},{"bgcolor":"rgba(255,255,255,.8)","borderpad":0,"font":{"color":"#22201d","size":12},"showarrow":false,"text":"Pluie sur 7 jours, Br\u00e9sil, anomalie","x":0,"xanchor":"left","xref":"paper","y":"Pluie sur 7 jours, Br\u00e9sil, anomalie","yshift":17},{"bgcolor":"rgba(255,255,255,.8)","borderpad":0,"font":{"color":"#22201d","size":12},"showarrow":false,"text":"Part d\u2019\u00e9v\u00e9nements de protestation, Cameroun","x":0,"xanchor":"left","xref":"paper","y":"Part d\u2019\u00e9v\u00e9nements de protestation, Cameroun","yshift":17},{"bgcolor":"rgba(255,255,255,.8)","borderpad":0,"font":{"color":"#22201d","size":12},"showarrow":false,"text":"Position nette des fonds, variation sur 20 s\u00e9ances","x":0,"xanchor":"left","xref":"paper","y":"Position nette des fonds, variation sur 20 s\u00e9ances","yshift":17}]},                        {"displayModeBar": false, "responsive": true}                    )                };            </script>        </div>
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-4.1.1.min.js" integrity="sha256-O24V1F27f8pb0glCkelh3cVHLNiHAJ5gCaVtq2aNch8=" crossorigin="anonymous"></script>                <div id="af736ad1-06e2-46c5-83ce-8f11c11ae973" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("af736ad1-06e2-46c5-83ce-8f11c11ae973")) {                    Plotly.newPlot(                        "af736ad1-06e2-46c5-83ce-8f11c11ae973",                        [{"hoverinfo":"skip","line":{"color":"#cfc9be","width":3},"mode":"lines","x":[-0.0036307348152138895,0.022644925835174915],"y":["Temp\u00e9rature minimale, Br\u00e9sil, anomalie","Temp\u00e9rature minimale, Br\u00e9sil, anomalie"],"type":"scatter"},{"hoverinfo":"skip","line":{"color":"#cfc9be","width":3},"mode":"lines","x":[-0.002251685102995721,0.022664997875932798],"y":["Rayonnement solaire, Cameroun, anomalie","Rayonnement solaire, Cameroun, anomalie"],"type":"scatter"},{"hoverinfo":"skip","line":{"color":"#9a5528","width":3},"mode":"lines","x":[-0.02699937222530365,-0.002268607732532065],"y":["Pluie sur 7 jours, moyenne mondiale, anomalie","Pluie sur 7 jours, moyenne mondiale, anomalie"],"type":"scatter"},{"hoverinfo":"skip","line":{"color":"#9a5528","width":3},"mode":"lines","x":[0.0032510113837006128,0.024154939045737914],"y":["Pluie sur 7 jours, Br\u00e9sil, anomalie","Pluie sur 7 jours, Br\u00e9sil, anomalie"],"type":"scatter"},{"hoverinfo":"skip","line":{"color":"#9a5528","width":3},"mode":"lines","x":[-0.01972594219033076,-0.004564526685984103],"y":["Part d\u2019\u00e9v\u00e9nements de protestation, Cameroun","Part d\u2019\u00e9v\u00e9nements de protestation, Cameroun"],"type":"scatter"},{"hoverinfo":"skip","line":{"color":"#9a5528","width":3},"mode":"lines","x":[0.016279669748724912,0.03799856404981921],"y":["Position nette des fonds, variation sur 20 s\u00e9ances","Position nette des fonds, variation sur 20 s\u00e9ances"],"type":"scatter"},{"customdata":["0,155","0,129","0,031","0,021","0,005","\u003c 0,001"],"hovertemplate":"%{y}\u003cbr\u003e%{x:.3f}\u003cbr\u003ep = %{customdata}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":["#8b857b","#8b857b","#9a5528","#9a5528","#9a5528","#9a5528"],"line":{"color":"#fff","width":2},"size":10},"mode":"markers","x":{"dtype":"f8","bdata":"+s1cwnR4gz8zFw07OueEPwWf9OJs+I2\u002faa49M04QjD+QjrbFmd+Iv39JGU5byps\u002f"},"y":["Temp\u00e9rature minimale, Br\u00e9sil, anomalie","Rayonnement solaire, Cameroun, anomalie","Pluie sur 7 jours, moyenne mondiale, anomalie","Pluie sur 7 jours, Br\u00e9sil, anomalie","Part d\u2019\u00e9v\u00e9nements de protestation, Cameroun","Position nette des fonds, variation sur 20 s\u00e9ances"],"type":"scatter"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05},"margin":{"b":0,"l":0,"r":0,"t":30}}},"shapes":[{"line":{"color":"#22201d","width":1},"type":"line","x0":0,"x1":0,"xref":"x","y0":0,"y1":1,"yref":"y domain"}],"xaxis":{"title":{"text":"Effet d\u2019un \u00e9cart-type (rendement log.)"},"gridcolor":"#ebe7e0","zeroline":false,"linecolor":"#cfc9be"},"yaxis":{"tickfont":{"size":11.5},"showgrid":false,"gridcolor":"#ebe7e0","zeroline":false,"linecolor":"#cfc9be","showticklabels":false,"showline":false,"range":[-0.6,5.75]},"margin":{"l":8,"r":12,"t":14,"b":50},"font":{"family":"system-ui, -apple-system, \"Segoe UI\", sans-serif","size":12.5,"color":"#5f5a52"},"legend":{"orientation":"h","x":0,"xanchor":"left","y":1.01,"yanchor":"bottom"},"hoverlabel":{"font":{"color":"#22201d"},"bgcolor":"#fff","bordercolor":"#cfc9be"},"meta":{"titre":"M\u00eame p\u00e9riode : les positions des fonds ont le lien le plus net avec le prix"},"height":400,"paper_bgcolor":"#fff","plot_bgcolor":"#fff","showlegend":false,"separators":",\u202f","annotations":[{"bgcolor":"rgba(255,255,255,.8)","borderpad":0,"font":{"color":"#22201d","size":12},"showarrow":false,"text":"Temp\u00e9rature minimale, Br\u00e9sil, anomalie","x":0,"xanchor":"left","xref":"paper","y":"Temp\u00e9rature minimale, Br\u00e9sil, anomalie","yshift":17},{"bgcolor":"rgba(255,255,255,.8)","borderpad":0,"font":{"color":"#22201d","size":12},"showarrow":false,"text":"Rayonnement solaire, Cameroun, anomalie","x":0,"xanchor":"left","xref":"paper","y":"Rayonnement solaire, Cameroun, anomalie","yshift":17},{"bgcolor":"rgba(255,255,255,.8)","borderpad":0,"font":{"color":"#22201d","size":12},"showarrow":false,"text":"Pluie sur 7 jours, moyenne mondiale, anomalie","x":0,"xanchor":"left","xref":"paper","y":"Pluie sur 7 jours, moyenne mondiale, anomalie","yshift":17},{"bgcolor":"rgba(255,255,255,.8)","borderpad":0,"font":{"color":"#22201d","size":12},"showarrow":false,"text":"Pluie sur 7 jours, Br\u00e9sil, anomalie","x":0,"xanchor":"left","xref":"paper","y":"Pluie sur 7 jours, Br\u00e9sil, anomalie","yshift":17},{"bgcolor":"rgba(255,255,255,.8)","borderpad":0,"font":{"color":"#22201d","size":12},"showarrow":false,"text":"Part d\u2019\u00e9v\u00e9nements de protestation, Cameroun","x":0,"xanchor":"left","xref":"paper","y":"Part d\u2019\u00e9v\u00e9nements de protestation, Cameroun","yshift":17},{"bgcolor":"rgba(255,255,255,.8)","borderpad":0,"font":{"color":"#22201d","size":12},"showarrow":false,"text":"Position nette des fonds, variation sur 20 s\u00e9ances","x":0,"xanchor":"left","xref":"paper","y":"Position nette des fonds, variation sur 20 s\u00e9ances","yshift":17}]},                        {"displayModeBar": false, "responsive": true}                    )                };            </script>        </div>
 </div>
 </div>
 <div class="legende">
@@ -473,14 +501,23 @@ Climat</td>
 
 </main> <!-- /main -->
 <script>
+
 // Bouton de langue : pointe vers la meme page dans la version anglaise (dossier en/).
+
 (function () {
+
   var page = location.pathname.split('/').pop() || 'index.html';
+
   document.querySelectorAll('a.nav-link').forEach(function (a) {
+
     if (a.textContent.trim() === 'English') { a.href = 'en/' + page + location.hash; a.setAttribute('hreflang', 'en'); }
+
   });
+
 })();
+
 </script>
+
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
