@@ -1,6 +1,6 @@
 ---
 title: "Laboratoire de recherche"
-subtitle: "Cinq programmes, tous les tests, y compris les échecs"
+subtitle: "Une démarche de recherche en cinq programmes : formuler, tester, réviser"
 execute:
   freeze: false
 ---
@@ -21,51 +21,89 @@ import _lib3 as W
 Cinq programmes de recherche, `{python} W.D()['chiffres']['tests']` tests de décision, `{python} W.D()['chiffres']['retenus']` résultats retenus. Tous les résultats retenus portent sur la volatilité ou la dispersion des prix ; aucun ne porte sur leur direction.
 :::
 
-## Chiffres clés {#chiffres}
-
 ```{python}
-W.labo_chiffres()
+W.lab_lecture()
 ```
 
-## Les cinq programmes {#programmes}
+## L’essentiel en une minute {#essentiel}
 
-### Projet principal — de l’apprentissage automatique à l’économétrie {#prog-projet-principal}
+```{python}
+W.lab_synthese()
+```
 
-**Première version (novembre 2026) : apprentissage automatique.** Question de départ : laquelle de huit familles de facteurs (climat, géopolitique, biodiversité, coûts de production, production et offre, marché et finance, investisseurs et biais, demande et substituts) aide le plus à prévoir le cacao hors échantillon ? Modèle principal : gradient boosting ; modèle de contrôle : forêt aléatoire ; contribution des familles mesurée par SHAP. Neuf cibles : sens du prix à 1, 5, 20, 60 et 120 séances, volatilité à 5, 20, 60 et 120 séances. Puis un laboratoire de prévision : 16 configurations (gradient boosting sur plusieurs fenêtres, par régime, en quantiles ou sur le prix directement ; ridge, elastic net, forêt aléatoire, autorégressif) à 5 horizons.
+### Trois questions à ne pas confondre {#trois-questions}
 
-Résultat : sur 2010-2026, le gradient boosting ne bat le meilleur modèle sans facteurs sur aucune des neuf cibles ; aucun classement des familles n’a donc été présenté. Seule la forêt aléatoire fait mieux sur la volatilité à 5 séances, mais c’est le modèle de contrôle et le protocole interdisait de choisir le meilleur modèle après coup : le résultat est resté exploratoire. Aucune des 16 configurations ne bat la marche aléatoire ; les intervalles du gradient boosting étaient beaucoup trop étroits, et la prévision directe du prix a échoué pendant la crise de 2024, les arbres ne pouvant pas prévoir au-delà des valeurs déjà vues. Ces constats ont conduit à la refonte du 17 décembre.
+```{python}
+W.lab_trois_questions()
+```
 
-**Version actuelle (décembre 2026) : économétrie.** LASSO sur 287 variables (prix, marchés, change, météo, géopolitique, fondamentaux) puis OLS sur les variables retenues ; modèles autorégressifs, GARCH, HAR, régimes de Markov, hybrides ; fondamentaux ICCO à 3-12 mois ; 116 stratégies de tendance avec coûts. Validation chronologique annuelle, examen final 2022-2026.
+### Chiffres clés {#chiffres}
 
-Les 80 tests du laboratoire de prévision de la première version figurent dans l’inventaire ci-dessous ; l’étude des familles, dont les comparaisons n’ont pas de fichier de décision au même format, n’y est pas comptée.
+```{python}
+W.labo_chiffres(detail=False)
+```
 
-**Retenu :** aucun aujourd’hui. Le lien entre prix et révisions ICCO (V2, p corrigée 0,019 sur 2 tests) a été réexaminé dans le Risk Engine avec 14 tests : p corrigée 0,055. La conclusion la plus récente prime.
+## La démarche et les résultats en cinq minutes {#demarche}
 
-### Cacao Lab — compétition de modèles {#prog-cacao-lab}
+Les cinq programmes ne sont pas une accumulation de modèles. Chacun formule une hypothèse, la confronte aux données avec une règle de décision écrite avant le calcul, puis révise : chaque échec a orienté l’étape suivante, et chaque résultat positif a été réexaminé face à des benchmarks plus exigeants.
 
-18 modèles exécutés, plus leur combinaison : ARIMA, ETS, TAR, Markov switching, GARCH, HAR-RV, ridge, LASSO, elastic net, GAM, random forest, extra trees, XGBoost, LightGBM, CatBoost, SVR, LSTM, GRU. Rendement et volatilité, horizons 1 à 60 séances, 2010-2026, réplication sur la série négociable.
+### Chronologie des recherches {#chronologie}
 
-**Retenu :** la volatilité de la séance suivante (ARIMA, ETS, GAM, HAR-RV avec plus hauts et plus bas) et à 5 séances (combinaison) : erreur 12 à 14 % plus faible que le HAR de référence à 1 séance, confirmé sur la série négociable.
+```{python}
+W.lab_chronologie()
+```
 
-### Cacao Fundamentals — fondamentaux {#prog-cacao-fundamentals}
+### Cartographie de la prévisibilité {#cartographie}
 
-Production, broyages, stocks, ratio stocks/broyages, surplus et déficits (ICCO), stocks certifiés ICE, FAOSTAT ; 10 modèles (MCO, ridge, elastic net, GAM, VAR, Markov, forêts, XGBoost, combinaison) à 20, 60 et 120 séances ; scénarios descriptifs.
+Chaque case résume les tests de décision des cinq programmes pour une cible et un horizon. La lecture est nette : rien sur le sens ni sur le rendement, des résultats sur l’ampleur des mouvements, surtout à court terme.
 
-**Retenu :** aucun des 30 tests : les fondamentaux n’ont pas prévu le rendement à 20, 60 ou 120 séances.
+```{python}
+W.lab_carte()
+```
 
-### Advanced Forecasting — données nouvelles et méthodes avancées {#prog-advanced-forecasting}
+### Les résultats retenus {#retenus}
 
-Prévision des récoltes ivoirienne et ghanéenne (pluie CHIRPS, NASA POWER, MODIS NDVI/EVI, zones MapSPAM), surprises agricoles, dérive après publication ICCO, volatilité implicite, classifieur sélectif, momentum (TSMOM), moyenne dynamique de modèles (DMA), distributions des rendements.
+`{python} W.D()['chiffres']['retenus']` tests remplissent la règle fixée avant leur calcul. Tous portent sur la volatilité ou la dispersion des prix. Certains ont été nuancés ensuite par un contrôle ou un programme plus exigeant : la page les distingue plutôt que de les cacher.
 
-**Retenu :** la distribution HAR bat la distribution historique à 1, 5 et 20 séances. Résultat relativisé ensuite : face à GARCH et EWMA, le gain disparaît (Risk Engine).
+```{python}
+W.lab_retenus()
+```
 
-### Risk Engine — prévisions probabilistes et risques {#prog-risk-engine}
+```{python}
+W.lab_gains_lab()
+```
 
-Moteur probabiliste HAR (formes normale, Student, résidus historiques), calibration, mouvements extrêmes et franchissements de seuils, forte volatilité, anticipation des révisions ICCO, surprises de broyages européens, relations Londres-New York.
+### Le résultat le plus utile : P7 {#p7}
 
-**Retenu :** la probabilité d’un épisode de forte volatilité à 20 séances (P7).
+```{python}
+W.lab_p7()
+```
 
-## Explorer toutes les expériences {#explorer}
+### Pourquoi les résultats négatifs comptent {#conclusions}
+
+```{python}
+W.lab_negatifs()
+```
+
+Les résultats négatifs les plus solides sont ceux qui tiennent avec beaucoup de données et des benchmarks simples : à 1 et 5 séances, plusieurs milliers de prévisions et 18 modèles, dont des réseaux de neurones, ne battent pas « le prix ne bouge pas ». À ces horizons, l’absence d’effet exploitable est bien établie. À 60 et 120 séances, en revanche, il y a trop peu de périodes indépendantes pour exclure un effet modeste.
+
+## Lecture approfondie {#approfondi}
+
+### Les cinq programmes en six questions {#programmes}
+
+Cliquez sur un programme pour l’ouvrir. Chacun répond aux mêmes six questions.
+
+```{python}
+W.lab_programmes()
+```
+
+### Tous les tests, par programme {#tests}
+
+```{python}
+W.labo_chiffres(tuiles=False)
+```
+
+### Explorer toutes les expériences {#explorer}
 
 Chaque ligne est un test de décision tel qu’il figure dans les fichiers de résultats. « Gain » : amélioration relative de la métrique face au benchmark (négatif : moins bien). Les métriques diffèrent d’un programme à l’autre : ne comparer que des lignes de même cible, horizon et métrique.
 
@@ -77,11 +115,11 @@ W.labo_explorer()
 Statuts : retenu (règle de décision fixée à l’avance remplie) ; négatif (règle non remplie) ; non robuste (significatif mais tombe lors d’un contrôle prévu) ; remplacé (retenu puis infirmé par un réexamen plus récent) ; non réalisable (données manquantes). Sources : fichiers de décision de chaque programme, copiés en lecture.
 :::
 
-## Comparaisons homogènes {#comparaisons}
+### Comparaisons homogènes {#comparaisons}
 
 Les métriques ne sont comparées qu’à cible, horizon, période et benchmark identiques.
 
-### Prévision des rendements {#cmp-rendement}
+#### Prévision des rendements {#cmp-rendement}
 
 ```{python}
 W.labo_heat("rendement")
@@ -91,13 +129,13 @@ W.labo_heat("rendement")
 Cacao Lab, gain d’erreur 2010-2026 face à la marche aléatoire (prix inchangé), CC=F. Brun : moins bien que la marche aléatoire. Aucun modèle ne fait mieux de façon significative.
 :::
 
-### Prévision de la direction {#cmp-direction}
+#### Prévision de la direction {#cmp-direction}
 
 ```{python}
 W.labo_direction()
 ```
 
-### Prévision de la volatilité {#cmp-volatilite}
+#### Prévision de la volatilité {#cmp-volatilite}
 
 ```{python}
 W.labo_heat("volatilite")
@@ -107,27 +145,57 @@ W.labo_heat("volatilite")
 Cacao Lab, gain d’erreur 2010-2026 face au benchmark le plus dur (HAR ou volatilité passée). Bleu : meilleur que le benchmark ; encadré : retenu après correction de Holm.
 :::
 
-### Prévision des distributions {#cmp-distribution}
+#### Prévision des distributions {#cmp-distribution}
 
 ```{python}
 W.labo_distribution()
 ```
 
-### Prévision des événements extrêmes {#cmp-extremes}
+#### Prévision des événements extrêmes {#cmp-extremes}
 
 ```{python}
 W.labo_extremes()
 ```
 
-## Conclusions scientifiques {#conclusions}
+### Rigueur et limites {#rigueur}
 
-Pourquoi les recherches sur la direction du prix n’ont-elles pas abouti ? Les raisons ne sont pas toutes de même nature :
+#### Corrélation, causalité, prédiction {#correlation}
 
 ```{python}
-W.labo_raisons()
+W.lab_correlation()
 ```
 
-Les résultats négatifs les plus solides sont ceux qui tiennent avec beaucoup de données et des benchmarks simples : à 1 et 5 séances, plusieurs milliers de prévisions et 18 modèles, dont des réseaux de neurones, ne battent pas « le prix ne bouge pas ». À ces horizons, l’absence d’effet exploitable est bien établie. À 60 et 120 séances, en revanche, il y a trop peu de périodes indépendantes pour exclure un effet modeste.
+#### Limites statistiques et méthodologiques {#limites}
+
+```{python}
+W.lab_limites()
+```
+
+#### Amendements aux protocoles {#amendements}
+
+```{python}
+W.lab_amendements()
+```
+
+#### Pourquoi un suivi prospectif {#prospectif}
+
+```{python}
+W.lab_prospectif()
+```
+
+### Glossaire {#glossaire}
+
+Les termes soulignés en pointillés sur cette page renvoient ici ; leur définition s’affiche aussi au survol.
+
+```{python}
+W.lab_glossaire()
+```
+
+### Références {#references}
+
+```{python}
+W.lab_references()
+```
 
 ```{python}
 W.scripts("donnees_labo.js", outils=("labo_libelles.js", "labo.js"))

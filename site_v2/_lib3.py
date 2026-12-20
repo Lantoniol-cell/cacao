@@ -369,7 +369,7 @@ def n_modeles():
     return len(noms)
 
 
-def labo_chiffres():
+def labo_chiffres(tuiles=True, detail=True):
     C = D()["chiffres"]
     inv = [r for r in D()["inventaire"] if r["statut"] != "non realisable"]
     lp = []
@@ -377,7 +377,7 @@ def labo_chiffres():
         r = [x for x in inv if x["programme"] == p]
         lp.append([nom_programme(p), str(len(r)), str(sum(x["statut"] == "retenu" for x in r)), str(sum(x["statut"] in ("non robuste", "remplace") for x in r)), str(sum(x["statut"] == "negatif" for x in r))])
     lp.append([f"<b>{T('Total', 'Total')}</b>", f"<b>{C['tests']}</b>", f"<b>{C['retenus']}</b>", f"<b>{C['non_robustes'] + C['remplaces']}</b>", f"<b>{C['negatifs']}</b>"])
-    return H(
+    t = H(
         '<div class="v3-tuiles">',
         tuile(T("Programmes de recherche", "Research programmes"), str(len(PROGRAMMES)), T("projet principal et quatre laboratoires", "main project and four labs")),
         tuile(T("Tests de décision", "Decision tests"), nf(C["tests"]), T(f"plus {C['replications_negociables_cacao_lab']} réplications sur la série négociable, non comptées", f"plus {C['replications_negociables_cacao_lab']} replications on the tradable series, not counted"), True),
@@ -387,10 +387,12 @@ def labo_chiffres():
         tuile(T("Périodes", "Periods"), "2005-2026", T("tests hors échantillon 2010/2012-2026 ; examen final 2022-2026", "out-of-sample tests 2010/2012-2026; final exam 2022-2026")),
         tuile(T("Horizons évalués", "Horizons evaluated"), "1 → 120", T("séances (1, 5, 20, 60, 120), et 3, 6, 12 mois", "sessions (1, 5, 20, 60, 120), and 3, 6, 12 months")),
         tuile(T("Familles de données", "Data families"), "10", T("prix, courbe, marchés liés, change, météo, satellite, fondamentaux ICCO/ICE/FAOSTAT, broyages, options, géopolitique", "prices, curve, related markets, FX, weather, satellite, ICCO/ICE/FAOSTAT fundamentals, grindings, options, geopolitics")),
-        "</div>",
+        "</div>")
+    d = H(
         bandeau(T(f"Ces {C['tests']} tests ne sont pas des expériences indépendantes : ils réutilisent la même histoire des prix (2005-2026), souvent les mêmes années de test, et beaucoup comparent des variantes proches. C'est pourquoi chaque programme applique une correction pour tests multiples (Holm ou FDR) et pourquoi le seul juge vraiment indépendant sera le suivi prospectif. Ce total corrige un décompte antérieur de 417, qui omettait le LASSO et les phases 2, 3, 4 et 6 de la V2.",
                   f"These {C['tests']} tests are not independent experiments: they reuse the same price history (2005-2026), often the same test years, and many compare close variants. That is why each programme applies a multiple-testing correction (Holm or FDR), and why the only truly independent judge will be live tracking. This total corrects an earlier count of 417, which left out the LASSO and V2 phases 2, 3, 4 and 6."), classe=""),
         tableau([T("Programme", "Programme"), T("Tests", "Tests"), T("Retenus", "Retained"), T("Non robustes ou remplacés", "Not robust or superseded"), T("Négatifs", "Negative")], lp, num={1, 2, 3, 4}))
+    return H(*([t.data] if tuiles else []), *([d.data] if detail else []))
 
 
 def labo_explorer():
@@ -660,3 +662,7 @@ def methode_v3():
 <li><b>{T("Registre prospectif", "Prospective register")}</b> : {T("ajout seul, horodatage UTC réel, statut fixé à l'émission (prospective seulement avant l'ouverture de la première séance de l'horizon), version du modèle et empreintes du code et des données.", "append-only, actual UTC timestamp, status fixed at issue (prospective only before the first session of the horizon opens), model version and fingerprints of code and data.")}</li>
 <li><b>{T("Fraîcheur", "Freshness")}</b> : {T(f"si le dernier cours a plus de {FRAICHEUR_MAX_JOURS} jours, les pages le signalent ; une prévision n'est jamais présentée comme récente si elle ne l'est pas.", f"if the latest price is more than {FRAICHEUR_MAX_JOURS} days old, pages say so; a forecast is never presented as recent if it is not.")}</li>
 <li><b>{T("Résultats affichés", "Results shown")}</b> : {T("repris des fichiers de résultats des laboratoires, sans nouveau calcul statistique ; seuls des résultats agrégés des données Bloomberg sous licence sont publiés.", "taken from the labs' result files, without new statistical computation; only aggregated results from licensed Bloomberg data are published.")}</li></ul>""")
+
+
+# Page Laboratoire : contenus pedagogiques (voir _labo3.py).
+from _labo3 import *  # noqa: E402,F401,F403

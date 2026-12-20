@@ -1,6 +1,6 @@
 ---
 title: "Research Lab"
-subtitle: "Five programmes, every test, failures included"
+subtitle: "A research approach in five programmes: formulate, test, revise"
 execute:
   freeze: false
 ---
@@ -21,51 +21,89 @@ import _lib3 as W
 Five research programmes, `{python} W.D()['chiffres']['tests']` decision tests, `{python} W.D()['chiffres']['retenus']` retained results. Every retained result concerns price volatility or dispersion; none concerns direction.
 :::
 
-## Key figures {#chiffres}
-
 ```{python}
-W.labo_chiffres()
+W.lab_lecture()
 ```
 
-## The five programmes {#programmes}
+## The essentials in one minute {#essentiel}
 
-### Main project — from machine learning to econometrics {#prog-projet-principal}
+```{python}
+W.lab_synthese()
+```
 
-**First version (November 2026): machine learning.** Starting question: which of eight factor families (climate, geopolitics, biodiversity, production costs, production and supply, markets and finance, investors and biases, demand and substitutes) helps most to forecast cocoa out of sample? Main model: gradient boosting; control model: random forest; family contributions measured with SHAP. Nine targets: price direction at 1, 5, 20, 60 and 120 sessions, volatility at 5, 20, 60 and 120 sessions. Then a forecasting lab: 16 configurations (gradient boosting over several windows, by regime, as quantiles or on the price directly; ridge, elastic net, random forest, autoregressive) at 5 horizons.
+### Three questions not to confuse {#trois-questions}
 
-Result: over 2010-2026, gradient boosting beats the best model without factors on none of the nine targets, so no ranking of families was presented. Only the random forest does better on 5-session volatility, but it is the control model and the protocol ruled out picking the best model after the fact: the result remained exploratory. None of the 16 configurations beats the random walk; gradient boosting intervals were far too narrow, and forecasting the price directly failed during the 2024 crisis, since trees cannot forecast beyond values already seen. These findings led to the redesign of 17 December.
+```{python}
+W.lab_trois_questions()
+```
 
-**Current version (December 2026): econometrics.** LASSO on 287 variables (prices, markets, FX, weather, geopolitics, fundamentals), then OLS on the selected variables; autoregressive, GARCH, HAR, Markov-regime and hybrid models; ICCO fundamentals at 3-12 months; 116 trend strategies with costs. Yearly chronological validation, final exam 2022-2026.
+### Key figures {#chiffres}
 
-The 80 tests of the first version's forecasting lab are in the inventory below; the family study, whose comparisons have no decision file in the same format, is not counted there.
+```{python}
+W.labo_chiffres(detail=False)
+```
 
-**Retained:** none today. The link between prices and ICCO revisions (V2, corrected p 0.019 over 2 tests) was re-examined in the Risk Engine with 14 tests: corrected p 0.055. The most recent conclusion prevails.
+## The approach and results in five minutes {#demarche}
 
-### Cacao Lab — model competition {#prog-cacao-lab}
+The five programmes are not an accumulation of models. Each one states a hypothesis, confronts it with the data using a decision rule written before computation, then revises: each failure steered the next step, and each positive result was re-examined against tougher benchmarks.
 
-18 models run, plus their combination: ARIMA, ETS, TAR, Markov switching, GARCH, HAR-RV, ridge, LASSO, elastic net, GAM, random forest, extra trees, XGBoost, LightGBM, CatBoost, SVR, LSTM, GRU. Returns and volatility, horizons 1 to 60 sessions, 2010-2026, replication on the tradable series.
+### Research timeline {#chronologie}
 
-**Retained:** next-session volatility (ARIMA, ETS, GAM, HAR-RV with highs and lows) and at 5 sessions (combination): error 12 to 14% lower than the reference HAR at 1 session, confirmed on the tradable series.
+```{python}
+W.lab_chronologie()
+```
 
-### Cacao Fundamentals — fundamentals {#prog-cacao-fundamentals}
+### Map of predictability {#cartographie}
 
-Production, grindings, stocks, stocks-to-grindings ratio, surplus and deficits (ICCO), ICE certified stocks, FAOSTAT; 10 models (OLS, ridge, elastic net, GAM, VAR, Markov, forests, XGBoost, combination) at 20, 60 and 120 sessions; descriptive scenarios.
+Each cell summarises the five programmes' decision tests for one target and horizon. The picture is clear: nothing on direction or returns, results on the size of moves, mostly in the short term.
 
-**Retained:** none of the 30 tests: fundamentals did not forecast returns at 20, 60 or 120 sessions.
+```{python}
+W.lab_carte()
+```
 
-### Advanced Forecasting — new data and advanced methods {#prog-advanced-forecasting}
+### The retained results {#retenus}
 
-Ivorian and Ghanaian harvest forecasting (CHIRPS rainfall, NASA POWER, MODIS NDVI/EVI, MapSPAM zones), agricultural surprises, drift after ICCO releases, implied volatility, selective classifier, momentum (TSMOM), dynamic model averaging (DMA), return distributions.
+`{python} W.D()['chiffres']['retenus']` tests meet the rule set before they were computed. All concern price volatility or dispersion. Some were later qualified by a check or a more demanding programme: the page separates them rather than hiding them.
 
-**Retained:** the HAR distribution beats the historical distribution at 1, 5 and 20 sessions. Result later qualified: against GARCH and EWMA the gain disappears (Risk Engine).
+```{python}
+W.lab_retenus()
+```
 
-### Risk Engine — probabilistic forecasts and risk {#prog-risk-engine}
+```{python}
+W.lab_gains_lab()
+```
 
-HAR probabilistic engine (normal, Student and historical-residual shapes), calibration, extreme moves and threshold crossings, high volatility, anticipation of ICCO revisions, European grinding surprises, London-New York relations.
+### The most useful result: P7 {#p7}
 
-**Retained:** the probability of a high-volatility episode at 20 sessions (P7).
+```{python}
+W.lab_p7()
+```
 
-## Explore all experiments {#explorer}
+### Why negative results matter {#conclusions}
+
+```{python}
+W.lab_negatifs()
+```
+
+The strongest negative results are those that hold with plenty of data and simple benchmarks: at 1 and 5 sessions, several thousand forecasts and 18 models, including neural networks, do not beat "the price does not move". At these horizons the absence of an exploitable effect is well established. At 60 and 120 sessions, by contrast, there are too few independent periods to rule out a modest effect.
+
+## In-depth reading {#approfondi}
+
+### The five programmes in six questions {#programmes}
+
+Click a programme to open it. Each answers the same six questions.
+
+```{python}
+W.lab_programmes()
+```
+
+### All tests, by programme {#tests}
+
+```{python}
+W.labo_chiffres(tuiles=False)
+```
+
+### Explore all experiments {#explorer}
 
 Each row is a decision test as it appears in the result files. "Gain": relative improvement of the metric against the benchmark (negative: worse). Metrics differ between programmes: only compare rows with the same target, horizon and metric.
 
@@ -77,11 +115,11 @@ W.labo_explorer()
 Statuses: retained (pre-specified decision rule met); negative (rule not met); not robust (significant but falls under a planned check); superseded (retained, then overturned by a more recent re-examination); not feasible (missing data). Sources: each programme's decision files, copied read-only.
 :::
 
-## Like-for-like comparisons {#comparaisons}
+### Like-for-like comparisons {#comparaisons}
 
 Metrics are only compared for the same target, horizon, period and benchmark.
 
-### Return forecasting {#cmp-rendement}
+#### Return forecasting {#cmp-rendement}
 
 ```{python}
 W.labo_heat("rendement")
@@ -91,13 +129,13 @@ W.labo_heat("rendement")
 Cacao Lab, error gain 2010-2026 against the random walk (unchanged price), CC=F. Brown: worse than the random walk. No model does significantly better.
 :::
 
-### Direction forecasting {#cmp-direction}
+#### Direction forecasting {#cmp-direction}
 
 ```{python}
 W.labo_direction()
 ```
 
-### Volatility forecasting {#cmp-volatilite}
+#### Volatility forecasting {#cmp-volatilite}
 
 ```{python}
 W.labo_heat("volatilite")
@@ -107,27 +145,57 @@ W.labo_heat("volatilite")
 Cacao Lab, error gain 2010-2026 against the hardest benchmark (HAR or past volatility). Blue: better than the benchmark; boxed: retained after Holm correction.
 :::
 
-### Distribution forecasting {#cmp-distribution}
+#### Distribution forecasting {#cmp-distribution}
 
 ```{python}
 W.labo_distribution()
 ```
 
-### Extreme-event forecasting {#cmp-extremes}
+#### Extreme-event forecasting {#cmp-extremes}
 
 ```{python}
 W.labo_extremes()
 ```
 
-## Scientific conclusions {#conclusions}
+### Rigour and limits {#rigueur}
 
-Why did the research on price direction not succeed? The reasons are not all of the same kind:
+#### Correlation, causation, prediction {#correlation}
 
 ```{python}
-W.labo_raisons()
+W.lab_correlation()
 ```
 
-The strongest negative results are those that hold with plenty of data and simple benchmarks: at 1 and 5 sessions, several thousand forecasts and 18 models, including neural networks, do not beat "the price does not move". At these horizons the absence of an exploitable effect is well established. At 60 and 120 sessions, by contrast, there are too few independent periods to rule out a modest effect.
+#### Statistical and methodological limits {#limites}
+
+```{python}
+W.lab_limites()
+```
+
+#### Protocol amendments {#amendements}
+
+```{python}
+W.lab_amendements()
+```
+
+#### Why live tracking {#prospectif}
+
+```{python}
+W.lab_prospectif()
+```
+
+### Glossary {#glossaire}
+
+Terms underlined with dots on this page link here; their definition also appears on hover.
+
+```{python}
+W.lab_glossaire()
+```
+
+### References {#references}
+
+```{python}
+W.lab_references()
+```
 
 ```{python}
 W.scripts("donnees_labo.js", outils=("labo_libelles.js", "labo.js"))

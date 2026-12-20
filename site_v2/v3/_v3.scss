@@ -80,3 +80,59 @@ html[lang="en"] .navbar-brand > .navbar-title::after { content: " — Quantitati
 @media (max-width: 1700px) and (min-width: 1200px), (max-width: 767px) { .navbar-brand > .navbar-title::after { display: none; } }
 /* tableau de bord Quarto (page Marche) : bandeau P7 */
 .v3-marche p { margin: 0; }
+/* page Laboratoire : niveaux de lecture, synthese, chronologie, cartographie, barres, programmes, glossaire */
+.v3-niveaux a b { font-size: 1.05rem; }
+dl.v3-synthese { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: .7rem; margin: 1rem 0 1.4rem; }
+dl.v3-synthese > div { border: 1px solid var(--v3-ligne); border-radius: 6px; padding: .65rem .85rem; background: #fff; }
+dl.v3-synthese dt { color: var(--v3-brun); font-size: .82rem; text-transform: uppercase; letter-spacing: .05em; margin-bottom: .2rem; }
+dl.v3-synthese dd { margin: 0; font-size: .93rem; line-height: 1.5; }
+.v3-trois { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .8rem; margin: 1rem 0 1.4rem; }
+.v3-trois > div { border: 1px solid var(--v3-ligne); border-top: 3px solid var(--v3-brun); border-radius: 6px; padding: .7rem .9rem; background: #fff; }
+.v3-trois p { margin: .25rem 0; font-size: .92rem; line-height: 1.5; }
+.v3-trois p.q { font-family: Georgia, serif; font-size: 1.12rem; font-weight: 600; }
+.v3-trois p.sq { color: var(--v3-gris); font-style: italic; }
+.v3-trois p.lien { margin-top: .5rem; }
+ol.v3-chrono { list-style: none; padding: 0; margin: 1rem 0 1.4rem; border-left: 2px solid var(--v3-brun-clair); }
+ol.v3-chrono li { position: relative; padding: 0 0 1.1rem 1.2rem; }
+ol.v3-chrono li::before { content: ""; position: absolute; left: -7px; top: .35rem; width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 2px solid var(--v3-brun); }
+ol.v3-chrono p { margin: .15rem 0; font-size: .93rem; line-height: 1.5; }
+ol.v3-chrono p.date { font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; color: var(--v3-gris); }
+ol.v3-chrono p.titre { font-family: Georgia, serif; font-size: 1.1rem; font-weight: 600; }
+ol.v3-chrono p.suite { color: var(--v3-brun); }
+table.v3-carte { border-collapse: separate; border-spacing: 3px; width: 100%; font-size: .85rem; }
+table.v3-carte caption { caption-side: top; color: var(--v3-gris); font-size: .8rem; text-align: right; }
+table.v3-carte th { font-weight: 600; text-align: center; padding: .3rem; }
+table.v3-carte th[scope=row] { text-align: left; font-weight: 500; }
+table.v3-carte td { text-align: center; padding: .45rem .3rem; border-radius: 4px; line-height: 1.25; }
+table.v3-carte td span { display: block; font-size: .72rem; color: var(--v3-gris); }
+table.v3-carte td.tient { background: rgba(47,102,144,.45); font-weight: 600; }
+table.v3-carte td.tient span { color: var(--v3-encre); }
+table.v3-carte td.nuance { background: rgba(47,102,144,.16); font-weight: 600; }
+table.v3-carte td.non { background: #efebe5; color: var(--v3-gris); }
+table.v3-carte td.vide { color: #c9c3b8; }
+.v3-barres { margin: .4rem 0 .3rem; font-size: .84rem; }
+.v3-barres .ligne { display: grid; grid-template-columns: minmax(150px, 38%) 1fr 5.5rem; gap: .6rem; align-items: center; padding: .18rem 0; }
+.v3-barres.divergent .ligne { grid-template-columns: minmax(150px, 30%) 1fr 8rem; }
+.v3-barres .piste { position: relative; height: 14px; }
+.v3-barres .piste i { position: absolute; top: 2px; height: 10px; border-radius: 0 4px 4px 0; left: 0; }
+.v3-barres .piste i.pleine { background: var(--v3-bleu); }
+.v3-barres .piste i.claire { background: rgba(47,102,144,.35); }
+.v3-barres .val { text-align: right; font-variant-numeric: tabular-nums; }
+.v3-barres .val small { color: var(--v3-gris); }
+.v3-barres.divergent .piste { background: linear-gradient(var(--v3-gris), var(--v3-gris)) no-repeat 50% 0 / 1px 100%; }
+.v3-barres.divergent .piste i.meilleur { background: var(--v3-bleu); height: 7px; top: 0; }
+.v3-barres.divergent .piste i.mediane { background: #b9b2a6; height: 5px; top: 8px; }
+.v3-barres.divergent .piste i.neg { background: var(--v3-brun-clair); border-radius: 4px 0 0 4px; }
+.v3-barres.divergent .piste i.mediane.neg { background: #d9c7b6; }
+details.v3-prog summary .compte { font-weight: 400; font-size: .82rem; color: var(--v3-gris); margin-left: .4rem; }
+details.v3-prog dl { margin: .6rem 0 .2rem; }
+details.v3-prog dt { font-weight: 600; font-size: .88rem; color: var(--v3-brun); margin-top: .55rem; }
+details.v3-prog dd { margin: .1rem 0 0; font-size: .92rem; line-height: 1.5; }
+a.v3-terme { text-decoration: underline dotted; text-underline-offset: 2px; color: inherit; cursor: help; }
+dl.v3-glossaire dt { font-weight: 600; margin-top: .6rem; }
+dl.v3-glossaire dd { margin: .1rem 0 0; font-size: .92rem; line-height: 1.5; }
+dl.v3-glossaire dt:target, dl.v3-glossaire dt:target + dd { background: rgba(154,85,40,.10); }
+ol.v3-refs li { font-size: .86rem; line-height: 1.45; margin-bottom: .3rem; }
+ol.v3-refs .usage { color: var(--v3-gris); }
+@media (max-width: 600px) { .v3-barres .ligne, .v3-barres.divergent .ligne { grid-template-columns: 1fr 7rem; } .v3-barres .ligne .nom { grid-column: 1 / -1; } }
+.v3-notes { font-size: .84rem; color: var(--v3-gris); line-height: 1.5; margin: .3rem 0 1rem; }
