@@ -29,9 +29,15 @@ W.labo_chiffres()
 
 ## Les cinq programmes {#programmes}
 
-### Projet principal — économétrie et déterminants du prix {#prog-projet-principal}
+### Projet principal — de l’apprentissage automatique à l’économétrie {#prog-projet-principal}
 
-LASSO sur 287 variables (prix, marchés, change, météo, géopolitique, fondamentaux) puis OLS sur les variables retenues ; apprentissage automatique (gradient boosting, ridge, forêts) ; modèles autorégressifs, GARCH, HAR, régimes de Markov, hybrides ; fondamentaux ICCO à 3-12 mois ; 116 stratégies de tendance avec coûts. Validation chronologique annuelle, examen final 2022-2026.
+**Première version (novembre 2026) : apprentissage automatique.** Question de départ : laquelle de huit familles de facteurs (climat, géopolitique, biodiversité, coûts de production, production et offre, marché et finance, investisseurs et biais, demande et substituts) aide le plus à prévoir le cacao hors échantillon ? Modèle principal : gradient boosting ; modèle de contrôle : forêt aléatoire ; contribution des familles mesurée par SHAP. Neuf cibles : sens du prix à 1, 5, 20, 60 et 120 séances, volatilité à 5, 20, 60 et 120 séances. Puis un laboratoire de prévision : 16 configurations (gradient boosting sur plusieurs fenêtres, par régime, en quantiles ou sur le prix directement ; ridge, elastic net, forêt aléatoire, autorégressif) à 5 horizons.
+
+Résultat : sur 2010-2026, le gradient boosting ne bat le meilleur modèle sans facteurs sur aucune des neuf cibles ; aucun classement des familles n’a donc été présenté. Seule la forêt aléatoire fait mieux sur la volatilité à 5 séances, mais c’est le modèle de contrôle et le protocole interdisait de choisir le meilleur modèle après coup : le résultat est resté exploratoire. Aucune des 16 configurations ne bat la marche aléatoire ; les intervalles du gradient boosting étaient beaucoup trop étroits, et la prévision directe du prix a échoué pendant la crise de 2024, les arbres ne pouvant pas prévoir au-delà des valeurs déjà vues. Ces constats ont conduit à la refonte du 17 décembre.
+
+**Version actuelle (décembre 2026) : économétrie.** LASSO sur 287 variables (prix, marchés, change, météo, géopolitique, fondamentaux) puis OLS sur les variables retenues ; modèles autorégressifs, GARCH, HAR, régimes de Markov, hybrides ; fondamentaux ICCO à 3-12 mois ; 116 stratégies de tendance avec coûts. Validation chronologique annuelle, examen final 2022-2026.
+
+Les 80 tests du laboratoire de prévision de la première version figurent dans l’inventaire ci-dessous ; l’étude des familles, dont les comparaisons n’ont pas de fichier de décision au même format, n’y est pas comptée.
 
 **Retenu :** aucun aujourd’hui. Le lien entre prix et révisions ICCO (V2, p corrigée 0,019 sur 2 tests) a été réexaminé dans le Risk Engine avec 14 tests : p corrigée 0,055. La conclusion la plus récente prime.
 

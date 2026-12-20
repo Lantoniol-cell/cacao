@@ -218,7 +218,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <section id="chiffres" class="level2">
 <h2 class="anchored" data-anchor-id="chiffres">Chiffres clés</h2>
-<div id="07932292" class="cell" data-execution_count="2">
+<div id="fb3a0e89" class="cell" data-execution_count="2">
 <div class="cell-output cell-output-display" data-execution_count="2">
 <div class="v3-tuiles">
 <div class="v3-tuile"><div class="t">Programmes de recherche</div><div class="v">5</div><div class="s">projet principal et quatre laboratoires</div></div>
@@ -294,8 +294,11 @@ ul.task-list li input[type="checkbox"] {
 <section id="programmes" class="level2">
 <h2 class="anchored" data-anchor-id="programmes">Les cinq programmes</h2>
 <section id="prog-projet-principal" class="level3">
-<h3 class="anchored" data-anchor-id="prog-projet-principal">Projet principal — économétrie et déterminants du prix</h3>
-<p>LASSO sur 287 variables (prix, marchés, change, météo, géopolitique, fondamentaux) puis OLS sur les variables retenues&nbsp;; apprentissage automatique (gradient boosting, ridge, forêts)&nbsp;; modèles autorégressifs, GARCH, HAR, régimes de Markov, hybrides&nbsp;; fondamentaux ICCO à 3-12 mois&nbsp;; 116 stratégies de tendance avec coûts. Validation chronologique annuelle, examen final 2022-2026.</p>
+<h3 class="anchored" data-anchor-id="prog-projet-principal">Projet principal — de l’apprentissage automatique à l’économétrie</h3>
+<p><strong>Première version (novembre 2026)&nbsp;: apprentissage automatique.</strong> Question de départ&nbsp;: laquelle de huit familles de facteurs (climat, géopolitique, biodiversité, coûts de production, production et offre, marché et finance, investisseurs et biais, demande et substituts) aide le plus à prévoir le cacao hors échantillon&nbsp;? Modèle principal&nbsp;: gradient boosting&nbsp;; modèle de contrôle&nbsp;: forêt aléatoire&nbsp;; contribution des familles mesurée par SHAP. Neuf cibles&nbsp;: sens du prix à 1, 5, 20, 60 et 120 séances, volatilité à 5, 20, 60 et 120 séances. Puis un laboratoire de prévision&nbsp;: 16 configurations (gradient boosting sur plusieurs fenêtres, par régime, en quantiles ou sur le prix directement&nbsp;; ridge, elastic net, forêt aléatoire, autorégressif) à 5 horizons.</p>
+<p>Résultat&nbsp;: sur 2010-2026, le gradient boosting ne bat le meilleur modèle sans facteurs sur aucune des neuf cibles&nbsp;; aucun classement des familles n’a donc été présenté. Seule la forêt aléatoire fait mieux sur la volatilité à 5 séances, mais c’est le modèle de contrôle et le protocole interdisait de choisir le meilleur modèle après coup&nbsp;: le résultat est resté exploratoire. Aucune des 16 configurations ne bat la marche aléatoire&nbsp;; les intervalles du gradient boosting étaient beaucoup trop étroits, et la prévision directe du prix a échoué pendant la crise de 2024, les arbres ne pouvant pas prévoir au-delà des valeurs déjà vues. Ces constats ont conduit à la refonte du 17 décembre.</p>
+<p><strong>Version actuelle (décembre 2026)&nbsp;: économétrie.</strong> LASSO sur 287 variables (prix, marchés, change, météo, géopolitique, fondamentaux) puis OLS sur les variables retenues&nbsp;; modèles autorégressifs, GARCH, HAR, régimes de Markov, hybrides&nbsp;; fondamentaux ICCO à 3-12 mois&nbsp;; 116 stratégies de tendance avec coûts. Validation chronologique annuelle, examen final 2022-2026.</p>
+<p>Les 80 tests du laboratoire de prévision de la première version figurent dans l’inventaire ci-dessous&nbsp;; l’étude des familles, dont les comparaisons n’ont pas de fichier de décision au même format, n’y est pas comptée.</p>
 <p><strong>Retenu&nbsp;:</strong> aucun aujourd’hui. Le lien entre prix et révisions ICCO (V2, p corrigée 0,019 sur 2 tests) a été réexaminé dans le Risk Engine avec 14 tests&nbsp;: p corrigée 0,055. La conclusion la plus récente prime.</p>
 </section>
 <section id="prog-cacao-lab" class="level3">
@@ -322,7 +325,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="explorer" class="level2">
 <h2 class="anchored" data-anchor-id="explorer">Explorer toutes les expériences</h2>
 <p>Chaque ligne est un test de décision tel qu’il figure dans les fichiers de résultats. «&nbsp;Gain&nbsp;»&nbsp;: amélioration relative de la métrique face au benchmark (négatif&nbsp;: moins bien). Les métriques diffèrent d’un programme à l’autre&nbsp;: ne comparer que des lignes de même cible, horizon et métrique.</p>
-<div id="8069a7b0" class="cell" data-execution_count="3">
+<div id="1adfba1e" class="cell" data-execution_count="3">
 <div class="cell-output cell-output-display" data-execution_count="3">
 <div id="v3-lab-filtres" class="v3-controles"></div><div id="v3-lab-compte" class="compte"></div><div id="v3-lab-table" class="table-large"></div><div id="v3-lab-pages" class="v3-pagination"></div>
 </div>
@@ -336,7 +339,7 @@ ul.task-list li input[type="checkbox"] {
 <p>Les métriques ne sont comparées qu’à cible, horizon, période et benchmark identiques.</p>
 <section id="cmp-rendement" class="level3">
 <h3 class="anchored" data-anchor-id="cmp-rendement">Prévision des rendements</h3>
-<div id="1223274a" class="cell" data-execution_count="4">
+<div id="301ce917" class="cell" data-execution_count="4">
 <div class="cell-output cell-output-display" data-execution_count="4">
 <div id="v3-lab-heat-rendement" class="table-large"></div>
 </div>
@@ -347,7 +350,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="cmp-direction" class="level3">
 <h3 class="anchored" data-anchor-id="cmp-direction">Prévision de la direction</h3>
-<div id="63967f76" class="cell" data-execution_count="5">
+<div id="664a2809" class="cell" data-execution_count="5">
 <div class="cell-output cell-output-display" data-execution_count="5">
 <div class="table-large">
 <table class="res caption-top table table-sm table-striped small">
@@ -435,7 +438,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="cmp-volatilite" class="level3">
 <h3 class="anchored" data-anchor-id="cmp-volatilite">Prévision de la volatilité</h3>
-<div id="04c1bc83" class="cell" data-execution_count="6">
+<div id="a8bdfb68" class="cell" data-execution_count="6">
 <div class="cell-output cell-output-display" data-execution_count="6">
 <div id="v3-lab-heat-volatilite" class="table-large"></div>
 </div>
@@ -446,7 +449,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="cmp-distribution" class="level3">
 <h3 class="anchored" data-anchor-id="cmp-distribution">Prévision des distributions</h3>
-<div id="371db5f9" class="cell" data-execution_count="7">
+<div id="d925153e" class="cell" data-execution_count="7">
 <div class="cell-output cell-output-display" data-execution_count="7">
 <div class="table-large">
 <table class="res caption-top table table-sm table-striped small">
@@ -504,7 +507,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="cmp-extremes" class="level3">
 <h3 class="anchored" data-anchor-id="cmp-extremes">Prévision des événements extrêmes</h3>
-<div id="9df33eab" class="cell" data-execution_count="8">
+<div id="1953f9a6" class="cell" data-execution_count="8">
 <div class="cell-output cell-output-display" data-execution_count="8">
 <div class="table-large">
 <table class="res caption-top table table-sm table-striped small">
@@ -562,7 +565,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="conclusions" class="level2">
 <h2 class="anchored" data-anchor-id="conclusions">Conclusions scientifiques</h2>
 <p>Pourquoi les recherches sur la direction du prix n’ont-elles pas abouti&nbsp;? Les raisons ne sont pas toutes de même nature&nbsp;:</p>
-<div id="8561e9f2" class="cell" data-execution_count="9">
+<div id="da984192" class="cell" data-execution_count="9">
 <div class="cell-output cell-output-display" data-execution_count="9">
 <div class="table-large">
 <table class="res caption-top table table-sm table-striped small">
@@ -610,7 +613,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <p>Les résultats négatifs les plus solides sont ceux qui tiennent avec beaucoup de données et des benchmarks simples&nbsp;: à 1 et 5 séances, plusieurs milliers de prévisions et 18 modèles, dont des réseaux de neurones, ne battent pas «&nbsp;le prix ne bouge pas&nbsp;». À ces horizons, l’absence d’effet exploitable est bien établie. À 60 et 120 séances, en revanche, il y a trop peu de périodes indépendantes pour exclure un effet modeste.</p>
-<div id="02ae351b" class="cell" data-execution_count="10">
+<div id="da4a8f9c" class="cell" data-execution_count="10">
 <div class="cell-output cell-output-display" data-execution_count="10">
 <script src="v3/donnees/donnees_labo.js"></script><script src="v3/labo_libelles.js"></script><script src="v3/labo.js"></script><script src="v3/v3.js"></script>
 </div>

@@ -29,9 +29,15 @@ W.labo_chiffres()
 
 ## The five programmes {#programmes}
 
-### Main project — econometrics and price drivers {#prog-projet-principal}
+### Main project — from machine learning to econometrics {#prog-projet-principal}
 
-LASSO on 287 variables (prices, markets, FX, weather, geopolitics, fundamentals), then OLS on the selected variables; machine learning (gradient boosting, ridge, forests); autoregressive, GARCH, HAR, Markov-regime and hybrid models; ICCO fundamentals at 3-12 months; 116 trend strategies with costs. Yearly chronological validation, final exam 2022-2026.
+**First version (November 2026): machine learning.** Starting question: which of eight factor families (climate, geopolitics, biodiversity, production costs, production and supply, markets and finance, investors and biases, demand and substitutes) helps most to forecast cocoa out of sample? Main model: gradient boosting; control model: random forest; family contributions measured with SHAP. Nine targets: price direction at 1, 5, 20, 60 and 120 sessions, volatility at 5, 20, 60 and 120 sessions. Then a forecasting lab: 16 configurations (gradient boosting over several windows, by regime, as quantiles or on the price directly; ridge, elastic net, random forest, autoregressive) at 5 horizons.
+
+Result: over 2010-2026, gradient boosting beats the best model without factors on none of the nine targets, so no ranking of families was presented. Only the random forest does better on 5-session volatility, but it is the control model and the protocol ruled out picking the best model after the fact: the result remained exploratory. None of the 16 configurations beats the random walk; gradient boosting intervals were far too narrow, and forecasting the price directly failed during the 2024 crisis, since trees cannot forecast beyond values already seen. These findings led to the redesign of 17 December.
+
+**Current version (December 2026): econometrics.** LASSO on 287 variables (prices, markets, FX, weather, geopolitics, fundamentals), then OLS on the selected variables; autoregressive, GARCH, HAR, Markov-regime and hybrid models; ICCO fundamentals at 3-12 months; 116 trend strategies with costs. Yearly chronological validation, final exam 2022-2026.
+
+The 80 tests of the first version's forecasting lab are in the inventory below; the family study, whose comparisons have no decision file in the same format, is not counted there.
 
 **Retained:** none today. The link between prices and ICCO revisions (V2, corrected p 0.019 over 2 tests) was re-examined in the Risk Engine with 14 tests: corrected p 0.055. The most recent conclusion prevails.
 

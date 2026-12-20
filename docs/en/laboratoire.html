@@ -218,7 +218,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <section id="chiffres" class="level2">
 <h2 class="anchored" data-anchor-id="chiffres">Key figures</h2>
-<div id="5513f5f9" class="cell" data-execution_count="2">
+<div id="bbde78d6" class="cell" data-execution_count="2">
 <div class="cell-output cell-output-display" data-execution_count="2">
 <div class="v3-tuiles">
 <div class="v3-tuile"><div class="t">Research programmes</div><div class="v">5</div><div class="s">main project and four labs</div></div>
@@ -294,8 +294,11 @@ ul.task-list li input[type="checkbox"] {
 <section id="programmes" class="level2">
 <h2 class="anchored" data-anchor-id="programmes">The five programmes</h2>
 <section id="prog-projet-principal" class="level3">
-<h3 class="anchored" data-anchor-id="prog-projet-principal">Main project — econometrics and price drivers</h3>
-<p>LASSO on 287 variables (prices, markets, FX, weather, geopolitics, fundamentals), then OLS on the selected variables; machine learning (gradient boosting, ridge, forests); autoregressive, GARCH, HAR, Markov-regime and hybrid models; ICCO fundamentals at 3-12 months; 116 trend strategies with costs. Yearly chronological validation, final exam 2022-2026.</p>
+<h3 class="anchored" data-anchor-id="prog-projet-principal">Main project — from machine learning to econometrics</h3>
+<p><strong>First version (November 2026): machine learning.</strong> Starting question: which of eight factor families (climate, geopolitics, biodiversity, production costs, production and supply, markets and finance, investors and biases, demand and substitutes) helps most to forecast cocoa out of sample? Main model: gradient boosting; control model: random forest; family contributions measured with SHAP. Nine targets: price direction at 1, 5, 20, 60 and 120 sessions, volatility at 5, 20, 60 and 120 sessions. Then a forecasting lab: 16 configurations (gradient boosting over several windows, by regime, as quantiles or on the price directly; ridge, elastic net, random forest, autoregressive) at 5 horizons.</p>
+<p>Result: over 2010-2026, gradient boosting beats the best model without factors on none of the nine targets, so no ranking of families was presented. Only the random forest does better on 5-session volatility, but it is the control model and the protocol ruled out picking the best model after the fact: the result remained exploratory. None of the 16 configurations beats the random walk; gradient boosting intervals were far too narrow, and forecasting the price directly failed during the 2024 crisis, since trees cannot forecast beyond values already seen. These findings led to the redesign of 17 December.</p>
+<p><strong>Current version (December 2026): econometrics.</strong> LASSO on 287 variables (prices, markets, FX, weather, geopolitics, fundamentals), then OLS on the selected variables; autoregressive, GARCH, HAR, Markov-regime and hybrid models; ICCO fundamentals at 3-12 months; 116 trend strategies with costs. Yearly chronological validation, final exam 2022-2026.</p>
+<p>The 80 tests of the first version’s forecasting lab are in the inventory below; the family study, whose comparisons have no decision file in the same format, is not counted there.</p>
 <p><strong>Retained:</strong> none today. The link between prices and ICCO revisions (V2, corrected p 0.019 over 2 tests) was re-examined in the Risk Engine with 14 tests: corrected p 0.055. The most recent conclusion prevails.</p>
 </section>
 <section id="prog-cacao-lab" class="level3">
@@ -322,7 +325,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="explorer" class="level2">
 <h2 class="anchored" data-anchor-id="explorer">Explore all experiments</h2>
 <p>Each row is a decision test as it appears in the result files. “Gain”: relative improvement of the metric against the benchmark (negative: worse). Metrics differ between programmes: only compare rows with the same target, horizon and metric.</p>
-<div id="13c79f7a" class="cell" data-execution_count="3">
+<div id="08cabe6b" class="cell" data-execution_count="3">
 <div class="cell-output cell-output-display" data-execution_count="3">
 <div id="v3-lab-filtres" class="v3-controles"></div><div id="v3-lab-compte" class="compte"></div><div id="v3-lab-table" class="table-large"></div><div id="v3-lab-pages" class="v3-pagination"></div>
 </div>
@@ -336,7 +339,7 @@ ul.task-list li input[type="checkbox"] {
 <p>Metrics are only compared for the same target, horizon, period and benchmark.</p>
 <section id="cmp-rendement" class="level3">
 <h3 class="anchored" data-anchor-id="cmp-rendement">Return forecasting</h3>
-<div id="ef27156b" class="cell" data-execution_count="4">
+<div id="3c406118" class="cell" data-execution_count="4">
 <div class="cell-output cell-output-display" data-execution_count="4">
 <div id="v3-lab-heat-rendement" class="table-large"></div>
 </div>
@@ -347,7 +350,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="cmp-direction" class="level3">
 <h3 class="anchored" data-anchor-id="cmp-direction">Direction forecasting</h3>
-<div id="7b11466a" class="cell" data-execution_count="5">
+<div id="2f56b786" class="cell" data-execution_count="5">
 <div class="cell-output cell-output-display" data-execution_count="5">
 <div class="table-large">
 <table class="res caption-top table table-sm table-striped small">
@@ -435,7 +438,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="cmp-volatilite" class="level3">
 <h3 class="anchored" data-anchor-id="cmp-volatilite">Volatility forecasting</h3>
-<div id="784ef597" class="cell" data-execution_count="6">
+<div id="42496814" class="cell" data-execution_count="6">
 <div class="cell-output cell-output-display" data-execution_count="6">
 <div id="v3-lab-heat-volatilite" class="table-large"></div>
 </div>
@@ -446,7 +449,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="cmp-distribution" class="level3">
 <h3 class="anchored" data-anchor-id="cmp-distribution">Distribution forecasting</h3>
-<div id="c6be8e86" class="cell" data-execution_count="7">
+<div id="d9c56b23" class="cell" data-execution_count="7">
 <div class="cell-output cell-output-display" data-execution_count="7">
 <div class="table-large">
 <table class="res caption-top table table-sm table-striped small">
@@ -504,7 +507,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="cmp-extremes" class="level3">
 <h3 class="anchored" data-anchor-id="cmp-extremes">Extreme-event forecasting</h3>
-<div id="15191147" class="cell" data-execution_count="8">
+<div id="72ca2c02" class="cell" data-execution_count="8">
 <div class="cell-output cell-output-display" data-execution_count="8">
 <div class="table-large">
 <table class="res caption-top table table-sm table-striped small">
@@ -562,7 +565,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="conclusions" class="level2">
 <h2 class="anchored" data-anchor-id="conclusions">Scientific conclusions</h2>
 <p>Why did the research on price direction not succeed? The reasons are not all of the same kind:</p>
-<div id="764c0bbe" class="cell" data-execution_count="9">
+<div id="a3728b7d" class="cell" data-execution_count="9">
 <div class="cell-output cell-output-display" data-execution_count="9">
 <div class="table-large">
 <table class="res caption-top table table-sm table-striped small">
@@ -610,7 +613,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <p>The strongest negative results are those that hold with plenty of data and simple benchmarks: at 1 and 5 sessions, several thousand forecasts and 18 models, including neural networks, do not beat “the price does not move”. At these horizons the absence of an exploitable effect is well established. At 60 and 120 sessions, by contrast, there are too few independent periods to rule out a modest effect.</p>
-<div id="886d48a4" class="cell" data-execution_count="10">
+<div id="e5cbfa73" class="cell" data-execution_count="10">
 <div class="cell-output cell-output-display" data-execution_count="10">
 <script src="../v3/donnees/donnees_labo.js"></script><script src="../v3/labo_libelles.js"></script><script src="../v3/labo.js"></script><script src="../v3/v3.js"></script>
 </div>
