@@ -474,12 +474,12 @@ def antic_icco_resume():
     he = I["hors_echantillon"]
     obs = np.array([r["obs"] for r in he]); pre = np.array([r["prevision"] for r in he])
     rm = lambda x: float(np.sqrt(np.mean((obs - x) ** 2)))  # noqa: E731
-    lignes = [[T("Production", "Production"), "−", nf(dec["P8"]["reference"], 2), pv(dec["P8"]["p"]), pv(hol["P8"])],
-              [T("Broyages", "Grindings"), "+", nf(dec["P9"]["reference"], 2), pv(dec["P9"]["p"]), pv(hol["P9"])],
-              [T("Stocks", "Stocks"), "−", nf(dec["P10"]["reference"], 2), pv(dec["P10"]["p"]), pv(hol["P10"])],
-              [T("Solde (excédent ou déficit)", "Balance (surplus or deficit)"), "−", nf(dec["P11"]["reference"], 3), pv(dec["P11"]["p"]), pv(hol["P11"])]]
+    lignes = [[T("Production", "Production"), "−", nf(dec["P8"]["modele"], 2), pv(dec["P8"]["p"]), pv(hol["P8"])],
+              [T("Broyages", "Grindings"), "+", nf(dec["P9"]["modele"], 2), pv(dec["P9"]["p"]), pv(hol["P9"])],
+              [T("Stocks", "Stocks"), "−", nf(dec["P10"]["modele"], 2), pv(dec["P10"]["p"]), pv(hol["P10"])],
+              [T("Solde (excédent ou déficit)", "Balance (surplus or deficit)"), "−", nf(dec["P11"]["modele"], 3), pv(dec["P11"]["p"]), pv(hol["P11"])]]
     return H('<div class="v3-tuiles">',
-             tuile(T("Corrélation de rang (solde)", "Rank correlation (balance)"), nf(dec["P11"]["reference"], 3), T("série négociable de New York", "New York tradable series"), True),
+             tuile(T("Corrélation de rang (solde)", "Rank correlation (balance)"), nf(dec["P11"]["modele"], 3), T("série négociable de New York", "New York tradable series"), True),
              tuile(T("Révisions", "Revisions"), str(dec["P11"]["n"]), "2007-2026"),
              tuile(T("p corrigée (Holm, 14 tests)", "Corrected p (Holm, 14 tests)"), pv(hol["P11"]), T("seuil : 0,05", "threshold: 0.05")),
              tuile(T("Gain de prévision hors échantillon", "Out-of-sample forecasting gain"), T("aucun", "none"), T(f"erreur {nf(rm(pre), 2)} contre {nf(rm(0 * obs), 2)} pour « révision nulle »", f"error {nf(rm(pre), 2)} vs {nf(rm(0 * obs), 2)} for \"zero revision\"")),
@@ -514,8 +514,8 @@ def antic_icco_graphique():
     return H('<p class="titre-fig">' + T("Rendement de CC=F entre deux éditions et révision suivante", "CC=F return between two editions and next revision") + "</p>",
              f'<div class="v3-controles"><label for="v3-icco-choix">{T("Révision", "Revision")}</label><select id="v3-icco-choix">{opts}</select></div>',
              '<div class="v3-graph" id="v3-icco-nuage" style="max-width:620px"></div>',
-             source(T(f"Révision en points de pourcentage des broyages de la campagne. Le graphique utilise les prix publics CC=F ; sur ces prix, la corrélation du solde est plus faible (ρ = {nf(I['rho_cc_f'], 2)}, n = {I['n_cc_f']}) que sur la série négociable ({nf(dec['P11']['reference'], 2)}), en partie à cause des sauts lors des changements d'échéance. Sources : bulletins trimestriels de l'ICCO, Yahoo Finance.",
-                      f"Revision in percentage points of the season's grindings. The chart uses public CC=F prices; on these prices the balance correlation is weaker (ρ = {nf(I['rho_cc_f'], 2)}, n = {I['n_cc_f']}) than on the tradable series ({nf(dec['P11']['reference'], 2)}), partly because of jumps at contract rolls. Sources: ICCO quarterly bulletins, Yahoo Finance.")))
+             source(T(f"Révision en points de pourcentage des broyages de la campagne. Le graphique utilise les prix publics CC=F ; sur ces prix, la corrélation du solde est plus faible (ρ = {nf(I['rho_cc_f'], 2)}, n = {I['n_cc_f']}) que sur la série négociable ({nf(dec["P11"]["modele"], 2)}), en partie à cause des sauts lors des changements d'échéance. Sources : bulletins trimestriels de l'ICCO, Yahoo Finance.",
+                      f"Revision in percentage points of the season's grindings. The chart uses public CC=F prices; on these prices the balance correlation is weaker (ρ = {nf(I['rho_cc_f'], 2)}, n = {I['n_cc_f']}) than on the tradable series ({nf(dec["P11"]["modele"], 2)}), partly because of jumps at contract rolls. Sources: ICCO quarterly bulletins, Yahoo Finance.")))
 
 
 def _eca():
@@ -654,8 +654,8 @@ def fond_climat():
 
 def evaluation_maj():
     n = D()["chiffres"]["tests"]
-    return maj(f"Ce bilan couvre les 90 tests de la V2 du projet principal. Quatre laboratoires ont depuis porté le total à {n} tests de décision, avec les mêmes conclusions sur la direction du prix. La volatilité de la séance suivante est désormais prévue mieux que par le HAR de référence grâce aux plus hauts et plus bas (Cacao Lab). Voir le <a href=\"laboratoire.html\">laboratoire de recherche</a>.",
-               f"This summary covers the 90 tests of the main project's V2. Four labs have since raised the total to {n} decision tests, with the same conclusions on price direction. Next-session volatility is now forecast better than by the reference HAR thanks to highs and lows (Cacao Lab). See the <a href=\"laboratoire.html\">research lab</a>.")
+    return maj(f"Ce bilan couvre les 90 comparaisons de modèles de prévision de l’étude V2 (une comparaison = un modèle, une cible, un horizon) ; les 6 autres tests de la V2 (réactions aux publications et révisions de l’ICCO) sont sur les pages Fondamentaux et Anticipations. Elles font partie des {n} tests de décision du projet, qui comptent aussi la première version, les stratégies et les quatre laboratoires, avec les mêmes conclusions sur la direction du prix. La volatilité de la séance suivante est désormais prévue mieux que par le HAR de référence grâce aux plus hauts et plus bas (Cacao Lab). Voir le <a href=\"laboratoire.html\">laboratoire de recherche</a>.",
+               f"This summary covers the 90 forecasting-model comparisons of the V2 study (one comparison = one model, one target, one horizon); the V2's 6 other tests (reactions to ICCO releases and revisions) are on the Fundamentals and Market expectations pages. They are part of the project's {n} decision tests, which also include the first version, the strategies and the four labs, with the same conclusions on price direction. Next-session volatility is now forecast better than by the reference HAR thanks to highs and lows (Cacao Lab). See the <a href=\"laboratoire.html\">research lab</a>.")
 
 
 def methode_v3():
@@ -670,3 +670,4 @@ def methode_v3():
 # Page Laboratoire : contenus pedagogiques (voir _labo3.py).
 from _labo3 import *  # noqa: E402,F401,F403
 from _accueil3 import *  # noqa: E402,F401,F403
+from _parcours3 import *  # noqa: E402,F401,F403

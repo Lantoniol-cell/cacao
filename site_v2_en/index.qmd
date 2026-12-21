@@ -36,7 +36,7 @@ W.acc_ambitions()
 ```
 
 ```{python}
-W.acc_parcours()
+W.parcours_lecture()
 ```
 
 ## The market today {#tableau-de-bord}
@@ -61,6 +61,12 @@ W.acc_contexte()
 
 ```{python}
 W.acc_programmes()
+```
+
+### The approach in twelve steps {#demarche}
+
+```{python}
+W.demarche_schema()
 ```
 
 ### Key figures and their definition {#chiffres}

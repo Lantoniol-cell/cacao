@@ -12,6 +12,11 @@ import _lib2 as V
 L.langue('en')
 F = L.faits()
 G = V.faits()
+import _lib3 as W
+```
+
+```{python}
+W.fil('historique')
 ```
 
 This page describes the past. It contains no forecast.
@@ -51,7 +56,7 @@ V.tab_evenements()
 ```
 
 ::: {.legende}
-Adjusted p: Holm’s method, because 13 tests run together easily produce a false positive.
+Adjusted p: Holm’s method, because 13 tests run together easily produce a false positive. These 13 reaction tests, like the break test, are descriptive: they are not among the project’s 499 decision tests (detailed count in the research lab).
 :::
 
 **No reaction is significant after correction.** The strongest follows 30 September 2024, with a fall. This does not mean these decisions changed nothing: they may have been anticipated, or have acted slowly.
@@ -59,3 +64,7 @@ Adjusted p: Holm’s method, because 13 tests run together easily produce a fals
 ## Which factors go along with the price?
 
 Three pages cover the baseline method: [LASSO variable selection](selection.qmd), [linear regression](regression.qmd) and [economic interpretation](interpretation.qmd).
+
+```{python}
+W.suite('historique')
+```

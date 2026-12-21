@@ -15,6 +15,10 @@ G = V.faits()
 import _lib3 as W
 ```
 
+```{python}
+W.fil('regression')
+```
+
 ::: {.v3-bandeau .maj}
 [Actualisation V3, décembre 2026]{.etiquette}
 
@@ -108,3 +112,7 @@ L.tab_diagnostics()
 ::: {.legende}
 Les cibles se chevauchent d’un jour à l’autre, d’où un Durbin-Watson proche de zéro. Les erreurs de Newey-West en tiennent compte ; les degrés de liberté sont comptés en fenêtres indépendantes. Le R² ajusté, lui, compte toutes les séances : il reste donc optimiste. Un modèle sans variable retenue n’apparaît pas.
 :::
+
+```{python}
+W.suite('regression')
+```

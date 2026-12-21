@@ -18,6 +18,10 @@ G = V.faits()
 import _lib3 as W
 ```
 
+```{python}
+W.fil('interpretation')
+```
+
 ::: {.v3-bandeau .maj}
 [Actualisation V3, décembre 2026]{.etiquette}
 
@@ -47,7 +51,7 @@ L.tab_verdict()
 ```
 
 ::: {.legende}
-Taux : part des variables de la famille retenues, sur l’ensemble des années et des horizons. Bruit : même calcul avec une cible décalée. Seules les variables disponibles au moins 8 années sont comptées comme meilleures variables.
+Variables testées : variables entrées dans le LASSO au moins une année, soit 273 des 287 candidates ; les 14 autres ont été écartées chaque année par le prétraitement (corrélation supérieure à 0,95 ou données insuffisantes), d’où 125 variables climatiques ici contre 132 candidates sur la page Données. Taux : part des variables de la famille retenues, sur l’ensemble des années et des horizons. Bruit : même calcul avec une cible décalée. Seules les variables disponibles au moins 8 années sont comptées comme meilleures variables.
 :::
 
 - **Marchés et finance** est la seule famille au-dessus du bruit, de peu, et surtout grâce au passé du cacao lui-même.
@@ -87,3 +91,7 @@ Quand les fonds augmentent leur position nette d’un écart-type, le cacao gagn
 | Taux courts, baisse après une forte hausse, action Lindt | Exploratoire |
 | Positions des fonds et prix bougent ensemble | Exploratoire, sans sens de causalité |
 | Effet de la météo, de la production ou de la géopolitique sur le prix | Non démontré, ni exclu |
+
+```{python}
+W.suite('interpretation')
+```

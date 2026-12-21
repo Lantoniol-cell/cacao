@@ -20,6 +20,10 @@ G = V.faits()
 import _lib3 as W
 ```
 
+```{python}
+W.fil('methode')
+```
+
 ## The principle: no information from the future
 
 A data point is only used after its publication date, actual or cautiously estimated. Models are re-estimated each year on the past alone, then judged on the following year. Automated tests replace future data with wrong values and check that the forecasts do not change.
@@ -87,9 +91,15 @@ The rules for each family were written and dated before its computations. Holm c
 - **Rainfall in 2026.** CHIRPS data show an unusual excess in April 2026, only partly confirmed by the other sources. They are kept as they are.
 - **Few long windows.** At 120 sessions, 2022–2026 only contains 9 independent periods.
 - **Linear models.** A threshold effect, such as an extreme drought, may escape them.
-- **Missing factors.** Certified stocks, swollen shoot disease, prices guaranteed to farmers and illegal gold mining are not measured here.
+- **Factors missing from the V2 study.** Swollen shoot disease, prices guaranteed to farmers and illegal gold mining are not measured. ICE certified stocks, absent from V2, were added later in the Cacao Fundamentals lab.
 - **Forecasting, not causality.** No predictive power does not prove no effect.
 - **This is not investment advice.**
+
+## Protocols, decisions and references {#documents}
+
+```{python}
+W.methode_documents()
+```
 
 ## Reproduce
 
@@ -101,4 +111,8 @@ Individual project for the machine learning in finance course (emlyon). The code
 
 ```{python}
 W.methode_v3()
+```
+
+```{python}
+W.suite('methode')
 ```

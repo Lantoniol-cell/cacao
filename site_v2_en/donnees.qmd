@@ -14,6 +14,11 @@ import _lib2 as V
 L.langue('en')
 F = L.faits()
 G = V.faits()
+import _lib3 as W
+```
+
+```{python}
+W.fil('donnees')
 ```
 
 The dataset follows the New York cocoa futures contract (CC=F), session by session, from 3 January 2005 to 3 November 2026. It has 328 columns, but **not all of them are explanatory variables**: 251 are, 19 are targets, 8 are controls and 50 are robustness series. The 251 series give 287 candidate variables, because prices are measured over several windows.
@@ -25,6 +30,12 @@ L.montrer(L.fig_prix())
 ::: {.legende}
 CC=F closing price (Yahoo Finance). Final period in beige.
 :::
+
+## The economic hypotheses {#hypotheses}
+
+```{python}
+W.familles_hypotheses()
+```
 
 ## The eight families
 
@@ -52,4 +63,8 @@ The audit checked dates, duplicates, missing values and target alignment. Five p
 
 ```{python}
 L.dictionnaire()
+```
+
+```{python}
+W.suite('donnees')
 ```

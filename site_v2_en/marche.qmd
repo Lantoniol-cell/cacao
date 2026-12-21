@@ -121,7 +121,7 @@ dict(color="light", value="Turbulent" if etat["regime_agite"] else "Calm")
 ## Row {height=120px}
 
 ```{python}
-Markdown(f"Session of **{date_cours}**: open {nombre(r['ouverture'])}, high {nombre(r['haut'])}, low {nombre(r['bas'])}, "
+Markdown(f"Session of **{date_cours}**: open {nombre(r['ouverture']) if r['ouverture'] else 'not provided by the source'}, high {nombre(r['haut'])}, low {nombre(r['bas'])}, "
          f"close {nombre(r['dernier'])} $/t, volume {nombre(r['volume'])} contracts. Over one year, the price ranged from {nombre(r['bas_52s'])} "
          f"to {nombre(r['haut_52s'])} $/t ({pct(r['variation_1an_pct'], signe=True)}). "
          f"**Expected turbulence** is annualised volatility: {pct(har['20']['prevision'] * 100)} means that the price moves "
@@ -251,5 +251,7 @@ Markdown(
     f"of the last 5, 20 and 60 sessions, re-estimated every evening on the whole history. In this project, a selection among 287 variables "
     f"(weather, production, geopolitics, investors) did not do better ([Regression](regression.qmd) page). "
     f"For comparison, the turbulence actually observed over the last 5 sessions is {pct(har['5']['vol_recente'] * 100)}, "
-    f"and {pct(har['20']['vol_recente'] * 100)} over the last 20. Indicators computed at the session of {date_ind}.")
+    f"and {pct(har['20']['vol_recente'] * 100)} over the last 20. Indicators computed at the session of {date_ind}. "
+    f"The [Forecasts & Risk](previsions.qmd) page uses another version of the HAR (log of volatility, contract-roll jumps excluded): "
+    f"it gives {pct(W.P()['horizons']['20']['vol_annualisee'] * 100)} at 20 sessions; the gap comes from these computation choices.")
 ```

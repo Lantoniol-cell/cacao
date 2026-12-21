@@ -43,7 +43,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-a00e61628dd37d3f3abc8d141efcc722.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-c8b2a2b323c7975254803c38e4ace771.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -211,16 +211,21 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<div id="a268a2cc" class="cell" data-execution_count="2">
+<div class="cell-output cell-output-display" data-execution_count="2">
+<div class="v3-fil"><p class="t">Approach, step 9 of 12: Explore other methods</p><nav class="pts" aria-label="Steps of the approach"><a class="" href="./fondamentaux.html" title="1. Understand the market">1</a><a class="" href="./historique.html" title="2. Identify the drivers">2</a><a class="" href="./donnees.html#hypotheses" title="3. State hypotheses">3</a><a class="" href="./donnees.html" title="4. Collect the data">4</a><a class="" href="./selection.html" title="5. Select the variables">5</a><a class="" href="./regression.html" title="6. Estimate the models">6</a><a class="" href="./interpretation.html" title="7. Interpret">7</a><a class="" href="./evaluation.html" title="8. Test forecasting">8</a><a class="on" href="./laboratoire.html#chronologie" title="9. Explore other methods">9</a><a class="" href="./laboratoire.html#conclusions" title="10. Learn from failures">10</a><a class="" href="./previsions.html" title="11. Forecast in probabilities">11</a><a class="" href="./suivi.html" title="12. Validate in real time">12</a></nav><details class="v3-methode v3-fiche"><summary>Reading sheet for this page</summary><dl><dt>Question</dt><dd>Does the price lead official statistics and the other major market, London?</dd><dt>Economic relevance</dt><dd>If the market is efficient, information on supply can enter the price before its official publication: this is what is tested.</dd><dt>Data</dt><dd>47 ICCO revisions, European grindings (ECA), London prices and tradable series (Bloomberg, aggregates only).</dd><dt>Method</dt><dd>Rank correlations, tests corrected for 14 tests, refutation controls set before computation.</dd><dt>Results</dt><dd>The price moves before supply revisions (ρ = −0.39 for the balance) but corrected p 0.055; grindings p = 0.07; London-New York spread not robust.</dd><dt>Interpretation</dt><dd>Consistent with a market learning about supply through other channels; it is the price that “forecasts” the statistic, not the reverse.</dd><dt>Limits</dt><dd>Revised figures, estimated publication dates, contract-roll effects.</dd><dt>Place in the project</dt><dd>Before: <a href="./regimes.html">Regimes</a> · Next: <a href="./laboratoire.html">Research Lab</a></dd></dl></details></div>
+</div>
+</div>
 <div class="reponse">
 <p>The price often seems to be “ahead” of official statistics. But none of these relations made it possible to forecast returns reliably once the checks were applied.</p>
 </div>
 <section id="icco" class="level2">
 <h2 class="anchored" data-anchor-id="icco">Prices and ICCO revisions</h2>
 <p>The ICCO revises its estimate of the current season every quarter. The question: did the price move in the direction of the revision before it was published? We measure the return between two editions and the revision announced by the second.</p>
-<div id="b792ef4f" class="cell" data-execution_count="2">
-<div class="cell-output cell-output-display" data-execution_count="2">
+<div id="94c4e18f" class="cell" data-execution_count="3">
+<div class="cell-output cell-output-display" data-execution_count="3">
 <div class="v3-tuiles">
-<div class="v3-tuile forte"><div class="t">Rank correlation (balance)</div><div class="v">0.000</div><div class="s">New York tradable series</div></div>
+<div class="v3-tuile forte"><div class="t">Rank correlation (balance)</div><div class="v">-0.386</div><div class="s">New York tradable series</div></div>
 <div class="v3-tuile"><div class="t">Revisions</div><div class="v">47</div><div class="s">2007-2026</div></div>
 <div class="v3-tuile"><div class="t">Corrected p (Holm, 14 tests)</div><div class="v">0.055</div><div class="s">threshold: 0.05</div></div>
 <div class="v3-tuile"><div class="t">Out-of-sample forecasting gain</div><div class="v">none</div><div class="s">error 1.24 vs 1.18 for "zero revision"</div></div>
@@ -241,28 +246,28 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td>Production</td>
 <td>−</td>
-<td class="n">0.00</td>
+<td class="n">-0.28</td>
 <td class="n">0.028</td>
 <td class="n">0.252</td>
 </tr>
 <tr class="even">
 <td>Grindings</td>
 <td>+</td>
-<td class="n">0.00</td>
+<td class="n">0.03</td>
 <td class="n">0.414</td>
 <td class="n">1.000</td>
 </tr>
 <tr class="odd">
 <td>Stocks</td>
 <td>−</td>
-<td class="n">0.00</td>
+<td class="n">-0.34</td>
 <td class="n">0.011</td>
 <td class="n">0.114</td>
 </tr>
 <tr class="even">
 <td>Balance (surplus or deficit)</td>
 <td>−</td>
-<td class="n">0.000</td>
+<td class="n">-0.386</td>
 <td class="n">0.004</td>
 <td class="n">0.055</td>
 </tr>
@@ -271,8 +276,8 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 </div>
-<div id="82c82c0c" class="cell" data-execution_count="3">
-<div class="cell-output cell-output-display" data-execution_count="3">
+<div id="7765837f" class="cell" data-execution_count="4">
+<div class="cell-output cell-output-display" data-execution_count="4">
 <ul><li>The sign is stable: removing one year at a time, ρ stays between -0.45 and -0.33. It is -0.33 over 2007-2016 and -0.46 over 2017-2026; without 2023-2026, -0.27.</li>
 <li>The information is in the return over the whole period between two editions, not over the last 20 sessions (ρ = -0.01): the price follows the information as it arrives; it does not anticipate the release date.</li>
 <li>Out of sample, a regression on the return forecasts the next revision less well than "zero revision" (error 1.24 vs 1.18, and 1.23 for the past mean); the sign is right in only 59% of cases.</li></ul>
@@ -282,24 +287,24 @@ ul.task-list li input[type="checkbox"] {
 <p><span class="etiquette">What the result says</span></p>
 <p>It is consistent with a market that learns about supply before the ICCO does, through other channels (port arrivals, field reports). It demonstrates neither a causal link nor an ability to forecast the price: it is the price that “forecasts” the revision, not the other way round, and even that no longer survives the multiple-testing correction in the latest re-examination. The main project (V2) had retained it with a correction over 2 tests (p = 0.019); the re-examination over 14 tests prevails.</p>
 </div>
-<div id="3fdf4ec7" class="cell" data-execution_count="4">
-<div class="cell-output cell-output-display no-overflow-x" data-execution_count="4">
+<div id="d161753f" class="cell" data-execution_count="5">
+<div class="cell-output cell-output-display no-overflow-x" data-execution_count="5">
 <p class="titre-fig">CC=F return between two editions and next revision</p>
 <div class="v3-controles"><label for="v3-icco-choix">Revision</label><select id="v3-icco-choix"><option value="rev_solde">balance</option><option value="rev_production">production</option><option value="rev_stocks">stocks</option><option value="rev_broyages">grindings</option></select></div>
 <div class="v3-graph" id="v3-icco-nuage" style="max-width:620px"></div>
-<p class="v3-source">Revision in percentage points of the season's grindings. The chart uses public CC=F prices; on these prices the balance correlation is weaker (ρ = -0.25, n = 47) than on the tradable series (0.00), partly because of jumps at contract rolls. Sources: ICCO quarterly bulletins, Yahoo Finance.</p>
+<p class="v3-source">Revision in percentage points of the season's grindings. The chart uses public CC=F prices; on these prices the balance correlation is weaker (ρ = -0.25, n = 47) than on the tradable series (-0.39), partly because of jumps at contract rolls. Sources: ICCO quarterly bulletins, Yahoo Finance.</p>
 </div>
 </div>
 </section>
 <section id="broyages" class="level2">
 <h2 class="anchored" data-anchor-id="broyages">European grindings</h2>
-<div id="4b6c088f" class="cell" data-execution_count="5">
-<div class="cell-output cell-output-display" data-execution_count="5">
+<div id="deb81de3" class="cell" data-execution_count="6">
+<div class="cell-output cell-output-display" data-execution_count="6">
 <p>The European Cocoa Association (ECA) publishes its members' grindings every quarter. A first exploratory computation in the advanced lab linked the grinding "surprise" to the return over the next 20 sessions (ρ = +0.33, on CC=F). The test then pre-specified in the Risk Engine, on the tradable series, gives ρ = 0.25 (p = 0.070): not retained.</p>
 </div>
 </div>
-<div id="b777ac06" class="cell" data-execution_count="6">
-<div class="cell-output cell-output-display" data-execution_count="6">
+<div id="60fe6784" class="cell" data-execution_count="7">
+<div class="cell-output cell-output-display" data-execution_count="7">
 <p class="titre-fig">Rank correlation ECA surprise → 20-session return, by definition</p>
 <div class="v3-graph" data-v3-barres="{&quot;items&quot;: [{&quot;n&quot;: &quot;reference (protocol)&quot;, &quot;v&quot;: 0.246526, &quot;c&quot;: &quot;#9a5528&quot;}, {&quot;n&quot;: &quot;2016-2020&quot;, &quot;v&quot;: 0.393407, &quot;c&quot;: &quot;#c69a78&quot;}, {&quot;n&quot;: &quot;2021-2026&quot;, &quot;v&quot;: 0.173043, &quot;c&quot;: &quot;#c69a78&quot;}, {&quot;n&quot;: &quot;without 2024-2025&quot;, &quot;v&quot;: 0.406452, &quot;c&quot;: &quot;#c69a78&quot;}, {&quot;n&quot;: &quot;without the 3 largest surprises&quot;, &quot;v&quot;: 0.362745, &quot;c&quot;: &quot;#c69a78&quot;}, {&quot;n&quot;: &quot;one quarter removed: minimum&quot;, &quot;v&quot;: 0.206259, &quot;c&quot;: &quot;#c69a78&quot;}, {&quot;n&quot;: &quot;one quarter removed: maximum&quot;, &quot;v&quot;: 0.345661, &quot;c&quot;: &quot;#c69a78&quot;}, {&quot;n&quot;: &quot;other definition: raw annual change&quot;, &quot;v&quot;: -0.043221, &quot;c&quot;: &quot;#c69a78&quot;}, {&quot;n&quot;: &quot;other definition: gap to 4-quarter mean&quot;, &quot;v&quot;: 0.043978, &quot;c&quot;: &quot;#c69a78&quot;}, {&quot;n&quot;: &quot;placebo: return over the 5 sessions before&quot;, &quot;v&quot;: 0.167961, &quot;c&quot;: &quot;#c69a78&quot;}, {&quot;n&quot;: &quot;more realistic release date (+15 days)&quot;, &quot;v&quot;: 0.065981, &quot;c&quot;: &quot;#c69a78&quot;}, {&quot;n&quot;: &quot;Pearson correlation&quot;, &quot;v&quot;: 0.09282, &quot;c&quot;: &quot;#c69a78&quot;}], &quot;marge&quot;: 330, &quot;min&quot;: -0.1, &quot;max&quot;: 0.45, &quot;titre&quot;: &quot;ECA&quot;, &quot;f&quot;: &quot;nb&quot;}"></div>
 <ul><li>The link disappears with another definition of the surprise (-0.04 and 0.04) and with a Pearson correlation (0.09).</li>
@@ -313,8 +318,8 @@ ul.task-list li input[type="checkbox"] {
 <section id="londres" class="level2">
 <h2 class="anchored" data-anchor-id="londres">London and New York</h2>
 <p>Cocoa trades in London (in pounds, mostly African cocoa) and New York (in dollars). The two prices move together, with gaps due to exchange rates, bean origin and delivery rules.</p>
-<div id="8f3db8c3" class="cell" data-execution_count="7">
-<div class="cell-output cell-output-display" data-execution_count="7">
+<div id="b58d9e48" class="cell" data-execution_count="8">
+<div class="cell-output cell-output-display" data-execution_count="8">
 <ul><li>Transmission: same-day returns are correlated at 0.89. Day-to-day correlations are nil (0.014 from New York to London, 0.004 from London to New York): neither market leads the other in an exploitable way at one day.</li>
 <li>Long-run relation (cointegration, London converted to dollars): unstable across methods and periods. Adjustment happens on both sides, which makes it impossible to name a leading market.</li></ul>
 <div class="table-large">
@@ -495,9 +500,14 @@ ul.task-list li input[type="checkbox"] {
 <div class="v3-source">
 <p>Licensed Bloomberg data (London prices, tradable series, FX): only aggregated results are published, which is why there is no chart of London prices. Tracking this lead in real time would require another source of London prices.</p>
 </div>
-<div id="fc2538d4" class="cell" data-execution_count="8">
-<div class="cell-output cell-output-display" data-execution_count="8">
+<div id="d05bc6a6" class="cell" data-execution_count="9">
+<div class="cell-output cell-output-display" data-execution_count="9">
 <script src="../v3/donnees/donnees_risque.js"></script><script src="../v3/v3.js"></script>
+</div>
+</div>
+<div id="03dbaeb9" class="cell" data-execution_count="10">
+<div class="cell-output cell-output-display" data-execution_count="10">
+<div class="v3-acces v3-suite"><a href="./laboratoire.html"><b>Next step : Research Lab →</b><span>Do other models and data change the conclusion?</span></a></div>
 </div>
 </div>
 

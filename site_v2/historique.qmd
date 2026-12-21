@@ -12,6 +12,11 @@ import _lib2 as V
 L.langue('fr')
 F = L.faits()
 G = V.faits()
+import _lib3 as W
+```
+
+```{python}
+W.fil('historique')
 ```
 
 Cette page décrit le passé. Elle ne contient aucune prévision.
@@ -51,7 +56,7 @@ V.tab_evenements()
 ```
 
 ::: {.legende}
-p corrigée : méthode de Holm, car 13 tests faits ensemble produisent facilement un faux positif.
+p corrigée : méthode de Holm, car 13 tests faits ensemble produisent facilement un faux positif. Ces 13 tests de réaction, comme le test de ruptures, sont descriptifs : ils ne figurent pas parmi les 499 tests de décision du projet (décompte détaillé dans le laboratoire de recherche).
 :::
 
 **Aucune réaction n’est significative après correction.** La plus forte suit le 30 septembre 2024, avec une baisse. Cela ne veut pas dire que ces décisions n’ont rien changé : elles ont pu être anticipées, ou agir lentement.
@@ -59,3 +64,7 @@ p corrigée : méthode de Holm, car 13 tests faits ensemble produisent facileme
 ## Quels facteurs accompagnent le prix ?
 
 Trois pages détaillent la méthode de base : la [sélection des variables par LASSO](selection.qmd), la [régression linéaire](regression.qmd) et l’[interprétation économique](interpretation.qmd).
+
+```{python}
+W.suite('historique')
+```

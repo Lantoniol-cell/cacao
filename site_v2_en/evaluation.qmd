@@ -20,6 +20,10 @@ import _lib3 as W
 ```
 
 ```{python}
+W.fil('evaluation')
+```
+
+```{python}
 W.evaluation_maj()
 ```
 
@@ -92,3 +96,7 @@ L.montrer(L.fig_gains())
 ::: {.legende}
 LASSO + OLS for return and volatility, Logistic LASSO for direction. Bars: 95% block-bootstrap intervals, cut at −150%. Detailed errors are on the [Regression](regression.qmd) page.
 :::
+
+```{python}
+W.suite('evaluation')
+```

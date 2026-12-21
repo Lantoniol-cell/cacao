@@ -17,6 +17,10 @@ G = V.faits()
 import _lib3 as W
 ```
 
+```{python}
+W.fil('laboratoire')
+```
+
 ::: {.reponse}
 Five research programmes, `{python} W.D()['chiffres']['tests']` decision tests, `{python} W.D()['chiffres']['retenus']` retained results. Every retained result concerns price volatility or dispersion; none concerns direction.
 :::
@@ -199,4 +203,8 @@ W.lab_references()
 
 ```{python}
 W.scripts("donnees_labo.js", outils=("labo_libelles.js", "labo.js"))
+```
+
+```{python}
+W.suite('laboratoire')
 ```

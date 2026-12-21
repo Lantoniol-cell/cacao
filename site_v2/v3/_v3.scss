@@ -157,3 +157,33 @@ table.v3-def td:first-child { white-space: nowrap; }
 .v3-plan { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: .8rem; margin: .6rem 0 1rem; }
 .v3-plan p.q { font-weight: 600; color: var(--v3-brun); font-size: .85rem; text-transform: uppercase; letter-spacing: .04em; margin-bottom: .3rem; }
 .v3-plan ul { list-style: none; padding: 0; margin: 0; font-size: .92rem; line-height: 1.7; }
+
+/* Fil conducteur (audit 2026-12-21) : place de la page dans la demarche en douze etapes */
+.v3-fil { border: 1px solid var(--v3-ligne); border-left: 3px solid var(--v3-brun); background: var(--v3-fond); border-radius: 0 6px 6px 0; padding: .55rem .9rem .3rem; margin: .2rem 0 1.2rem; }
+.v3-fil .t { margin: 0 0 .35rem; font-size: .9rem; font-weight: 600; color: var(--v3-brun); }
+.v3-fil .pts { display: flex; flex-wrap: wrap; gap: .3rem; margin-bottom: .3rem; }
+.v3-fil .pts a { display: inline-flex; align-items: center; justify-content: center; min-width: 1.75rem; height: 1.75rem; border-radius: 50%; border: 1px solid var(--v3-ligne);
+  background: #fff; color: var(--v3-gris); font-size: .78rem; text-decoration: none; }
+.v3-fil .pts a.on { background: var(--v3-brun); border-color: var(--v3-brun); color: #fff; font-weight: 600; }
+.v3-fil .pts a:hover, .v3-fil .pts a:focus { border-color: var(--v3-brun); }
+.v3-fil details.v3-fiche { margin: .3rem 0 .4rem; }
+.v3-fil details.v3-fiche dl { margin: .2rem 0; display: grid; grid-template-columns: 10.5rem 1fr; gap: .35rem .8rem; }
+.v3-fil details.v3-fiche dt { font-weight: 600; font-size: .86rem; color: var(--v3-brun); }
+.v3-fil details.v3-fiche dd { margin: 0; font-size: .9rem; line-height: 1.5; }
+@media (max-width: 600px) { .v3-fil details.v3-fiche dl { grid-template-columns: 1fr; } .v3-fil details.v3-fiche dd { margin-bottom: .3rem; } }
+.v3-suite { margin-top: 2rem; grid-template-columns: 1fr; }
+.v3-lecture { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .6rem; margin: .4rem 0 1.4rem; }
+.v3-lecture .carte { border: 1px solid var(--v3-ligne); border-radius: 6px; padding: .6rem .8rem; background: #fff; }
+.v3-lecture .d { margin: 0; font-weight: 700; color: var(--v3-brun); }
+.v3-lecture .q { margin: .1rem 0 .35rem; font-size: .85rem; color: var(--v3-gris); }
+.v3-lecture .l { margin: 0; font-size: .9rem; line-height: 1.6; }
+.v3-demarche { display: grid; grid-template-columns: repeat(4, 1fr); gap: .6rem; margin: .6rem 0 .3rem; }
+.v3-demarche .phase { border: 1px solid var(--v3-ligne); border-top: 3px solid var(--v3-brun); border-radius: 6px; padding: .5rem .7rem; background: #fff; }
+.v3-demarche .p { margin: 0 0 .3rem; font-weight: 700; color: var(--v3-brun); font-size: .95rem; }
+.v3-demarche ol { list-style: none; margin: 0; padding: 0; }
+.v3-demarche li { margin: .2rem 0; font-size: .88rem; line-height: 1.35; }
+.v3-demarche li a { text-decoration: none; color: var(--v3-encre); display: flex; gap: .45rem; align-items: baseline; }
+.v3-demarche li a:hover .n, .v3-demarche li a:focus .n { background: var(--v3-brun); color: #fff; }
+.v3-demarche .n { flex: 0 0 1.35rem; height: 1.35rem; border-radius: 50%; border: 1px solid var(--v3-brun); color: var(--v3-brun); font-size: .72rem; text-align: center; line-height: 1.25rem; }
+@media (max-width: 900px) { .v3-demarche { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 480px) { .v3-demarche { grid-template-columns: 1fr; } }

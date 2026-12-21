@@ -17,6 +17,10 @@ G = V.faits()
 import _lib3 as W
 ```
 
+```{python}
+W.fil('anticipations')
+```
+
 ::: {.reponse}
 Le prix semble souvent « en avance » sur les statistiques officielles. Mais aucune de ces relations n’a permis de prévoir les rendements de façon fiable une fois les contrôles appliqués.
 :::
@@ -69,4 +73,8 @@ Données Bloomberg sous licence (prix de Londres, série négociable, change) :
 
 ```{python}
 W.scripts("donnees_risque.js")
+```
+
+```{python}
+W.suite('anticipations')
 ```

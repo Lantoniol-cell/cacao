@@ -112,7 +112,7 @@ On compare le mouvement du prix sur deux séances, à partir de l’annonce, à 
 The price move over two sessions, starting with the announcement, is compared with ordinary periods. The list of 13 events was fixed before the computation, and each date links to its source.
 """),
     C("V.tab_evenements()"),
-    note("p corrigée : méthode de Holm, car 13 tests faits ensemble produisent facilement un faux positif.", "Adjusted p: Holm’s method, because 13 tests run together easily produce a false positive."),
+    note("p corrigée : méthode de Holm, car 13 tests faits ensemble produisent facilement un faux positif. Ces 13 tests de réaction, comme le test de ruptures, sont descriptifs : ils ne figurent pas parmi les 499 tests de décision du projet (décompte détaillé dans le laboratoire de recherche).", "Adjusted p: Holm’s method, because 13 tests run together easily produce a false positive. These 13 reaction tests, like the break test, are descriptive: they are not among the project’s 499 decision tests (detailed count in the research lab)."),
     ("""**Aucune réaction n’est significative après correction.** La plus forte suit le 30 septembre 2024, avec une baisse. Cela ne veut pas dire que ces décisions n’ont rien changé : elles ont pu être anticipées, ou agir lentement.
 
 ## Quels facteurs accompagnent le prix ?
@@ -167,7 +167,7 @@ def horizons(l: int) -> str:
     return "::: {.panel-tabset}\n" + "".join(f"\n### {h} {('séances', 'sessions')[l]}\n\n" + code(f"L.montrer(V.fig_trajectoire({h}))") for h in (120, 60, 20, 5)) + "\n:::\n"
 
 
-P["prevision"] = (("Laboratoire de prévision", "Forecasting lab"), ("Ce que les modèles annonçaient avant, et ce qui s’est passé", "What the models announced beforehand, and what happened"), [
+P["prevision"] = (("Prévisions historiques (étude V2)", "Historical forecasts (V2 study)"), ("Ce que les modèles annonçaient avant, et ce qui s’est passé, jusqu’au 3 novembre 2026", "What the models announced beforehand, and what happened, up to 3 November 2026"), [
     ("""## Prix prévu et prix observé
 
 Chaque point de la courbe brune a été calculé avec les seules données disponibles à sa date, puis placé au jour qu’il cherchait à prévoir.
@@ -186,8 +186,8 @@ Each point on the brown curve was computed only with data available at its date,
 ## What next? Ranges rather than a single figure
 """),
     C("L.montrer(V.fig_futur())"), C("V.tab_futur()"),
-    note("Calcul figé à la dernière date de l’étude ; il n’est pas mis à jour chaque jour. Dates approximatives, sans les jours fériés. Les fourchettes sont centrées sur le prix du jour et leur largeur suit la volatilité prévue par le HAR. Le prix récent est sur la page [Cours et actualités](marche.qmd).",
-         "Computation fixed at the last date of the study; it is not updated daily. Approximate dates, ignoring public holidays. Ranges are centred on the price of the day and their width follows the volatility forecast by the HAR. The recent price is on the [Price and news](marche.qmd) page."),
+    note("Calcul figé à la dernière date de l’étude ; il n’est pas mis à jour chaque jour. Dates approximatives, sans les jours fériés. Les fourchettes sont centrées sur le prix du jour et leur largeur suit la volatilité prévue par le HAR. Le prix récent est sur la page [Marché](marche.qmd).",
+         "Computation fixed at the last date of the study; it is not updated daily. Approximate dates, ignoring public holidays. Ranges are centred on the price of the day and their width follows the volatility forecast by the HAR. The recent price is on the [Market](marche.qmd) page."),
     ("""Les points LASSO + OLS sont donnés pour mémoire : ce modèle n’a pas battu l’hypothèse d’un prix inchangé.
 
 ## Ces fourchettes sont-elles fiables ?
@@ -226,7 +226,7 @@ P["fondamentaux"] = (("Analyse fondamentale", "Fundamental analysis"), ("Product
     note("Source : bulletins de l’ICCO, dernière estimation relevée pour chaque campagne. Bleu : excédent. Brun : déficit. La campagne 2008/09 manque : aucun bulletin relevé ne la donne.", "Source: ICCO bulletins, latest recorded estimate for each season. Blue: surplus. Brown: deficit. The 2008/09 season is missing: no recorded bulletin gives it."),
     ("""## Le prix devance-t-il les statistiques ?
 
-L’ICCO révise ses estimations d’une édition à l’autre. Sur `{python} G['n_rev']` révisions, le prix a plutôt **monté avant** celles qui allaient vers le déficit, et baissé avant les autres (corrélation de rang de `{python} L.txt(L.nb(G['rho'], 2))`, p corrigée de `{python} L.txt(L.pval(G['rho_p']))`). Le marché semble apprendre l’état de l’offre avant sa publication officielle.
+L’ICCO révise ses estimations d’une édition à l’autre. Sur `{python} G['n_rev']` révisions, le prix a plutôt **monté avant** celles qui allaient vers le déficit, et baissé avant les autres (corrélation de rang de `{python} L.txt(L.nb(G['rho'], 2))` ; dans l’étude V2, p corrigée de `{python} L.txt(L.pval(G['rho_p']))` sur 2 tests, puis 0,055 au réexamen sur 14 tests, voir l’encadré ci-dessous). Le marché semblerait apprendre l’état de l’offre avant sa publication officielle.
 
 Deux réserves : sans les années 2023-2026, le lien s’affaiblit (−0,27) et n’est plus significatif (p = 0,11) ; et une corrélation ne dit pas par quel canal l’information circule.
 
@@ -237,7 +237,7 @@ Autour des publications, le prix de New York ne bouge d’ailleurs pas plus que 
 Chaque prévision utilise le bulletin réellement disponible à sa date, pas les chiffres révisés depuis.
 """, """## Is the price ahead of the statistics?
 
-The ICCO revises its estimates from one edition to the next. Over `{python} G['n_rev']` revisions, the price tended to **rise before** those moving towards a deficit, and fall before the others (rank correlation of `{python} L.txt(L.nb(G['rho'], 2))`, adjusted p of `{python} L.txt(L.pval(G['rho_p']))`). The market seems to learn the state of supply before its official publication.
+The ICCO revises its estimates from one edition to the next. Over `{python} G['n_rev']` revisions, the price tended to **rise before** those moving towards a deficit, and fall before the others (rank correlation of `{python} L.txt(L.nb(G['rho'], 2))`; in the V2 study, adjusted p of `{python} L.txt(L.pval(G['rho_p']))` over 2 tests, then 0.055 at the re-examination over 14 tests, see the box below). The market would seem to learn the state of supply before its official publication.
 
 Two reservations: without the years 2023–2026, the link weakens (−0.27) and is no longer significant (p = 0.11); and a correlation does not say through which channel the information travels.
 
@@ -255,14 +255,14 @@ Each forecast uses the bulletin actually available at its date, not figures revi
 
 132 variables climatiques ont été soumises au LASSO. Aucune n’est retenue de façon stable : voir l’[interprétation](interpretation.qmd).
 
-Les stocks certifiés des bourses, la maladie du swollen shoot et l’orpaillage ne sont pas mesurés dans cette étude.
+La maladie du swollen shoot et l’orpaillage ne sont pas mesurés. Les stocks certifiés ICE, absents de l’étude V2, ont été testés ensuite par le laboratoire Cacao Fundamentals (voir plus haut).
 """, """**No fundamental model beats a simple benchmark.** Explaining a crisis by a deficit, once the deficit is known, is not enough to announce it. The period since 2022 also contains fewer than five independent 12-month windows: this test has little power.
 
 ## What about the climate?
 
 132 climate variables were submitted to the LASSO. None is kept consistently: see the [interpretation](interpretation.qmd).
 
-Certified exchange stocks, swollen shoot disease and illegal gold mining are not measured in this study.
+Swollen shoot disease and illegal gold mining are not measured. ICE certified stocks, absent from the V2 study, were later tested by the Cacao Fundamentals lab (see above).
 """)])
 
 # ---------------------------------------------------------------------------------------------- Evaluation

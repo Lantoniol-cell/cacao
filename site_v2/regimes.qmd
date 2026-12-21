@@ -15,6 +15,10 @@ G = V.faits()
 import _lib3 as W
 ```
 
+```{python}
+W.fil('regimes')
+```
+
 ::: {.v3-bandeau .maj}
 [Actualisation V3, décembre 2026]{.etiquette}
 
@@ -54,3 +58,7 @@ Erreur moyenne (RMSE) sur le logarithme de la volatilité à 20 séances ; la p
 :::
 
 Depuis 2022, le HAR-RV-X, qui ajoute des données intrajournalières et de marché, fait mieux que le HAR. Avant 2022, c’était l’inverse, dans les deux régimes. Aucun des 16 tests de modèles à régimes ne remplit les conditions de réussite.
+
+```{python}
+W.suite('regimes')
+```

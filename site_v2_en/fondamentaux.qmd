@@ -17,7 +17,17 @@ G = V.faits()
 import _lib3 as W
 ```
 
+```{python}
+W.fil('fondamentaux')
+```
+
 When the world consumes more cocoa than it produces, stocks fall and the price should rise. This logic shows in the major recent episodes, but it did not help with forecasting.
+
+## How the price is formed {#formation-prix}
+
+```{python}
+W.formation_prix()
+```
 
 ## The world balance
 
@@ -31,7 +41,7 @@ Source: ICCO bulletins, latest recorded estimate for each season. Blue: surplus.
 
 ## Is the price ahead of the statistics?
 
-The ICCO revises its estimates from one edition to the next. Over `{python} G['n_rev']` revisions, the price tended to **rise before** those moving towards a deficit, and fall before the others (rank correlation of `{python} L.txt(L.nb(G['rho'], 2))`, adjusted p of `{python} L.txt(L.pval(G['rho_p']))`). The market seems to learn the state of supply before its official publication.
+The ICCO revises its estimates from one edition to the next. Over `{python} G['n_rev']` revisions, the price tended to **rise before** those moving towards a deficit, and fall before the others (rank correlation of `{python} L.txt(L.nb(G['rho'], 2))`; in the V2 study, adjusted p of `{python} L.txt(L.pval(G['rho_p']))` over 2 tests, then 0.055 at the re-examination over 14 tests, see the box below). The market would seem to learn the state of supply before its official publication.
 
 Two reservations: without the years 2023–2026, the link weakens (−0.27) and is no longer significant (p = 0.11); and a correlation does not say through which channel the information travels.
 
@@ -87,4 +97,8 @@ Source: advanced lab (crop_modeles, crop_ndvi), chronological validation by seas
 
 132 climate variables were submitted to the LASSO. None is kept consistently: see the [interpretation](interpretation.qmd).
 
-Certified exchange stocks, swollen shoot disease and illegal gold mining are not measured in this study.
+Swollen shoot disease and illegal gold mining are not measured. ICE certified stocks, absent from the V2 study, were later tested by the Cacao Fundamentals lab (see above).
+
+```{python}
+W.suite('fondamentaux')
+```

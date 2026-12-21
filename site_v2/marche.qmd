@@ -121,7 +121,7 @@ dict(color="light", value="Agité" if etat["regime_agite"] else "Calme")
 ## Row {height=120px}
 
 ```{python}
-Markdown(f"Séance du **{date_cours}** : ouverture {nombre(r['ouverture'])}, plus haut {nombre(r['haut'])}, plus bas {nombre(r['bas'])}, "
+Markdown(f"Séance du **{date_cours}** : ouverture {nombre(r['ouverture']) if r['ouverture'] else 'non fournie par la source'}, plus haut {nombre(r['haut'])}, plus bas {nombre(r['bas'])}, "
          f"clôture {nombre(r['dernier'])} $/t, volume {nombre(r['volume'])} contrats. Sur un an, le cours est allé de {nombre(r['bas_52s'])} "
          f"à {nombre(r['haut_52s'])} $/t ({pct(r['variation_1an_pct'], signe=True)}). "
          f"**L'agitation prévue** est la volatilité annualisée : {pct(har['20']['prevision'] * 100)} signifie que le cours bouge "
@@ -251,5 +251,7 @@ Markdown(
     f"des 5, 20 et 60 dernières séances, réestimé chaque soir sur tout l'historique. Dans ce projet, une sélection parmi 287 variables "
     f"(météo, production, géopolitique, investisseurs) n'a pas fait mieux (page [Régression](regression.qmd)). "
     f"Pour comparer, l'agitation réellement observée sur les 5 dernières séances est de {pct(har['5']['vol_recente'] * 100)}, "
-    f"et de {pct(har['20']['vol_recente'] * 100)} sur les 20 dernières. Indicateurs calculés à la séance du {date_ind}.")
+    f"et de {pct(har['20']['vol_recente'] * 100)} sur les 20 dernières. Indicateurs calculés à la séance du {date_ind}. "
+    f"La page [Prévisions & Risques](previsions.qmd) utilise une autre version du HAR (logarithme de la volatilité, sauts de changement d'échéance exclus) : "
+    f"elle annonce {pct(W.P()['horizons']['20']['vol_annualisee'] * 100)} à 20 séances ; l'écart vient de ces choix de calcul.")
 ```

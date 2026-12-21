@@ -15,6 +15,10 @@ G = V.faits()
 import _lib3 as W
 ```
 
+```{python}
+W.fil('regression')
+```
+
 ::: {.v3-bandeau .maj}
 [V3 update, December 2026]{.etiquette}
 
@@ -108,3 +112,7 @@ L.tab_diagnostics()
 ::: {.legende}
 Targets overlap from one day to the next, hence a Durbin-Watson close to zero. Newey-West errors account for this; degrees of freedom are counted in independent windows. The adjusted R², however, counts every session, so it remains optimistic. Models with no variable kept are not shown.
 :::
+
+```{python}
+W.suite('regression')
+```

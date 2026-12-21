@@ -1,6 +1,6 @@
 ---
-title: "Forecasting lab"
-subtitle: "What the models announced beforehand, and what happened"
+title: "Historical forecasts (V2 study)"
+subtitle: "What the models announced beforehand, and what happened, up to 3 November 2026"
 ---
 
 ```{python}
@@ -13,6 +13,10 @@ L.langue('en')
 F = L.faits()
 G = V.faits()
 import _lib3 as W
+```
+
+```{python}
+W.fil('prevision')
 ```
 
 ::: {.v3-bandeau .maj}
@@ -70,7 +74,7 @@ V.tab_futur()
 ```
 
 ::: {.legende}
-Computation fixed at the last date of the study; it is not updated daily. Approximate dates, ignoring public holidays. Ranges are centred on the price of the day and their width follows the volatility forecast by the HAR. The recent price is on the [Price and news](marche.qmd) page.
+Computation fixed at the last date of the study; it is not updated daily. Approximate dates, ignoring public holidays. Ranges are centred on the price of the day and their width follows the volatility forecast by the HAR. The recent price is on the [Market](marche.qmd) page.
 :::
 
 The LASSO + OLS points are shown for reference: this model did not beat the assumption of an unchanged price.
@@ -96,3 +100,7 @@ Annualised volatility, at the forecast date. The HAR is a regression on three pa
 :::
 
 The HAR follows large changes in level, but reacts late to sudden spikes. The [Evaluation](evaluation.qmd) page compares it with more complex models.
+
+```{python}
+W.suite('prevision')
+```

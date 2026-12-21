@@ -14,6 +14,11 @@ import _lib2 as V
 L.langue('fr')
 F = L.faits()
 G = V.faits()
+import _lib3 as W
+```
+
+```{python}
+W.fil('donnees')
 ```
 
 Le jeu de données suit le contrat à terme de cacao de New York (CC=F), séance par séance, du 3 janvier 2005 au 3 novembre 2026. Il compte 328 colonnes, mais **toutes ne sont pas des variables explicatives** : 251 le sont, 19 sont des cibles, 8 des contrôles et 50 des séries de robustesse. Les 251 séries donnent 287 variables candidates, car les prix sont mesurés sur plusieurs fenêtres.
@@ -25,6 +30,12 @@ L.montrer(L.fig_prix())
 ::: {.legende}
 Prix de clôture de CC=F (Yahoo Finance). Période finale en beige.
 :::
+
+## Les hypothèses économiques {#hypotheses}
+
+```{python}
+W.familles_hypotheses()
+```
 
 ## Les huit familles
 
@@ -52,4 +63,8 @@ L’audit a vérifié les dates, les doublons, les manquants et l’alignement d
 
 ```{python}
 L.dictionnaire()
+```
+
+```{python}
+W.suite('donnees')
 ```

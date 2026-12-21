@@ -292,7 +292,27 @@ AJOUTS = {
                          h2("Méthodes de la V3", "V3 methods", "methodes-v3")[1] + "\n" + code("W.methode_v3()")))],
 }
 # pages selection et interpretation : meme encadre que regression
-AJOUTS["selection"] = AJOUTS["interpretation"] = AJOUTS["regression"]
+AJOUTS["selection"] = list(AJOUTS["regression"])
+AJOUTS["interpretation"] = list(AJOUTS["regression"])
+
+# Audit du 2026-12-21 : cadre economique (etapes 1 et 3 de la demarche), voir _parcours3.py.
+AJOUTS["fondamentaux"].insert(0, ("avant", ("## Le solde mondial", "## The world balance"),
+                                  (h2("Comment se forme le prix", "How the price is formed", "formation-prix")[0] + "\n" + code("W.formation_prix()"),
+                                   h2("Comment se forme le prix", "How the price is formed", "formation-prix")[1] + "\n" + code("W.formation_prix()"))))
+AJOUTS.setdefault("donnees", []).append(("avant", ("## Les huit familles", "## The eight families"),
+                                         (h2("Les hypothèses économiques", "The economic hypotheses", "hypotheses")[0] + "\n" + code("W.familles_hypotheses()"),
+                                          h2("Les hypothèses économiques", "The economic hypotheses", "hypotheses")[1] + "\n" + code("W.familles_hypotheses()"))))
+
+AJOUTS["methode"].insert(0, ("avant", ("## Reproduire", "## Reproduce"),
+                             (h2("Protocoles, décisions et références", "Protocols, decisions and references", "documents")[0] + "\n" + code("W.methode_documents()"),
+                              h2("Protocoles, décisions et références", "Protocols, decisions and references", "documents")[1] + "\n" + code("W.methode_documents()"))))
+
+# Fil conducteur : place de chaque page dans la demarche (en tete) et etape suivante (en fin), voir _parcours3.py.
+for _nom in ["fondamentaux", "historique", "donnees", "selection", "regression", "interpretation", "prevision", "evaluation",
+             "regimes", "anticipations", "laboratoire", "previsions", "suivi", "methode"]:
+    AJOUTS.setdefault(_nom, [])
+    AJOUTS[_nom].append(("debut", W(f"fil('{_nom}')")))
+    AJOUTS[_nom].append(("fin", W(f"suite('{_nom}')")))
 
 
 # =========================================================================================== accueil
@@ -307,7 +327,7 @@ P3["index"] = (("Le prix du cacao : comprendre, prévoir, anticiper", "The price
     W("acc_niveaux()"),
     h2("En 30 secondes", "In 30 seconds", "essentiel"),
     W("acc_ambitions()"),
-    W("acc_parcours()"),
+    W("parcours_lecture()"),
     h2("Le marché aujourd’hui", "The market today", "tableau-de-bord"),
     W("acc_marche_note()"),
     W("accueil_tableau_de_bord(conclusions=False)"),
@@ -316,6 +336,8 @@ P3["index"] = (("Le prix du cacao : comprendre, prévoir, anticiper", "The price
     W("acc_contexte()"),
     h3("La démarche : cinq programmes", "The approach: five programmes", "programmes"),
     W("acc_programmes()"),
+    h3("La démarche en douze étapes", "The approach in twelve steps", "demarche"),
+    W("demarche_schema()"),
     h3("Les chiffres clés et leur définition", "Key figures and their definition", "chiffres"),
     W("acc_chiffres()"),
     h3("Les principaux résultats", "The main results", "resultats"),

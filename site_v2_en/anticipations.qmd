@@ -17,6 +17,10 @@ G = V.faits()
 import _lib3 as W
 ```
 
+```{python}
+W.fil('anticipations')
+```
+
 ::: {.reponse}
 The price often seems to be "ahead" of official statistics. But none of these relations made it possible to forecast returns reliably once the checks were applied.
 :::
@@ -69,4 +73,8 @@ Licensed Bloomberg data (London prices, tradable series, FX): only aggregated re
 
 ```{python}
 W.scripts("donnees_risque.js")
+```
+
+```{python}
+W.suite('anticipations')
 ```

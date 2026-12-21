@@ -17,7 +17,17 @@ G = V.faits()
 import _lib3 as W
 ```
 
+```{python}
+W.fil('fondamentaux')
+```
+
 Quand le monde consomme plus de cacao qu’il n’en produit, les stocks baissent et le prix devrait monter. Cette logique se voit dans les grands épisodes récents, mais elle n’a pas aidé à prévoir.
+
+## Comment se forme le prix {#formation-prix}
+
+```{python}
+W.formation_prix()
+```
 
 ## Le solde mondial
 
@@ -31,7 +41,7 @@ Source : bulletins de l’ICCO, dernière estimation relevée pour chaque campa
 
 ## Le prix devance-t-il les statistiques ?
 
-L’ICCO révise ses estimations d’une édition à l’autre. Sur `{python} G['n_rev']` révisions, le prix a plutôt **monté avant** celles qui allaient vers le déficit, et baissé avant les autres (corrélation de rang de `{python} L.txt(L.nb(G['rho'], 2))`, p corrigée de `{python} L.txt(L.pval(G['rho_p']))`). Le marché semble apprendre l’état de l’offre avant sa publication officielle.
+L’ICCO révise ses estimations d’une édition à l’autre. Sur `{python} G['n_rev']` révisions, le prix a plutôt **monté avant** celles qui allaient vers le déficit, et baissé avant les autres (corrélation de rang de `{python} L.txt(L.nb(G['rho'], 2))` ; dans l’étude V2, p corrigée de `{python} L.txt(L.pval(G['rho_p']))` sur 2 tests, puis 0,055 au réexamen sur 14 tests, voir l’encadré ci-dessous). Le marché semblerait apprendre l’état de l’offre avant sa publication officielle.
 
 Deux réserves : sans les années 2023-2026, le lien s’affaiblit (−0,27) et n’est plus significatif (p = 0,11) ; et une corrélation ne dit pas par quel canal l’information circule.
 
@@ -87,4 +97,8 @@ Source : laboratoire avancé (crop_modeles, crop_ndvi), validation chronologiqu
 
 132 variables climatiques ont été soumises au LASSO. Aucune n’est retenue de façon stable : voir l’[interprétation](interpretation.qmd).
 
-Les stocks certifiés des bourses, la maladie du swollen shoot et l’orpaillage ne sont pas mesurés dans cette étude.
+La maladie du swollen shoot et l’orpaillage ne sont pas mesurés. Les stocks certifiés ICE, absents de l’étude V2, ont été testés ensuite par le laboratoire Cacao Fundamentals (voir plus haut).
+
+```{python}
+W.suite('fondamentaux')
+```

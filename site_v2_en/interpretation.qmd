@@ -18,6 +18,10 @@ G = V.faits()
 import _lib3 as W
 ```
 
+```{python}
+W.fil('interpretation')
+```
+
 ::: {.v3-bandeau .maj}
 [V3 update, December 2026]{.etiquette}
 
@@ -47,7 +51,7 @@ L.tab_verdict()
 ```
 
 ::: {.legende}
-Rate: share of the family’s variables kept, over all years and horizons. Noise: same calculation with a shifted target. Only variables available in at least 8 years can be listed as most frequent.
+Variables tested: variables that entered the LASSO in at least one year, i.e. 273 of the 287 candidates; the other 14 were removed every year by preprocessing (correlation above 0.95 or insufficient data), hence 125 climate variables here against 132 candidates on the Data page. Rate: share of the family’s variables kept, over all years and horizons. Noise: same calculation with a shifted target. Only variables available in at least 8 years can be listed as most frequent.
 :::
 
 - **Markets and finance** is the only family above noise, only just, and mainly because of cocoa’s own past.
@@ -87,3 +91,7 @@ When managed money raises its net position by one standard deviation, cocoa gain
 | Short-term rates, fall after a strong rise, Lindt share | Exploratory |
 | Managed-money positions and price move together | Exploratory, no causal direction |
 | Effect of weather, production or geopolitics on the price | Not demonstrated, nor ruled out |
+
+```{python}
+W.suite('interpretation')
+```

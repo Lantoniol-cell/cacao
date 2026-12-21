@@ -18,6 +18,10 @@ import _lib3 as W
 ```
 
 ```{python}
+W.fil('previsions')
+```
+
+```{python}
 W.fraicheur()
 ```
 
@@ -98,4 +102,8 @@ W.prev_modeles()
 
 ```{python}
 W.scripts("donnees_prevision.js", "donnees_risque.js")
+```
+
+```{python}
+W.suite('previsions')
 ```

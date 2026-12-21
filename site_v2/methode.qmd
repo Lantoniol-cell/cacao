@@ -20,6 +20,10 @@ G = V.faits()
 import _lib3 as W
 ```
 
+```{python}
+W.fil('methode')
+```
+
 ## Le principe : aucune information du futur
 
 Une donnée n’est utilisée qu’après sa date de publication, réelle ou estimée avec prudence. Les modèles sont réestimés chaque année sur le passé seul, puis jugés sur l’année suivante. Des tests automatiques remplacent les données futures par des valeurs fausses et vérifient que les prévisions ne changent pas.
@@ -87,9 +91,15 @@ Les règles de chaque famille ont été écrites et datées avant ses calculs. L
 - **Pluie de 2026.** Les données CHIRPS indiquent un excès inhabituel en avril 2026, confirmé en partie seulement par les autres sources. Elles sont gardées telles quelles.
 - **Peu de fenêtres longues.** À 120 séances, 2022-2026 ne contient que 9 périodes indépendantes.
 - **Modèles linéaires.** Un effet de seuil, comme une sécheresse extrême, peut leur échapper.
-- **Facteurs absents.** Stocks certifiés, maladie du swollen shoot, prix garantis aux planteurs et orpaillage ne sont pas mesurés ici.
+- **Facteurs absents de l’étude V2.** Maladie du swollen shoot, prix garantis aux planteurs et orpaillage ne sont pas mesurés. Les stocks certifiés ICE, absents de la V2, ont été ajoutés ensuite dans le laboratoire Cacao Fundamentals.
 - **Prévision, pas causalité.** L’absence de pouvoir prédictif ne prouve pas l’absence d’effet.
 - **Ce n’est pas un conseil d’investissement.**
+
+## Protocoles, décisions et références {#documents}
+
+```{python}
+W.methode_documents()
+```
 
 ## Reproduire
 
@@ -101,4 +111,8 @@ Projet individuel du cours de machine learning en finance (emlyon). Le code, les
 
 ```{python}
 W.methode_v3()
+```
+
+```{python}
+W.suite('methode')
 ```

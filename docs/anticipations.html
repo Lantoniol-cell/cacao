@@ -43,7 +43,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-a00e61628dd37d3f3abc8d141efcc722.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-c8b2a2b323c7975254803c38e4ace771.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "Pas de résultats",
@@ -211,16 +211,21 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<div id="bcfd74f9" class="cell" data-execution_count="2">
+<div class="cell-output cell-output-display" data-execution_count="2">
+<div class="v3-fil"><p class="t">Démarche, étape 9 sur 12 : Explorer d’autres méthodes</p><nav class="pts" aria-label="Étapes de la démarche"><a class="" href="./fondamentaux.html" title="1. Comprendre le marché">1</a><a class="" href="./historique.html" title="2. Identifier les déterminants">2</a><a class="" href="./donnees.html#hypotheses" title="3. Formuler des hypothèses">3</a><a class="" href="./donnees.html" title="4. Collecter les données">4</a><a class="" href="./selection.html" title="5. Sélectionner les variables">5</a><a class="" href="./regression.html" title="6. Estimer les modèles">6</a><a class="" href="./interpretation.html" title="7. Interpréter">7</a><a class="" href="./evaluation.html" title="8. Tester la prévision">8</a><a class="on" href="./laboratoire.html#chronologie" title="9. Explorer d’autres méthodes">9</a><a class="" href="./laboratoire.html#conclusions" title="10. Tirer les leçons des échecs">10</a><a class="" href="./previsions.html" title="11. Prévoir en probabilités">11</a><a class="" href="./suivi.html" title="12. Valider en temps réel">12</a></nav><details class="v3-methode v3-fiche"><summary>Fiche de lecture de cette page</summary><dl><dt>Question</dt><dd>Le prix devance-t-il les statistiques officielles et l’autre grand marché, Londres ?</dd><dt>Intérêt économique</dt><dd>Si le marché est efficient, l’information sur l’offre peut entrer dans le prix avant sa publication officielle : c’est ce que l’on teste.</dd><dt>Données</dt><dd>47 révisions ICCO, broyages européens (ECA), prix de Londres et série négociable (Bloomberg, agrégats seulement).</dd><dt>Méthode</dt><dd>Corrélations de rang, tests corrigés pour 14 tests, contrôles de réfutation fixés avant le calcul.</dd><dt>Résultats</dt><dd>Le prix bouge avant les révisions de l’offre (ρ = −0,39 pour le solde) mais p corrigée 0,055 ; broyages p = 0,07 ; écart Londres-New York non robuste.</dd><dt>Interprétation</dt><dd>Compatible avec un marché qui apprend l’offre par d’autres canaux ; c’est le prix qui « prévoit » la statistique, pas l’inverse.</dd><dt>Limites</dt><dd>Chiffres révisés, dates de publication estimées, effets des changements d’échéance.</dd><dt>Place dans le projet</dt><dd>Avant : <a href="./regimes.html">Régimes</a> · Ensuite : <a href="./laboratoire.html">Laboratoire de recherche</a></dd></dl></details></div>
+</div>
+</div>
 <div class="reponse">
 <p>Le prix semble souvent «&nbsp;en avance&nbsp;» sur les statistiques officielles. Mais aucune de ces relations n’a permis de prévoir les rendements de façon fiable une fois les contrôles appliqués.</p>
 </div>
 <section id="icco" class="level2">
 <h2 class="anchored" data-anchor-id="icco">Le prix et les révisions de l’ICCO</h2>
 <p>L’ICCO révise chaque trimestre son estimation de la campagne en cours. La question&nbsp;: le prix a-t-il bougé dans le sens de la révision avant qu’elle soit publiée&nbsp;? On mesure le rendement entre deux éditions et la révision annoncée par la seconde.</p>
-<div id="e372440f" class="cell" data-execution_count="2">
-<div class="cell-output cell-output-display" data-execution_count="2">
+<div id="cf1b86a6" class="cell" data-execution_count="3">
+<div class="cell-output cell-output-display" data-execution_count="3">
 <div class="v3-tuiles">
-<div class="v3-tuile forte"><div class="t">Corrélation de rang (solde)</div><div class="v">0,000</div><div class="s">série négociable de New York</div></div>
+<div class="v3-tuile forte"><div class="t">Corrélation de rang (solde)</div><div class="v">-0,386</div><div class="s">série négociable de New York</div></div>
 <div class="v3-tuile"><div class="t">Révisions</div><div class="v">47</div><div class="s">2007-2026</div></div>
 <div class="v3-tuile"><div class="t">p corrigée (Holm, 14 tests)</div><div class="v">0,055</div><div class="s">seuil : 0,05</div></div>
 <div class="v3-tuile"><div class="t">Gain de prévision hors échantillon</div><div class="v">aucun</div><div class="s">erreur 1,24 contre 1,18 pour « révision nulle »</div></div>
@@ -241,28 +246,28 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td>Production</td>
 <td>−</td>
-<td class="n">0,00</td>
+<td class="n">-0,28</td>
 <td class="n">0,028</td>
 <td class="n">0,252</td>
 </tr>
 <tr class="even">
 <td>Broyages</td>
 <td>+</td>
-<td class="n">0,00</td>
+<td class="n">0,03</td>
 <td class="n">0,414</td>
 <td class="n">1,000</td>
 </tr>
 <tr class="odd">
 <td>Stocks</td>
 <td>−</td>
-<td class="n">0,00</td>
+<td class="n">-0,34</td>
 <td class="n">0,011</td>
 <td class="n">0,114</td>
 </tr>
 <tr class="even">
 <td>Solde (excédent ou déficit)</td>
 <td>−</td>
-<td class="n">0,000</td>
+<td class="n">-0,386</td>
 <td class="n">0,004</td>
 <td class="n">0,055</td>
 </tr>
@@ -271,8 +276,8 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 </div>
-<div id="0974a937" class="cell" data-execution_count="3">
-<div class="cell-output cell-output-display" data-execution_count="3">
+<div id="7bd11ac5" class="cell" data-execution_count="4">
+<div class="cell-output cell-output-display" data-execution_count="4">
 <ul><li>Le signe est stable : en retirant une année à la fois, ρ reste entre -0,45 et -0,33. Il vaut -0,33 sur 2007-2016 et -0,46 sur 2017-2026 ; sans les années 2023-2026, -0,27.</li>
 <li>L'information est dans le rendement de toute la période entre deux éditions, pas dans celui des 20 dernières séances (ρ = -0,01) : le prix suit l'information au fil de l'eau, il n'anticipe pas la date de publication.</li>
 <li>Hors échantillon, une régression sur le rendement prévoit moins bien la révision suivante que « révision nulle » (erreur 1,24 contre 1,18, et 1,23 pour la moyenne passée) ; le signe n'est juste que dans 59 % des cas.</li></ul>
@@ -282,24 +287,24 @@ ul.task-list li input[type="checkbox"] {
 <p><span class="etiquette">Ce que dit le résultat</span></p>
 <p>Il est compatible avec un marché qui apprend l’état de l’offre avant l’ICCO, par d’autres canaux (arrivées aux ports, rapports de terrain). Il ne démontre ni un lien de cause à effet, ni une capacité à prévoir le prix&nbsp;: c’est le prix qui «&nbsp;prévoit&nbsp;» la révision, pas l’inverse, et même cela ne passe plus la correction pour tests multiples dans le dernier réexamen. Le Projet principal (V2) l’avait retenu avec une correction sur 2 tests (p = 0,019)&nbsp;; le réexamen sur 14 tests prime.</p>
 </div>
-<div id="b3bd23b7" class="cell" data-execution_count="4">
-<div class="cell-output cell-output-display no-overflow-x" data-execution_count="4">
+<div id="61ae6bd5" class="cell" data-execution_count="5">
+<div class="cell-output cell-output-display no-overflow-x" data-execution_count="5">
 <p class="titre-fig">Rendement de CC=F entre deux éditions et révision suivante</p>
 <div class="v3-controles"><label for="v3-icco-choix">Révision</label><select id="v3-icco-choix"><option value="rev_solde">solde</option><option value="rev_production">production</option><option value="rev_stocks">stocks</option><option value="rev_broyages">broyages</option></select></div>
 <div class="v3-graph" id="v3-icco-nuage" style="max-width:620px"></div>
-<p class="v3-source">Révision en points de pourcentage des broyages de la campagne. Le graphique utilise les prix publics CC=F ; sur ces prix, la corrélation du solde est plus faible (ρ = -0,25, n = 47) que sur la série négociable (0,00), en partie à cause des sauts lors des changements d'échéance. Sources : bulletins trimestriels de l'ICCO, Yahoo Finance.</p>
+<p class="v3-source">Révision en points de pourcentage des broyages de la campagne. Le graphique utilise les prix publics CC=F ; sur ces prix, la corrélation du solde est plus faible (ρ = -0,25, n = 47) que sur la série négociable (-0,39), en partie à cause des sauts lors des changements d'échéance. Sources : bulletins trimestriels de l'ICCO, Yahoo Finance.</p>
 </div>
 </div>
 </section>
 <section id="broyages" class="level2">
 <h2 class="anchored" data-anchor-id="broyages">Les broyages européens</h2>
-<div id="03f3d086" class="cell" data-execution_count="5">
-<div class="cell-output cell-output-display" data-execution_count="5">
+<div id="dbe5ed63" class="cell" data-execution_count="6">
+<div class="cell-output cell-output-display" data-execution_count="6">
 <p>L'association européenne du cacao (ECA) publie chaque trimestre les broyages de ses membres. Un premier calcul exploratoire du laboratoire avancé reliait la « surprise » de broyages au rendement des 20 séances suivantes (ρ = +0,33, sur CC=F). Le test fixé ensuite dans le Risk Engine, sur la série négociable, donne ρ = 0,25 (p = 0,070) : non retenu.</p>
 </div>
 </div>
-<div id="f5b0e2f9" class="cell" data-execution_count="6">
-<div class="cell-output cell-output-display" data-execution_count="6">
+<div id="f8bf89f1" class="cell" data-execution_count="7">
+<div class="cell-output cell-output-display" data-execution_count="7">
 <p class="titre-fig">Corrélation de rang surprise ECA → rendement à 20 séances, selon la définition</p>
 <div class="v3-graph" data-v3-barres="{&quot;items&quot;: [{&quot;n&quot;: &quot;référence (protocole)&quot;, &quot;v&quot;: 0.246526, &quot;c&quot;: &quot;#9a5528&quot;}, {&quot;n&quot;: &quot;2016-2020&quot;, &quot;v&quot;: 0.393407, &quot;c&quot;: &quot;#c69a78&quot;}, {&quot;n&quot;: &quot;2021-2026&quot;, &quot;v&quot;: 0.173043, &quot;c&quot;: &quot;#c69a78&quot;}, {&quot;n&quot;: &quot;sans 2024-2025&quot;, &quot;v&quot;: 0.406452, &quot;c&quot;: &quot;#c69a78&quot;}, {&quot;n&quot;: &quot;sans les 3 plus grandes surprises&quot;, &quot;v&quot;: 0.362745, &quot;c&quot;: &quot;#c69a78&quot;}, {&quot;n&quot;: &quot;retrait d'un trimestre : minimum&quot;, &quot;v&quot;: 0.206259, &quot;c&quot;: &quot;#c69a78&quot;}, {&quot;n&quot;: &quot;retrait d'un trimestre : maximum&quot;, &quot;v&quot;: 0.345661, &quot;c&quot;: &quot;#c69a78&quot;}, {&quot;n&quot;: &quot;autre définition : variation annuelle brute&quot;, &quot;v&quot;: -0.043221, &quot;c&quot;: &quot;#c69a78&quot;}, {&quot;n&quot;: &quot;autre définition : écart à la moyenne de 4 trimestres&quot;, &quot;v&quot;: 0.043978, &quot;c&quot;: &quot;#c69a78&quot;}, {&quot;n&quot;: &quot;placebo : rendement des 5 séances avant&quot;, &quot;v&quot;: 0.167961, &quot;c&quot;: &quot;#c69a78&quot;}, {&quot;n&quot;: &quot;date de publication plus réaliste (+15 jours)&quot;, &quot;v&quot;: 0.065981, &quot;c&quot;: &quot;#c69a78&quot;}, {&quot;n&quot;: &quot;corrélation de Pearson&quot;, &quot;v&quot;: 0.09282, &quot;c&quot;: &quot;#c69a78&quot;}], &quot;marge&quot;: 330, &quot;min&quot;: -0.1, &quot;max&quot;: 0.45, &quot;titre&quot;: &quot;ECA&quot;, &quot;f&quot;: &quot;nb&quot;}"></div>
 <ul><li>Le lien disparaît avec une autre définition de la surprise (-0,04 et 0,04) et en corrélation de Pearson (0,09).</li>
@@ -313,8 +318,8 @@ ul.task-list li input[type="checkbox"] {
 <section id="londres" class="level2">
 <h2 class="anchored" data-anchor-id="londres">Londres et New York</h2>
 <p>Le cacao cote à Londres (en livres, surtout du cacao africain) et à New York (en dollars). Les deux prix évoluent ensemble, avec des écarts liés au change, à l’origine des fèves et aux règles de livraison.</p>
-<div id="d54dab63" class="cell" data-execution_count="7">
-<div class="cell-output cell-output-display" data-execution_count="7">
+<div id="6521e7e2" class="cell" data-execution_count="8">
+<div class="cell-output cell-output-display" data-execution_count="8">
 <ul><li>Transmission : les rendements du même jour sont corrélés à 0,89. Les corrélations d'un jour sur l'autre sont nulles (0,014 de New York vers Londres, 0,004 de Londres vers New York) : aucun marché ne précède l'autre de façon exploitable à un jour.</li>
 <li>Relation de long terme (cointégration, Londres converti en dollars) : instable selon la méthode et la période. L'ajustement se fait des deux côtés, ce qui ne permet pas de désigner un marché directeur.</li></ul>
 <div class="table-large">
@@ -495,9 +500,14 @@ ul.task-list li input[type="checkbox"] {
 <div class="v3-source">
 <p>Données Bloomberg sous licence (prix de Londres, série négociable, change)&nbsp;: seuls des résultats agrégés sont publiés, ce qui explique l’absence de graphique des prix de Londres. Le suivi en temps réel de cette piste demanderait une autre source de prix de Londres.</p>
 </div>
-<div id="f9add411" class="cell" data-execution_count="8">
-<div class="cell-output cell-output-display" data-execution_count="8">
+<div id="0d4f2202" class="cell" data-execution_count="9">
+<div class="cell-output cell-output-display" data-execution_count="9">
 <script src="v3/donnees/donnees_risque.js"></script><script src="v3/v3.js"></script>
+</div>
+</div>
+<div id="8015bad8" class="cell" data-execution_count="10">
+<div class="cell-output cell-output-display" data-execution_count="10">
+<div class="v3-acces v3-suite"><a href="./laboratoire.html"><b>Étape suivante : Laboratoire de recherche →</b><span>D’autres modèles et d’autres données changent-ils la conclusion ?</span></a></div>
 </div>
 </div>
 

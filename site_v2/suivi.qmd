@@ -18,6 +18,10 @@ import _lib3 as W
 ```
 
 ```{python}
+W.fil('suivi')
+```
+
+```{python}
 W.fraicheur()
 ```
 
@@ -63,4 +67,8 @@ W.suivi_performances()
 
 ```{python}
 W.scripts("donnees_suivi.js", outils=("suivi.js",))
+```
+
+```{python}
+W.suite('suivi')
 ```

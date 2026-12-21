@@ -15,6 +15,10 @@ G = V.faits()
 import _lib3 as W
 ```
 
+```{python}
+W.fil('selection')
+```
+
 ::: {.v3-bandeau .maj}
 [V3 update, December 2026]{.etiquette}
 
@@ -135,4 +139,8 @@ A brown dot to the left of the grey one means the family is kept less often than
 
 ```{python}
 L.tab_bruit()
+```
+
+```{python}
+W.suite('selection')
 ```

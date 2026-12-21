@@ -43,7 +43,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-a00e61628dd37d3f3abc8d141efcc722.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-c8b2a2b323c7975254803c38e4ace771.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -215,8 +215,13 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<div id="79628027" class="cell" data-execution_count="2">
+<div id="a7fa4a47" class="cell" data-execution_count="2">
 <div class="cell-output cell-output-display" data-execution_count="2">
+<div class="v3-fil"><p class="t">Approach, step 11 of 12: Forecast in probabilities</p><nav class="pts" aria-label="Steps of the approach"><a class="" href="./fondamentaux.html" title="1. Understand the market">1</a><a class="" href="./historique.html" title="2. Identify the drivers">2</a><a class="" href="./donnees.html#hypotheses" title="3. State hypotheses">3</a><a class="" href="./donnees.html" title="4. Collect the data">4</a><a class="" href="./selection.html" title="5. Select the variables">5</a><a class="" href="./regression.html" title="6. Estimate the models">6</a><a class="" href="./interpretation.html" title="7. Interpret">7</a><a class="" href="./evaluation.html" title="8. Test forecasting">8</a><a class="" href="./laboratoire.html#chronologie" title="9. Explore other methods">9</a><a class="" href="./laboratoire.html#conclusions" title="10. Learn from failures">10</a><a class="on" href="./previsions.html" title="11. Forecast in probabilities">11</a><a class="" href="./suivi.html" title="12. Validate in real time">12</a></nav><details class="v3-methode v3-fiche"><summary>Reading sheet for this page</summary><dl><dt>Question</dt><dd>How much is the price likely to move, and with what probability?</dd><dt>Economic relevance</dt><dd>For a producer, trader or chocolate maker, the likely size of moves guides margins, hedges and purchases.</dd><dt>Data</dt><dd>Public CC=F prices updated every evening; validation on the tradable series 2012-2026.</dd><dt>Method</dt><dd>HAR engine, filtered residual distribution, no drift; CRPS and Brier scores; comparison with GARCH and EWMA.</dd><dt>Results</dt><dd>Intervals well calibrated in the short term but no better than GARCH or EWMA; high-volatility probability (P7) clearly better than the benchmarks.</dd><dt>Interpretation</dt><dd>Volatility persists: this is what makes risk partly predictable.</dd><dt>Limits</dt><dd>No direction; intervals too narrow in a crisis; not investment advice.</dd><dt>Place in the project</dt><dd>Before: <a href="./laboratoire.html">Research Lab</a> · Next: <a href="./suivi.html">Live tracking</a></dd></dl></details></div>
+</div>
+</div>
+<div id="541a66ec" class="cell" data-execution_count="3">
+<div class="cell-output cell-output-display" data-execution_count="3">
 <script src="../v3/fraicheur.js" data-derniere="2026-12-18" data-max="4" data-calcul="2026-12-20 16:59:13 UTC"></script>
 </div>
 </div>
@@ -225,8 +230,8 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <section id="synthese" class="level2">
 <h2 class="anchored" data-anchor-id="synthese">Forecast summary</h2>
-<div id="44df2daf" class="cell" data-execution_count="3">
-<div class="cell-output cell-output-display" data-execution_count="3">
+<div id="a0f0b7b9" class="cell" data-execution_count="4">
+<div class="cell-output cell-output-display" data-execution_count="4">
 <div class="v3-tuiles">
 <div class="v3-tuile forte"><div class="t">Latest available price</div><div class="v">5,658 $/t</div><div class="s">close of December 18, 2026 (New York, 1:30 pm)</div></div>
 <div class="v3-tuile"><div class="t">Forecasts computed on</div><div class="v">2026-12-20</div><div class="s">2026 · actual computation time</div></div>
@@ -240,8 +245,8 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="eventail" class="level2">
 <h2 class="anchored" data-anchor-id="eventail">Fan chart of future prices</h2>
-<div id="5e05bf04" class="cell" data-execution_count="4">
-<div class="cell-output cell-output-display" data-execution_count="4">
+<div id="903109c8" class="cell" data-execution_count="5">
+<div class="cell-output cell-output-display" data-execution_count="5">
 <p class="titre-fig">Cocoa in New York (CC=F): closing price and prediction intervals at 1, 5 and 20 sessions</p><div class="v3-graph" id="v3-eventail"></div>
 <div class="v3-legende"><span><i class="trait" style="background:#22201d"></i>closing price</span><span><i style="background:rgba(154,85,40,.40)"></i>50%</span><span><i style="background:rgba(154,85,40,.24)"></i>80%</span><span><i style="background:rgba(154,85,40,.13)"></i>95%</span><span><i class="trait" style="background:#9a5528"></i>central reference path (unchanged price)</span></div>
 <p class="v3-source">$/t. Source: Yahoo Finance (CC=F), site computations. The bands join the starting point to the intervals computed at the evaluated horizons only (1, 5 and 20 sessions): between two horizons the drawing is a simple link, and nothing is extended beyond 20 sessions. Hover over a horizon to see its quantiles.</p>
@@ -250,8 +255,8 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="distributions" class="level2">
 <h2 class="anchored" data-anchor-id="distributions">Distribution of future prices</h2>
-<div id="1f8400d0" class="cell" data-execution_count="5">
-<div class="cell-output cell-output-display" data-execution_count="5">
+<div id="6a4d09b6" class="cell" data-execution_count="6">
+<div class="cell-output cell-output-display" data-execution_count="6">
 <p class="titre-fig">Density of the price at the horizon, by horizon</p><div class="v3-graph" id="v3-distributions"></div>
 <div class="v3-legende"><span><i style="background:#c69a78"></i>1 session</span><span><i style="background:#9a5528"></i>5 sessions</span><span><i style="background:#2f6690"></i>20 sessions</span></div>
 <p class="v3-source">Exceedance probability: probability that the closing price at the horizon is above each level. Density: estimated from the 199 forecast quantiles, smoothed. Short ticks at the bottom: 10%, 50% and 90% quantiles. Hovering shows, for each horizon, the probability of ending above or below the price pointed at. The spread widens with the horizon, roughly as the square root of the number of sessions.</p>
@@ -398,8 +403,8 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="volatilite" class="level2">
 <h2 class="anchored" data-anchor-id="volatilite">Risk of high volatility over the next 20 sessions</h2>
-<div id="19b73d73" class="cell" data-execution_count="6">
-<div class="cell-output cell-output-display" data-execution_count="6">
+<div id="95a21a0a" class="cell" data-execution_count="7">
+<div class="cell-output cell-output-display" data-execution_count="7">
 <div class="v3-tuiles">
 <div class="v3-tuile forte"><div class="t">Estimated probability</div><div class="v">49%</div><div class="s">computed on December 20, 2026</div></div>
 <div class="v3-tuile"><div class="t">Horizon</div><div class="v">20 sessions</div><div class="s">about one month of trading</div></div>
@@ -523,8 +528,8 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>The price at the horizon</strong>: where will the price be at the close of the last session of the horizon?</li>
 <li><strong>The price reached at any time</strong>: will the price touch the level at least once along the way, even if it comes back afterwards?</li>
 </ul>
-<div id="e70b8369" class="cell" data-execution_count="7">
-<div class="cell-output cell-output-display" data-execution_count="7">
+<div id="8de668f2" class="cell" data-execution_count="8">
+<div class="cell-output cell-output-display" data-execution_count="8">
 <p>The second probability is always at least the first. Over 2012-2026 (New York tradable series, 20 sessions), a ±10% move was reached during the period in 38% of cases, against 19% at the horizon: about twice as often.</p>
 <div id="v3-calculateur"></div>
 </div>
@@ -540,8 +545,8 @@ ul.task-list li input[type="checkbox"] {
 <div class="v3-bandeau">
 <p>The HAR engine is well calibrated: its 80% and 95% intervals contain roughly 80% and 95% of returns. But it does no better than a GARCH(1,1) or a simple EWMA: CRPS differences stay below 0.2% and none is significant (tests P1 to P3). It clearly beats only the fixed historical distribution, a benchmark that is too easy.</p>
 </div>
-<div id="37394634" class="cell" data-execution_count="8">
-<div class="cell-output cell-output-display" data-execution_count="8">
+<div id="b6c27250" class="cell" data-execution_count="9">
+<div class="cell-output cell-output-display" data-execution_count="9">
 <div class="table-large">
 <table class="res caption-top table table-sm table-striped small">
 <caption>New York tradable series, log returns, 2012-2026</caption>
@@ -844,9 +849,14 @@ ul.task-list li input[type="checkbox"] {
 <li>Real-time tracking only starts on 20 December 2026: see <a href="./suivi.html">live forecast tracking</a>.</li>
 <li>This is not investment advice.</li>
 </ul>
-<div id="df31419c" class="cell" data-execution_count="9">
-<div class="cell-output cell-output-display" data-execution_count="9">
+<div id="ca24d673" class="cell" data-execution_count="10">
+<div class="cell-output cell-output-display" data-execution_count="10">
 <script src="../v3/donnees/donnees_prevision.js"></script><script src="../v3/donnees/donnees_risque.js"></script><script src="../v3/v3.js"></script>
+</div>
+</div>
+<div id="627a2784" class="cell" data-execution_count="11">
+<div class="cell-output cell-output-display" data-execution_count="11">
+<div class="v3-acces v3-suite"><a href="./suivi.html"><b>Next step : Live tracking →</b><span>Do the forecasts hold in real time?</span></a></div>
 </div>
 </div>
 

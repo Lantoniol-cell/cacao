@@ -326,8 +326,8 @@ The table shows every variable kept in at least 5 years for the same return or v
 ## Families compared
 """),
     C("L.tab_verdict()"),
-    note("Taux : part des variables de la famille retenues, sur l’ensemble des années et des horizons. Bruit : même calcul avec une cible décalée. Seules les variables disponibles au moins 8 années sont comptées comme meilleures variables.",
-         "Rate: share of the family’s variables kept, over all years and horizons. Noise: same calculation with a shifted target. Only variables available in at least 8 years can be listed as most frequent."),
+    note("Variables testées : variables entrées dans le LASSO au moins une année, soit 273 des 287 candidates ; les 14 autres ont été écartées chaque année par le prétraitement (corrélation supérieure à 0,95 ou données insuffisantes), d’où 125 variables climatiques ici contre 132 candidates sur la page Données. Taux : part des variables de la famille retenues, sur l’ensemble des années et des horizons. Bruit : même calcul avec une cible décalée. Seules les variables disponibles au moins 8 années sont comptées comme meilleures variables.",
+         "Variables tested: variables that entered the LASSO in at least one year, i.e. 273 of the 287 candidates; the other 14 were removed every year by preprocessing (correlation above 0.95 or insufficient data), hence 125 climate variables here against 132 candidates on the Data page. Rate: share of the family’s variables kept, over all years and horizons. Noise: same calculation with a shifted target. Only variables available in at least 8 years can be listed as most frequent."),
     ("""- **Marchés et finance** est la seule famille au-dessus du bruit, de peu, et surtout grâce au passé du cacao lui-même.
 - **Climat, production, biodiversité** ne dépassent pas le bruit. Les données de production sont annuelles et publiées tard ; la météo est suivie par tous les acteurs du marché. Une information déjà connue peut être déjà dans le prix.
 - **Géopolitique** : les indices mondiaux ou nationaux captent sans doute mal les décisions propres au cacao, comme le prix garanti aux planteurs.
@@ -437,7 +437,7 @@ Finding nothing is not enough: the method must also be able to find something. T
 - **La période finale n’est pas totalement vierge.** Une version précédente du projet, fondée sur des arbres de décision, avait déjà été évaluée sur 2010-2026. Les règles du LASSO ont été écrites après ces résultats, mais avant tout calcul du LASSO.
 - **Peu de fenêtres longues.** À 120 séances, 2022-2026 ne contient que 9 périodes indépendantes.
 - **Modèles linéaires.** Un effet de seuil, comme une sécheresse extrême, peut leur échapper.
-- **Facteurs absents.** Stocks certifiés, maladie du swollen shoot, prix garantis aux planteurs et orpaillage ne sont pas mesurés ici.
+- **Facteurs absents de l’étude V2.** Maladie du swollen shoot, prix garantis aux planteurs et orpaillage ne sont pas mesurés. Les stocks certifiés ICE, absents de la V2, ont été ajoutés ensuite dans le laboratoire Cacao Fundamentals.
 - **Prévision, pas causalité.** L’absence de pouvoir prédictif ne prouve pas l’absence d’effet.
 - **Ce n’est pas un conseil d’investissement.**
 
@@ -468,7 +468,7 @@ Projet individuel du cours de machine learning en finance (emlyon). Le code, les
 - **The final period is not fully untouched.** An earlier version of the project, based on decision trees, had already been evaluated on 2010–2026. The LASSO rules were written after those results, but before any LASSO computation.
 - **Few long windows.** At 120 sessions, 2022–2026 only contains 9 independent periods.
 - **Linear models.** A threshold effect, such as an extreme drought, may escape them.
-- **Missing factors.** Certified stocks, swollen shoot disease, prices guaranteed to farmers and illegal gold mining are not measured here.
+- **Factors missing from the V2 study.** Swollen shoot disease, prices guaranteed to farmers and illegal gold mining are not measured. ICE certified stocks, absent from V2, were added later in the Cacao Fundamentals lab.
 - **Forecasting, not causality.** No predictive power does not prove no effect.
 - **This is not investment advice.**
 
