@@ -572,7 +572,7 @@ def antic_londres():
 
 
 # =========================================================================== encadres des pages existantes
-def accueil_tableau_de_bord():
+def accueil_tableau_de_bord(conclusions=True):
     p, D_ = P(), D()
     h20 = p["horizons"]["20"]
     q = h20["prix_quantiles"]
@@ -587,6 +587,9 @@ def accueil_tableau_de_bord():
         tuile(T("Forte volatilité, 20 prochaines séances", "High volatility, next 20 sessions"), pc(h20["p_volatilite_haute"], 0), T(f"probabilité estimée ; fréquence historique {pc(h20['frequence_historique_volatilite_haute'], 0)}", f"estimated probability; historical frequency {pc(h20['frequence_historique_volatilite_haute'], 0)}"), True, "previsions.html#volatilite"),
         tuile(T("Intervalle à 80 %, 20 séances", "80% interval, 20 sessions"), f"{nf(q['0.100'])} – {nf(q['0.900'])}", T("$/t, sans direction supposée", "$/t, no direction assumed"), False, "previsions.html#eventail"),
         tuile(T(f"Solde mondial {ic['campagne']} (ICCO)", f"World balance {ic['campagne']} (ICCO)"), nf(ic["solde_3"]) + " kt", T(f"stocks/broyages {nf(ic['ratio_3'], 1)} % ; bulletin du {date_longue(str(ic['date'])[:10])}", f"stocks/grindings {nf(ic['ratio_3'], 1)}%; bulletin of {date_longue(str(ic['date'])[:10])}"), False, "fondamentaux.html")])
+    if not conclusions:
+        return H(f'<div class="v3-tuiles">{tuiles}</div>',
+                 source(T(f"Prévisions calculées le {horodatage(p['genere_le_utc'])} à partir de la clôture du {date_longue(p['date_reference'])}. Données Yahoo Finance (CC=F, retardées) et bulletins de l'ICCO.", f"Forecasts computed on {horodatage(p['genere_le_utc'])} from the close of {date_longue(p['date_reference'])}. Yahoo Finance data (CC=F, delayed) and ICCO bulletins.")))
     return H(
         bandeau(T("Le site ne prétend pas connaître la direction future du prix : aucun des modèles testés ne la prévoit de façon démontrée. Les chiffres ci-dessous décrivent l'état du marché et l'ampleur probable des mouvements.", "The site does not claim to know the future direction of the price: none of the tested models forecasts it in a demonstrated way. The figures below describe the state of the market and the likely size of moves."), classe=""),
         f'<div class="v3-tuiles">{tuiles}</div>',
@@ -666,3 +669,4 @@ def methode_v3():
 
 # Page Laboratoire : contenus pedagogiques (voir _labo3.py).
 from _labo3 import *  # noqa: E402,F401,F403
+from _accueil3 import *  # noqa: E402,F401,F403

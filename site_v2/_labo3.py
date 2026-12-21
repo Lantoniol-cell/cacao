@@ -61,10 +61,10 @@ def v1():
     return {"cibles": len(gb), "gb": int(gb.bat_benchmark.sum()), "rf": int(rf.bat_benchmark.sum())}
 
 
-def terme(cle, mot=None):
-    """Terme technique : definition au survol (title) et lien vers le glossaire."""
+def terme(cle, mot=None, page=""):
+    """Terme technique : definition au survol (title) et lien vers le glossaire (page Laboratoire)."""
     g = GLOSSAIRE[cle]
-    return f'<a class="v3-terme" href="#g-{cle}" title="{e(T(*g[1]))}">{mot or T(*g[0])}</a>'
+    return f'<a class="v3-terme" href="{page}#g-{cle}" title="{e(T(*g[1]))}">{mot or T(*g[0])}</a>'
 
 
 # --------------------------------------------------------------------------- niveau 1

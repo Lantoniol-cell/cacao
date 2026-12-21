@@ -136,3 +136,24 @@ ol.v3-refs li { font-size: .86rem; line-height: 1.45; margin-bottom: .3rem; }
 ol.v3-refs .usage { color: var(--v3-gris); }
 @media (max-width: 600px) { .v3-barres .ligne, .v3-barres.divergent .ligne { grid-template-columns: 1fr 7rem; } .v3-barres .ligne .nom { grid-column: 1 / -1; } }
 .v3-notes { font-size: .84rem; color: var(--v3-gris); line-height: 1.5; margin: .3rem 0 1rem; }
+/* page d'accueil : parcours, resultats positifs et negatifs, plan du site, definitions */
+ol.v3-parcours { counter-reset: etape; list-style: none; padding: 0; margin: .4rem 0 1.4rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .5rem; }
+ol.v3-parcours li { counter-increment: etape; border: 1px solid var(--v3-ligne); border-radius: 6px; padding: .5rem .7rem .55rem 2.4rem; position: relative; background: #fff; font-size: .9rem; line-height: 1.4; }
+ol.v3-parcours li::before { content: counter(etape); position: absolute; left: .7rem; top: .5rem; width: 1.3rem; height: 1.3rem; border-radius: 50%; background: var(--v3-brun); color: #fff; font-size: .75rem; text-align: center; line-height: 1.3rem; }
+ol.v3-parcours li a { font-weight: 600; text-decoration: none; display: block; }
+ol.v3-parcours li span { color: var(--v3-gris); font-size: .83rem; }
+ol.v3-chrono.compact li { padding-bottom: .7rem; }
+ol.v3-chrono .compte { font-family: inherit; font-weight: 400; font-size: .8rem; color: var(--v3-gris); margin-left: .3rem; }
+ol.v3-chrono p.titre a { text-decoration: none; }
+.v3-deux { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: .8rem; margin: .8rem 0 .4rem; }
+.v3-deux > div { border: 1px solid var(--v3-ligne); border-radius: 6px; padding: .6rem .9rem; background: #fff; }
+.v3-deux > div.pos { border-top: 3px solid var(--v3-bleu); }
+.v3-deux > div.neg { border-top: 3px solid var(--v3-brun-clair); }
+.v3-deux p.q { font-family: Georgia, serif; font-size: 1.08rem; font-weight: 600; margin: .1rem 0 .3rem; }
+.v3-deux ul { padding-left: 1.1rem; margin: 0; }
+.v3-deux li { font-size: .92rem; line-height: 1.5; margin-bottom: .35rem; }
+table.v3-def td { vertical-align: top; font-size: .9rem; line-height: 1.45; }
+table.v3-def td:first-child { white-space: nowrap; }
+.v3-plan { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: .8rem; margin: .6rem 0 1rem; }
+.v3-plan p.q { font-weight: 600; color: var(--v3-brun); font-size: .85rem; text-transform: uppercase; letter-spacing: .04em; margin-bottom: .3rem; }
+.v3-plan ul { list-style: none; padding: 0; margin: 0; font-size: .92rem; line-height: 1.7; }

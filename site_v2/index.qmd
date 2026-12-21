@@ -1,6 +1,6 @@
 ---
-title: "Le prix du cacao : l’expliquer, le prévoir ?"
-subtitle: "Étude des contrats à terme de New York, 2005-2026"
+title: "Le prix du cacao : comprendre, prévoir, anticiper"
+subtitle: "Projet de recherche sur les contrats à terme de New York, 2005-2026"
 execute:
   freeze: false
 ---
@@ -17,27 +17,93 @@ G = V.faits()
 import _lib3 as W
 ```
 
-## Tableau de bord {#tableau-de-bord}
-
-```{python}
-W.accueil_tableau_de_bord()
-```
-
 ```{python}
 W.fraicheur()
 ```
 
-::: {.reponse}
-Aucun des modèles testés ne prévoit, de façon démontrée, le prix du cacao mieux que l’hypothèse « le prix ne bouge pas ». Sa volatilité, elle, est en partie prévisible, surtout à partir de son propre passé.
-:::
+```{python}
+W.acc_reponse()
+```
 
 ```{python}
-L.chiffres([
-  (L.nb(G['dernier'], 0) + " $/t", "dernier prix de l’étude, le " + G['date']),
-  (f"0 / {G['n_modeles']}", "combinaison de modèle, de cible et d’horizon remplit toutes les conditions de réussite"),
-  (L.pc(G['har20']), "de la volatilité à 20 séances expliquée hors échantillon par un modèle simple, le HAR"),
-])
+W.acc_niveaux()
 ```
+
+## En 30 secondes {#essentiel}
+
+```{python}
+W.acc_ambitions()
+```
+
+```{python}
+W.acc_parcours()
+```
+
+## Le marché aujourd’hui {#tableau-de-bord}
+
+```{python}
+W.acc_marche_note()
+```
+
+```{python}
+W.accueil_tableau_de_bord(conclusions=False)
+```
+
+## En 3 minutes {#trois-minutes}
+
+### Contexte et problématique {#contexte}
+
+```{python}
+W.acc_contexte()
+```
+
+### La démarche : cinq programmes {#programmes}
+
+```{python}
+W.acc_programmes()
+```
+
+### Les chiffres clés et leur définition {#chiffres}
+
+```{python}
+W.acc_chiffres()
+```
+
+### Les principaux résultats {#resultats}
+
+```{python}
+W.acc_resultats()
+```
+
+### Pourquoi la direction n’a pas pu être prévue {#direction}
+
+```{python}
+W.acc_direction()
+```
+
+### Les applications {#applications}
+
+```{python}
+W.acc_applications()
+```
+
+## En profondeur {#profondeur}
+
+### Repères pour lire les chiffres {#reperes}
+
+```{python}
+W.acc_reperes()
+```
+
+### Limites des conclusions {#limites}
+
+```{python}
+W.acc_limites()
+```
+
+### La première étude (V2) en détail {#etude-v2}
+
+L’étude V2 (LASSO, régression et modèles économétriques) a posé les bases du projet ; ses résultats s’arrêtent au 3 novembre 2026. Les réponses ci-dessous intègrent les réexamens des laboratoires.
 
 ```{python}
 L.montrer(V.fig_prix_regime())
@@ -47,19 +113,19 @@ L.montrer(V.fig_prix_regime())
 Prix de clôture de CC=F (Yahoo Finance). En beige : probabilité du régime agité supérieure à 50 %, calculée avec les seules données connues à la date.
 :::
 
-## Les réponses en bref
+#### Les réponses en bref {#reponses}
 
 ```{python}
-V.tab_constats()
+W.acc_constats()
 ```
 
-## Deux questions à ne pas confondre
+#### Deux questions à ne pas confondre
 
 **Expliquer** : qu’est-ce qui a accompagné les mouvements passés ? Un modèle peut s’ajuster au passé parce qu’il l’a déjà vu. **Prévoir** : qu’aurait-on pu annoncer avec les seules informations publiées à l’époque ? Sur ce site, seul le second cas est appelé une prévision.
 
 Le rendement (de combien le prix bouge), le sens (hausse ou baisse) et la volatilité (avec quelle agitation) sont aussi trois problèmes différents, avec des modèles séparés.
 
-## La méthode de base
+#### La méthode de base
 
 1. Le **LASSO** trie 287 variables économiques, financières, climatiques, géopolitiques et agricoles.
 2. Une **régression linéaire** mesure l’effet de celles qui restent.
@@ -67,6 +133,12 @@ Le rendement (de combien le prix bouge), le sens (hausse ou baisse) et la volati
 
 D’autres modèles ont ensuite été comparés à cette base : séries temporelles, régimes, fondamentaux et combinaisons.
 
-## Ce que l’étude ne dit pas
+#### Ce que l’étude ne dit pas
 
 Elle ne prouve pas que le climat ou l’offre sont sans effet sur le cacao. Elle montre que ces données publiques, une fois publiées, n’ont pas aidé à prévoir le prix. Un signal faible à long horizon a pu passer inaperçu : le [test de puissance](methode.qmd#quelle-taille-de-signal-peut-on-détecter) en donne la mesure.
+
+### Plan du site {#plan}
+
+```{python}
+W.acc_plan()
+```

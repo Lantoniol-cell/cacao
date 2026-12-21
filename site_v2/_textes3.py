@@ -259,11 +259,6 @@ def maj(fr: str, en: str) -> tuple[str, str]:
 
 
 AJOUTS = {
-    "index": [
-        ("debut", W("fraicheur()")),
-        ("debut", (h2("Tableau de bord", "Dashboard", "tableau-de-bord")[0] + "\n" + code("W.accueil_tableau_de_bord()"),
-                                   h2("Tableau de bord", "Dashboard", "tableau-de-bord")[1] + "\n" + code("W.accueil_tableau_de_bord()"))),
-    ],
     "prevision": [("debut", maj("Les fourchettes de cette page sont figées au 3 novembre 2026 (fin de l’étude V2) : elles servent à juger les modèles sur le passé. Les prévisions à jour, recalculées à partir du dernier cours, sont sur la page [Prévisions & Risques](previsions.qmd).",
                                 "The ranges on this page are frozen at 3 November 2026 (end of the V2 study): they are used to judge the models on past data. Up-to-date forecasts, recomputed from the latest price, are on the [Forecasts & Risk](previsions.qmd) page."))],
     "evaluation": [("debut", W("evaluation_maj()"))],
@@ -298,3 +293,49 @@ AJOUTS = {
 }
 # pages selection et interpretation : meme encadre que regression
 AJOUTS["selection"] = AJOUTS["interpretation"] = AJOUTS["regression"]
+
+
+# =========================================================================================== accueil
+from _textes2 import P as _P2  # noqa: E402
+
+_v2 = _P2["index"][2]
+_v2_texte = tuple(x.replace("\n## ", "\n#### ").replace("## ", "#### ", 1) for x in _v2[6])
+P3["index"] = (("Le prix du cacao : comprendre, prévoir, anticiper", "The price of cocoa: understand, forecast, anticipate"),
+               ("Projet de recherche sur les contrats à terme de New York, 2005-2026", "A research project on New York cocoa futures, 2005-2026"), [
+    W("fraicheur()"),
+    W("acc_reponse()"),
+    W("acc_niveaux()"),
+    h2("En 30 secondes", "In 30 seconds", "essentiel"),
+    W("acc_ambitions()"),
+    W("acc_parcours()"),
+    h2("Le marché aujourd’hui", "The market today", "tableau-de-bord"),
+    W("acc_marche_note()"),
+    W("accueil_tableau_de_bord(conclusions=False)"),
+    h2("En 3 minutes", "In 3 minutes", "trois-minutes"),
+    h3("Contexte et problématique", "Context and research question", "contexte"),
+    W("acc_contexte()"),
+    h3("La démarche : cinq programmes", "The approach: five programmes", "programmes"),
+    W("acc_programmes()"),
+    h3("Les chiffres clés et leur définition", "Key figures and their definition", "chiffres"),
+    W("acc_chiffres()"),
+    h3("Les principaux résultats", "The main results", "resultats"),
+    W("acc_resultats()"),
+    h3("Pourquoi la direction n’a pas pu être prévue", "Why the direction could not be forecast", "direction"),
+    W("acc_direction()"),
+    h3("Les applications", "Applications", "applications"),
+    W("acc_applications()"),
+    h2("En profondeur", "In depth", "profondeur"),
+    h3("Repères pour lire les chiffres", "Reference points for reading the figures", "reperes"),
+    W("acc_reperes()"),
+    h3("Limites des conclusions", "Limits of the conclusions", "limites"),
+    W("acc_limites()"),
+    h3("La première étude (V2) en détail", "The first study (V2) in detail", "etude-v2"),
+    ("L’étude V2 (LASSO, régression et modèles économétriques) a posé les bases du projet ; ses résultats s’arrêtent au 3 novembre 2026. Les réponses ci-dessous intègrent les réexamens des laboratoires.\n",
+     "The V2 study (LASSO, regression and econometric models) laid the project's foundations; its results stop on 3 November 2026. The answers below include the labs' re-examinations.\n"),
+    _v2[2], _v2[3],
+    h4("Les réponses en bref", "The answers in brief", "reponses"),
+    W("acc_constats()"),
+    _v2_texte,
+    h3("Plan du site", "Site map", "plan"),
+    W("acc_plan()"),
+])
