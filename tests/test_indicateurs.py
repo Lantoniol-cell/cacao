@@ -4,7 +4,7 @@ import pandas as pd
 import pytest
 
 from cacao.indicateurs import ecarts_moyennes, prevision_har, regime
-from cacao.marche import controler, fusionner
+from cacao.marche import controler, fusionner, prix_nuls_en_manquants, resume
 
 
 def prix(n=800, graine=0):
@@ -52,3 +52,14 @@ def test_controle_et_fusion_des_cours():
     reglement = a.copy()
     reglement.loc[i[1], "Close"] = 3.5  # reglement au-dessus du plus haut : signale, pas rejete
     assert controler(reglement) == []
+
+
+def test_prix_nuls_deviennent_manquants_sans_toucher_la_cloture():
+    idx = pd.bdate_range("2026-12-16", periods=3)
+    df = pd.DataFrame({"Open": [5163.0, 0.0, 5818.0], "High": [5221.0, 5655.0, 0.0], "Low": [5043.0, 5370.0, 5599.0],
+                       "Close": [5195.0, 5658.0, 5710.0], "Volume": [1.0, 2.0, 3.0]}, index=idx)
+    propre = prix_nuls_en_manquants(df)
+    assert np.isnan(propre["Open"].iloc[1]) and np.isnan(propre["High"].iloc[2])
+    pd.testing.assert_series_equal(propre["Close"], df["Close"])
+    assert controler(propre) == []
+    assert resume(propre.iloc[:2])["ouverture"] is None

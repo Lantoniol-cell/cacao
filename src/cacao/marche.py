@@ -23,6 +23,18 @@ def telecharger(debut: str) -> pd.DataFrame:
     return df[COLONNES].astype(float)
 
 
+def prix_nuls_en_manquants(df: pd.DataFrame) -> pd.DataFrame:
+    """Ouverture, plus haut ou plus bas a 0 (ou negatif) : valeur absente chez Yahoo, mise en manquante.
+
+    Exemple : la seance du 2026-12-18 arrive avec une ouverture a 0, qui dessinait une bougie partant de 0.
+    La cloture n'est pas concernee : une cloture non positive reste une anomalie bloquante (voir controler).
+    """
+    df = df.copy()
+    for c in ("Open", "High", "Low"):
+        df[c] = df[c].where(df[c] > 0)
+    return df
+
+
 def controler(df: pd.DataFrame) -> list[str]:
     """Anomalies bloquantes : la table est alors rejetee. Vide si tout va bien."""
     pb = []
@@ -65,6 +77,7 @@ def mettre_a_jour(chemin: Path, debut: str = "2005-01-01") -> tuple[pd.DataFrame
     else:
         df = telecharger(debut)
         ajout = len(df)
+    df = prix_nuls_en_manquants(df)
     pb = controler(df)
     if pb:
         raise ValueError(f"Cours {TICKER} rejetes : {', '.join(pb)}")
@@ -72,12 +85,17 @@ def mettre_a_jour(chemin: Path, debut: str = "2005-01-01") -> tuple[pd.DataFrame
     return df, ajout
 
 
+def _valeur(x: float) -> float | None:
+    """None si la source n'a pas fourni la valeur (NaN), pour que les pages affichent « non fournie »."""
+    return None if pd.isna(x) else float(x)
+
+
 def resume(df: pd.DataFrame) -> dict:
     """Chiffres cles de la derniere seance. Volume nul : seance probablement encore provisoire."""
     d, p = df.iloc[-1], df.iloc[-2]
     an = df.loc[df.index > df.index[-1] - pd.Timedelta(days=365), "Close"]
     return {"date": df.index[-1], "dernier": d["Close"], "veille": p["Close"],
-            "variation_pct": (d["Close"] / p["Close"] - 1) * 100, "ouverture": d["Open"], "haut": d["High"],
-            "bas": d["Low"], "volume": d["Volume"], "provisoire": bool(d["Volume"] == 0 or np.isnan(d["Volume"])),
+            "variation_pct": (d["Close"] / p["Close"] - 1) * 100, "ouverture": _valeur(d["Open"]), "haut": _valeur(d["High"]),
+            "bas": _valeur(d["Low"]), "volume": d["Volume"], "provisoire": bool(d["Volume"] == 0 or np.isnan(d["Volume"])),
             "haut_52s": an.max(), "bas_52s": an.min(),
             "variation_1an_pct": (d["Close"] / an.iloc[0] - 1) * 100}

@@ -4,7 +4,7 @@ format:
   dashboard:
     orientation: rows
     scrolling: true
-    include-after-body: _langue.html
+    include-after-body: [_langue.html, _boutons_plotly.html]
 execute:
   freeze: false
 ---
@@ -121,7 +121,7 @@ dict(color="light", value="Agité" if etat["regime_agite"] else "Calme")
 ## Row {height=120px}
 
 ```{python}
-Markdown(f"Séance du **{date_cours}** : ouverture {nombre(r['ouverture']) if r['ouverture'] else 'non fournie par la source'}, plus haut {nombre(r['haut'])}, plus bas {nombre(r['bas'])}, "
+Markdown(f"Séance du **{date_cours}** : ouverture {nombre(r['ouverture']) if r['ouverture'] else 'non fournie par la source'}, plus haut {nombre(r['haut']) if r['haut'] else 'non fournie par la source'}, plus bas {nombre(r['bas']) if r['bas'] else 'non fournie par la source'}, "
          f"clôture {nombre(r['dernier'])} $/t, volume {nombre(r['volume'])} contrats. Sur un an, le cours est allé de {nombre(r['bas_52s'])} "
          f"à {nombre(r['haut_52s'])} $/t ({pct(r['variation_1an_pct'], signe=True)}). "
          f"**L'agitation prévue** est la volatilité annualisée : {pct(har['20']['prevision'] * 100)} signifie que le cours bouge "

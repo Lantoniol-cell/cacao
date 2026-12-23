@@ -1,0 +1,17 @@
+<script>
+// Boutons de periode des graphiques Plotly : au premier dessin, Plotly mesure leur texte avant
+// qu'il soit mesurable et garde cette mesure (largeur nulle), d'ou des boutons de 30 px au texte coupe.
+// Une fois la page et les polices chargees, un changement infime de taille de police force une nouvelle mesure.
+window.addEventListener('load', function () {
+  var pret = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+  pret.then(function () {
+    document.querySelectorAll('.js-plotly-plot').forEach(function (gd) {
+      ((gd.layout && gd.layout.updatemenus) || []).forEach(function (m, i) {
+        var maj = {};
+        maj['updatemenus[' + i + '].font.size'] = ((m.font && m.font.size) || 12) + 0.001;
+        Plotly.relayout(gd, maj);
+      });
+    });
+  });
+});
+</script>

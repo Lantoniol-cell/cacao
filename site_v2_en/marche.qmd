@@ -4,7 +4,7 @@ format:
   dashboard:
     orientation: rows
     scrolling: true
-    include-after-body: _langue.html
+    include-after-body: [_langue.html, _boutons_plotly.html]
 execute:
   freeze: false
 ---
@@ -121,7 +121,7 @@ dict(color="light", value="Turbulent" if etat["regime_agite"] else "Calm")
 ## Row {height=120px}
 
 ```{python}
-Markdown(f"Session of **{date_cours}**: open {nombre(r['ouverture']) if r['ouverture'] else 'not provided by the source'}, high {nombre(r['haut'])}, low {nombre(r['bas'])}, "
+Markdown(f"Session of **{date_cours}**: open {nombre(r['ouverture']) if r['ouverture'] else 'not provided by the source'}, high {nombre(r['haut']) if r['haut'] else 'not provided by the source'}, low {nombre(r['bas']) if r['bas'] else 'not provided by the source'}, "
          f"close {nombre(r['dernier'])} $/t, volume {nombre(r['volume'])} contracts. Over one year, the price ranged from {nombre(r['bas_52s'])} "
          f"to {nombre(r['haut_52s'])} $/t ({pct(r['variation_1an_pct'], signe=True)}). "
          f"**Expected turbulence** is annualised volatility: {pct(har['20']['prevision'] * 100)} means that the price moves "
