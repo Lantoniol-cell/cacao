@@ -217,7 +217,7 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<div id="9e289bcc" class="cell" data-execution_count="2">
+<div id="0b2dbd7a" class="cell" data-execution_count="2">
 <div class="cell-output cell-output-display" data-execution_count="2">
 <div class="v3-fil"><p class="t">Cross-cutting page: it applies to every step</p><nav class="pts" aria-label="Steps of the approach"><a class="" href="./fondamentaux.html" title="1. Understand the market">1</a><a class="" href="./historique.html" title="2. Identify the drivers">2</a><a class="" href="./donnees.html#hypotheses" title="3. State hypotheses">3</a><a class="" href="./donnees.html" title="4. Collect the data">4</a><a class="" href="./selection.html" title="5. Select the variables">5</a><a class="" href="./regression.html" title="6. Estimate the models">6</a><a class="" href="./interpretation.html" title="7. Interpret">7</a><a class="" href="./evaluation.html" title="8. Test forecasting">8</a><a class="" href="./laboratoire.html#chronologie" title="9. Explore other methods">9</a><a class="" href="./laboratoire.html#conclusions" title="10. Learn from failures">10</a><a class="" href="./previsions.html" title="11. Forecast in probabilities">11</a><a class="" href="./suivi.html" title="12. Validate in real time">12</a></nav><details class="v3-methode v3-fiche"><summary>Reading sheet for this page</summary><dl><dt>Question</dt><dd>How are the results obtained, and can they be trusted?</dd><dt>Economic relevance</dt><dd>Rules set before computation avoid finding what one is looking for.</dd><dt>Data</dt><dd>All project data; dated protocol (protocole.md); code and automated tests.</dd><dt>Method</dt><dd>No information from the future, chronological validation, robustness variants, power test.</dd><dt>Results</dt><dd>No variant changes the conclusion; a clear short-term effect would be detected, a weak long-term one may escape.</dd><dt>Interpretation</dt><dd>A negative result robust to the method is information, not a technical failure.</dd><dt>Limits</dt><dd>Final period reused, linear models, missing factors.</dd><dt>Place in the project</dt><dd>Before: <a href="./suivi.html">Live tracking</a></dd></dl></details></div>
 </div>
@@ -229,7 +229,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="do-the-lasso-results-hold-when-the-method-changes" class="level2">
 <h2 class="anchored" data-anchor-id="do-the-lasso-results-hold-when-the-method-changes">Do the LASSO results hold when the method changes?</h2>
 <p>Error gain against the historical mean (returns) or the HAR (volatility), over 2022–2026. Negative: the model does worse.</p>
-<div id="9d660775" class="cell" data-execution_count="3">
+<div id="3cfbac54" class="cell" data-execution_count="3">
 <div class="cell-output cell-output-display" data-execution_count="3">
 <div class="table-large">
 <table class="res caption-top table table-sm table-striped small">
@@ -329,7 +329,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="how-large-must-a-signal-be-to-be-detected" class="level2">
 <h2 class="anchored" data-anchor-id="how-large-must-a-signal-be-to-be-detected">How large must a signal be to be detected?</h2>
 <p>Finding nothing is not enough: the method must also be able to find something. The real variables are kept, but a target containing a known effect is <strong>simulated</strong>, and we check whether the LASSO recovers it. The table gives the share of the 200 trials in which the variable, or one from the same group, is kept.</p>
-<div id="1c217b07" class="cell" data-execution_count="4">
+<div id="eabcf419" class="cell" data-execution_count="4">
 <div class="cell-output cell-output-display" data-execution_count="4">
 <div class="table-large">
 <table class="res caption-top table table-sm table-striped small">
@@ -496,7 +496,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="documents" class="level2">
 <h2 class="anchored" data-anchor-id="documents">Protocols, decisions and references</h2>
-<div id="dfae5a61" class="cell" data-execution_count="5">
+<div id="fa612195" class="cell" data-execution_count="5">
 <div class="cell-output cell-output-display" data-execution_count="5">
 <nav class="v3-acces"><a href="./laboratoire.html#amendements"><b>Protocol amendments</b><span>date, timing (before or after a result) and content of each deviation from plan</span></a><a href="./laboratoire.html#limites"><b>Statistical limits</b><span>non-independent tests, reuse of 2022-2026, power</span></a><a href="./laboratoire.html#references"><b>References</b><span>method works and data sources cited</span></a><a href="./laboratoire.html#glossaire"><b>Glossary</b><span>LASSO, HAR, Holm, Brier, CRPS, walk-forward…</span></a><a href="./suivi.html#audit"><b>Registers and issue dates</b><span>prospective or retrospective status of each register</span></a></nav><p><b>Horizons.</b> Horizons are counted in trading sessions: 20 sessions are about one month, 60 about three months, 120 about six months. The fundamentals study (V2) speaks in months because its data (quarterly ICCO bulletins, annual FAOSTAT) change slowly; the other studies speak in sessions.</p><p class="v3-notes">The rules of each study are dated in protocole.md (main project, points 1 to 27) and in each lab's protocol; raw results are in outputs/metriques/ and in the lab folders.</p>
 </div>
@@ -509,7 +509,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="methodes-v3" class="level2">
 <h2 class="anchored" data-anchor-id="methodes-v3">V3 methods</h2>
-<div id="c8aea8a2" class="cell" data-execution_count="6">
+<div id="a1d923ec" class="cell" data-execution_count="6">
 <div class="cell-output cell-output-display" data-execution_count="6">
 <ul><li><b>Forecasting engine</b> : HAR regression of log future volatility on past volatilities (5, 20, 60 sessions), estimated on the whole public history; return distribution from filtered historical residuals; no drift. Version HAR-public-FHS 1.0.</li>
 <li><b>Data</b> : Yahoo Finance CC=F, updated each evening by the existing task. Contract-roll jumps are detected by a mechanical rule (volume back above 1,000 contracts after 3 sessions below 100); it reproduces the 106 jumps of the study dataset.</li>
@@ -518,7 +518,7 @@ ul.task-list li input[type="checkbox"] {
 <li><b>Results shown</b> : taken from the labs' result files, without new statistical computation; only aggregated results from licensed Bloomberg data are published.</li></ul>
 </div>
 </div>
-<div id="b494325f" class="cell" data-execution_count="7">
+<div id="071dcf39" class="cell" data-execution_count="7">
 <div class="cell-output cell-output-display" data-execution_count="7">
 <div class="v3-acces v3-suite"><a href="./index.html"><b>Back to home</b><span>Summary, reading path and site map</span></a></div>
 </div>
@@ -529,23 +529,14 @@ ul.task-list li input[type="checkbox"] {
 
 </main> <!-- /main -->
 <script>
-
 // Bouton de langue : pointe vers la meme page dans la version francaise (dossier parent).
-
 (function () {
-
   var page = location.pathname.split('/').pop() || 'index.html';
-
   document.querySelectorAll('a.nav-link').forEach(function (a) {
-
     if (a.textContent.trim() === 'Français') { a.href = '../' + page + location.hash; a.setAttribute('hreflang', 'fr'); }
-
   });
-
 })();
-
 </script>
-
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

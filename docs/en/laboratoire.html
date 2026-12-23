@@ -211,7 +211,7 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<div id="fc2e3d11" class="cell" data-execution_count="2">
+<div id="c0ab534a" class="cell" data-execution_count="2">
 <div class="cell-output cell-output-display" data-execution_count="2">
 <div class="v3-fil"><p class="t">Approach, steps 9 and 10 of 12: Explore other methods · Learn from failures</p><nav class="pts" aria-label="Steps of the approach"><a class="" href="./fondamentaux.html" title="1. Understand the market">1</a><a class="" href="./historique.html" title="2. Identify the drivers">2</a><a class="" href="./donnees.html#hypotheses" title="3. State hypotheses">3</a><a class="" href="./donnees.html" title="4. Collect the data">4</a><a class="" href="./selection.html" title="5. Select the variables">5</a><a class="" href="./regression.html" title="6. Estimate the models">6</a><a class="" href="./interpretation.html" title="7. Interpret">7</a><a class="" href="./evaluation.html" title="8. Test forecasting">8</a><a class="on" href="./laboratoire.html#chronologie" title="9. Explore other methods">9</a><a class="on" href="./laboratoire.html#conclusions" title="10. Learn from failures">10</a><a class="" href="./previsions.html" title="11. Forecast in probabilities">11</a><a class="" href="./suivi.html" title="12. Validate in real time">12</a></nav><details class="v3-methode v3-fiche"><summary>Reading sheet for this page</summary><dl><dt>Question</dt><dd>Do other models, other data or probabilistic forecasts change the conclusion?</dd><dt>Economic relevance</dt><dd>A failure can come from the model, the data or the question asked: one must know which.</dd><dt>Data</dt><dd>Five programmes, 499 decision tests, 2010-2026.</dd><dt>Method</dt><dd>Protocols frozen before computation, hardest benchmarks, Holm correction, sub-period checks.</dd><dt>Results</dt><dd>9 retained results, all on volatility or dispersion; none on direction.</dd><dt>Interpretation</dt><dd>The difficulty comes from the question (direction), not from a lack of models.</dd><dt>Limits</dt><dd>Non-independent tests, no untouched period, few windows at long horizons.</dd><dt>Place in the project</dt><dd>Before: <a href="./anticipations.html">Market expectations</a> · Next: <a href="./previsions.html">Forecasts &amp; Risk</a></dd></dl></details></div>
 </div>
@@ -219,21 +219,21 @@ ul.task-list li input[type="checkbox"] {
 <div class="reponse">
 <p>Five research programmes, 499 decision tests, 9 retained results. Every retained result concerns price volatility or dispersion; none concerns direction.</p>
 </div>
-<div id="31dc7add" class="cell" data-execution_count="3">
+<div id="0084fa47" class="cell" data-execution_count="3">
 <div class="cell-output cell-output-display" data-execution_count="3">
 <nav class="v3-acces v3-niveaux" aria-label="Reading levels"><a href="#essentiel"><b>1 minute</b><span>The project, its approach and its conclusions</span></a><a href="#demarche"><b>5 minutes</b><span>The research timeline and the main results</span></a><a href="#approfondi"><b>In depth</b><span>The five programmes, methods, limits and the 499 tests</span></a></nav>
 </div>
 </div>
 <section id="essentiel" class="level2">
 <h2 class="anchored" data-anchor-id="essentiel">The essentials in one minute</h2>
-<div id="fee8fb35" class="cell" data-execution_count="4">
+<div id="3084d335" class="cell" data-execution_count="4">
 <div class="cell-output cell-output-display" data-execution_count="4">
 <dl class="v3-synthese"><div><dt>Research question</dt><dd>In 2024, the New York cocoa futures contract exceeded $10,000 a tonne for the first time. Can the variations of this price be understood and forecast, with data available at the time of the forecast?</dd></div><div><dt>Objectives</dt><dd><b>Economic</b>: find out whether climate, production, stocks or financial markets announce price moves, and how far risk can be anticipated. <b>Scientific</b>: test these hypotheses with rules set before computation, on data the model has not seen.</dd></div><div><dt>Data</dt><dd>New York and London prices (2005-2026), related markets and FX, weather and satellites, fundamentals (ICCO, ICE, FAOSTAT, European grindings), options, geopolitics: 287 candidate variables in the main analysis, each used only after its publication date.</dd></div><div><dt>Methods</dt><dd>Econometrics (<a class="v3-terme" href="#g-lasso" title="Regression that penalises the size of coefficients and sets to zero those of variables that do not help. Used to sort hundreds of candidate variables.">LASSO</a>, linear regression, autoregressive models, <a class="v3-terme" href="#g-garch" title="Model in which today's variance depends on yesterday's shocks and variance: turbulent periods follow one another.">GARCH</a>, <a class="v3-terme" href="#g-har" title="Model that forecasts future volatility from recent average volatilities over several durations (for example 5, 20 and 60 sessions). Simple and hard to beat.">HAR</a>, regimes), machine learning (gradient boosting, random forests, XGBoost, neural networks…), fundamental models and probabilistic forecasts.</dd></div><div><dt>Validation</dt><dd><a class="v3-terme" href="#g-hors" title="The model is estimated on past years only, then judged on the following year, which it has never seen; then it moves forward one year and repeats (walk-forward). It mimics a real forecast.">Out-of-sample validation</a> year by year, against simple <a class="v3-terme" href="#g-benchmark" title="Simple reference forecast: random walk, historical mean, past volatility, past frequency, persistence. A model is only useful if it does better; the “hardest benchmark” is the best of them.">benchmarks</a> such as the <a class="v3-terme" href="#g-marche" title="Benchmark that forecasts the price will stay at today's level (zero expected change). Durably beating it is the minimum condition for claiming to forecast the price.">random walk</a>; decision rule written before computation; <a class="v3-terme" href="#g-holm" title="When many tests are run, some pass the threshold by chance. The Holm correction raises the thresholds to keep at 5% the probability of at least one false positive in the family of tests. The “corrected p” is compared with 5%.">Holm correction</a>; checks by sub-period and on a second series; checks for <a class="v3-terme" href="#g-fuite" title="Using, for a forecast, information that was not yet known at that time (a statistic published later, a test period overlapping training). It makes results look too good. Safeguards: publication dates, a gap between training and test, tests where noise replaces the future.">data leakage</a>; since 20 December 2026, <a class="v3-terme" href="#g-prospectif" title="Recording forecasts before the outcome is known, with no possible change. It is the only test the research cannot influence.">live tracking</a>.</dd></div><div><dt>Results</dt><dd>499 decision tests, 9 retained results. <b>The direction of the price could not be forecast</b>, neither by economic variables, nor by 18 models, nor by fundamentals or satellites. <b>The size of moves is partly predictable</b>: short-term volatility, distributions, and above all the probability of a high-volatility episode in the next 20 sessions (P7).</dd></div><div><dt>Limits and outlook</dt><dd>The tests reuse the same price history and are not independent; some useful data do not exist publicly (port arrivals, physical premiums); part of the data is licensed. Outlook: live tracking, which will judge the forecasts on data nobody has seen yet, and new sources if they become available.</dd></div></dl>
 </div>
 </div>
 <section id="trois-questions" class="level3">
 <h3 class="anchored" data-anchor-id="trois-questions">Three questions not to confuse</h3>
-<div id="9faac3a0" class="cell" data-execution_count="5">
+<div id="1fa1a12c" class="cell" data-execution_count="5">
 <div class="cell-output cell-output-display" data-execution_count="5">
 <div class="v3-trois"><div><p class="q">Explaining the past</p><p class="sq">Which variables went along with past price variations?</p><p>Easy, but misleading: at 120 sessions, 16 variables “explain” 55% of past returns, while the same procedure forecasts worse than the historical mean over the final period. A past relation is neither a cause nor a forecast.</p><p class="lien"><a href="./regression.html">Regression →</a></p></div><div><p class="q">Forecasting the direction</p><p class="sq">Will the price rise or fall?</p><p>Not demonstrated: none of the tests on the return or the direction of the price durably beats the random walk, from 1 session to 12 months.</p><p class="lien"><a href="#cartographie">Map →</a></p></div><div><p class="q">Anticipating risk</p><p class="sq">How much is the price likely to move?</p><p>In part: volatility persists and clusters over time. Price intervals are well calibrated in the short term, and the probability of high volatility at 20 sessions clearly beats the benchmarks (P7).</p><p class="lien"><a href="#p7">P7 →</a></p></div></div>
 </div>
@@ -241,7 +241,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="chiffres" class="level3">
 <h3 class="anchored" data-anchor-id="chiffres">Key figures</h3>
-<div id="3bc4e990" class="cell" data-execution_count="6">
+<div id="931fb5ae" class="cell" data-execution_count="6">
 <div class="cell-output cell-output-display" data-execution_count="6">
 <div class="v3-tuiles">
 <div class="v3-tuile"><div class="t">Research programmes</div><div class="v">5</div><div class="s">main project and four labs</div></div>
@@ -262,7 +262,7 @@ ul.task-list li input[type="checkbox"] {
 <p>The five programmes are not an accumulation of models. Each one states a hypothesis, confronts it with the data using a decision rule written before computation, then revises: each failure steered the next step, and each positive result was re-examined against tougher benchmarks.</p>
 <section id="chronologie" class="level3">
 <h3 class="anchored" data-anchor-id="chronologie">Research timeline</h3>
-<div id="76418291" class="cell" data-execution_count="7">
+<div id="42e27468" class="cell" data-execution_count="7">
 <div class="cell-output cell-output-display" data-execution_count="7">
 <ol class="v3-chrono"><li><p class="date">November - early December 2026</p><p class="titre">First version: eight factor families</p><p><b>Question.</b> Which factor family (climate, geopolitics, biodiversity, costs, production, markets, investors, demand) brings the most information to forecast cocoa?</p><p><b>Why.</b> The 2024 crisis raises the question of its drivers: weather, diseases, producer-country policies, speculation.</p><p><b>Result.</b> Protocol validated on 7 November, before any computation. Gradient boosting (main model) and random forest (control): gradient boosting beats the best model without factors on none of the 9 targets. No family ranking was therefore presented. Then 80 forecasting tests (none beats the random walk) and 116 trend strategies with costs, rules set on 8 November and computed in December (none retained).</p><p class="suite"><b>What followed.</b> A model that forecasts no better than a benchmark cannot rank the families. This version also mixed explanation and forecasting: they had to be separated.</p></li><li><p class="date">17 December 2026</p><p class="titre">Econometric redesign: LASSO and linear regression</p><p><b>Question.</b> Which variables go along with past variations, and which really help to forecast?</p><p><b>Why.</b> A more readable method that separates explaining the past (in sample) from forecasting (out of sample).</p><p><b>Result.</b> LASSO on 287 variables then OLS (14 tests), followed by five phases: autoregressive and volatility (24), regimes (16), ICCO events (4), 3-12-month fundamentals and ICCO revisions (14), hybrids (24). No model validated. A single signal: the price leads ICCO revisions.</p><p class="suite"><b>What followed.</b> Linear models fail. Does the failure come from their rigidity?</p></li><li><p class="date">17-19 December</p><p class="titre">Cacao Lab: an 18-model competition</p><p><b>Question.</b> Does a more flexible model (trees, neural networks, regimes) find what linear models miss?</p><p><b>Why.</b> If the failure came from overly simple models, non-linear models should do better.</p><p><b>Result.</b> 136 tests, year-by-year validation 2010-2026. Returns: no model beats the random walk. Volatility: 5 retained results, at 1 and 5 sessions.</p><p class="suite"><b>What followed.</b> Complexity does not help with direction. Perhaps the information is missing from market data: look at the real economy.</p></li><li><p class="date">19 December</p><p class="titre">Cacao Fundamentals: supply and demand</p><p><b>Question.</b> Do supply-demand imbalances (stocks, grindings, surplus) forecast the price at 1-6 months?</p><p><b>Why.</b> It is the classic economic explanation of a commodity price, acting rather over the medium term.</p><p><b>Result.</b> 10 models, 30 tests at 20, 60 and 120 sessions, data dated at publication: 0 retained.</p><p class="suite"><b>What followed.</b> Public statistics arrive late and are known to everyone. Would earlier or different data do better?</p></li><li><p class="date">19 December</p><p class="titre">Advanced Forecasting: satellites, climate and expectations</p><p><b>Question.</b> Do rainfall, satellite images or options anticipate the harvest and the price before official releases?</p><p><b>Why.</b> Only a signal earlier than, or different from, public information could beat the market.</p><p><b>Result.</b> 27 hypotheses set in advance. Harvest forecasts do not beat “unchanged production”; nothing on direction. 3 retained: the return distribution conditioned on volatility (<a class="v3-terme" href="#g-har" title="Model that forecasts future volatility from recent average volatilities over several durations (for example 5, 20 and 60 sessions). Simple and hard to beat.">HAR</a>) beats the historical distribution at 1, 5 and 20 sessions.</p><p class="suite"><b>What followed.</b> Only price dispersion is predictable: it must be turned into reliable probabilities and confronted with tougher benchmarks.</p></li><li><p class="date">20 December</p><p class="titre">Risk Engine: probabilistic forecasts</p><p><b>Question.</b> Can reliable probabilities on the size of moves be produced, and do the anticipation leads (ICCO, grindings, London) survive re-examination?</p><p><b>Why.</b> To manage a risk, the likely size of moves matters as much as their direction.</p><p><b>Result.</b> 14 tests: 1 retained, the probability of high volatility at 20 sessions (P7). The engine is well calibrated but on a par with a <a class="v3-terme" href="#g-garch" title="Model in which today's variance depends on yesterday's shocks and variance: turbulent periods follow one another.">GARCH</a>: the earlier gain came from a benchmark that was too weak. The link with ICCO revisions no longer passes the correction.</p><p class="suite"><b>What followed.</b> Every historical period has already been seen during the research: only real-time tracking is an independent test.</p></li><li><p class="date">Since 20 December</p><p class="titre">Live tracking</p><p><b>Question.</b> Do the forecasts hold on data nobody has seen yet?</p><p><b>Why.</b> It is the only judge the research cannot influence.</p><p><b>Result.</b> Every evening, the forecast is recorded before the market opens and is never altered. Performance indicators will be computed from 30 evaluated forecasts.</p><p class="suite"><b>What followed.</b> <a href="./suivi.html">See the register →</a></p></li></ol>
 </div>
@@ -271,7 +271,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="cartographie" class="level3">
 <h3 class="anchored" data-anchor-id="cartographie">Map of predictability</h3>
 <p>Each cell summarises the five programmes’ decision tests for one target and horizon. The picture is clear: nothing on direction or returns, results on the size of moves, mostly in the short term.</p>
-<div id="fd407b38" class="cell" data-execution_count="8">
+<div id="c0caaa92" class="cell" data-execution_count="8">
 <div class="cell-output cell-output-display" data-execution_count="8">
 <div class="table-large">
 <table class="v3-carte caption-top table table-sm table-striped small">
@@ -345,7 +345,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="retenus" class="level3">
 <h3 class="anchored" data-anchor-id="retenus">The retained results</h3>
 <p>9 tests meet the rule set before they were computed. All concern price volatility or dispersion. Some were later qualified by a check or a more demanding programme: the page separates them rather than hiding them.</p>
-<div id="ba7d97be" class="cell" data-execution_count="9">
+<div id="520bb548" class="cell" data-execution_count="9">
 <div class="cell-output cell-output-display" data-execution_count="9">
 <div class="table-large">
 <table class="res caption-top table table-sm table-striped small">
@@ -442,7 +442,7 @@ ul.task-list li input[type="checkbox"] {
 <div class="v3-bandeau "><p>Not retained, but worth knowing: the link between the price and ICCO revisions (retained in V2, corrected p 0.019 over 2 tests) was superseded by a broader re-examination (corrected p 0.055 over 14 tests); three significant results fell under a planned check (London-New York at 5 and 20 sessions, HAR distribution at 120 sessions).</p></div>
 </div>
 </div>
-<div id="dbf95463" class="cell" data-execution_count="10">
+<div id="23f2d335" class="cell" data-execution_count="10">
 <div class="cell-output cell-output-display" data-execution_count="10">
 <p class="titre-fig">Cacao Lab: the best of the 18 models and the median, against the hardest benchmark (2010-2026)</p><div class="v3-barres divergent"><div class="ligne"><span class="nom">Return, 1 session</span><span class="piste centre" title="Return, 1 session : best ETS −0.0%, median −0.3%"><i class="meilleur neg" style="left:49.9%;width:0.1%"></i><i class="mediane neg" style="left:48.8%;width:1.2%"></i></span><span class="val">−0.0%<small> / −0.3%</small></span></div><div class="ligne"><span class="nom">Return, 5 sessions</span><span class="piste centre" title="Return, 5 sessions : best ETS −0.0%, median −1.2%"><i class="meilleur neg" style="left:50.0%;width:0.0%"></i><i class="mediane neg" style="left:45.8%;width:4.2%"></i></span><span class="val">−0.0%<small> / −1.2%</small></span></div><div class="ligne"><span class="nom">Return, 20 sessions</span><span class="piste centre" title="Return, 20 sessions : best ETS −0.0%, median −6.0%"><i class="meilleur neg" style="left:50.0%;width:0.0%"></i><i class="mediane neg" style="left:28.7%;width:21.3%"></i></span><span class="val">−0.0%<small> / −6.0%</small></span></div><div class="ligne"><span class="nom">Return, 60 sessions</span><span class="piste centre" title="Return, 60 sessions : best ETS −0.0%, median −7.2%"><i class="meilleur neg" style="left:50.0%;width:0.0%"></i><i class="mediane neg" style="left:24.3%;width:25.7%"></i></span><span class="val">−0.0%<small> / −7.2%</small></span></div><div class="ligne"><span class="nom">Volatility, 1 session</span><span class="piste centre" title="Volatility, 1 session : best ARIMA +14.1%, median +1.4%"><i class="meilleur" style="left:50%;width:50.0%"></i><i class="mediane" style="left:50%;width:5.1%"></i></span><span class="val">+14.1%<small> / +1.4%</small></span></div><div class="ligne"><span class="nom">Volatility, 5 sessions</span><span class="piste centre" title="Volatility, 5 sessions : best ARIMA +3.1%, median +0.5%"><i class="meilleur" style="left:50%;width:10.9%"></i><i class="mediane" style="left:50%;width:1.6%"></i></span><span class="val">+3.1%<small> / +0.5%</small></span></div><div class="ligne"><span class="nom">Volatility, 20 sessions</span><span class="piste centre" title="Volatility, 20 sessions : best model combination +6.1%, median +1.3%"><i class="meilleur" style="left:50%;width:21.8%"></i><i class="mediane" style="left:50%;width:4.7%"></i></span><span class="val">+6.1%<small> / +1.3%</small></span></div><div class="ligne"><span class="nom">Volatility, 60 sessions</span><span class="piste centre" title="Volatility, 60 sessions : best garch +4.8%, median −11.1%"><i class="meilleur" style="left:50%;width:16.9%"></i><i class="mediane neg" style="left:10.6%;width:39.4%"></i></span><span class="val">+4.8%<small> / −11.1%</small></span></div></div>
 <div class="v3-legende"><span><i style="background:var(--v3-bleu)"></i>best model (picked afterwards, hence optimistic)</span><span><i style="background:#b9b2a6"></i>median of the models</span><span><i style="background:var(--v3-brun-clair)"></i>worse than the benchmark</span></div>
@@ -452,13 +452,13 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="p7" class="level3">
 <h3 class="anchored" data-anchor-id="p7">The most useful result: P7</h3>
-<div id="2a6cca66" class="cell" data-execution_count="11">
+<div id="871d87c3" class="cell" data-execution_count="11">
 <div class="cell-output cell-output-display" data-execution_count="11">
 <div class="v3-tuiles">
 <div class="v3-tuile forte"><div class="t">Gain against past frequency</div><div class="v">56%</div><div class="s">Brier score, tradable series, 2012-2026</div></div>
 <div class="v3-tuile forte"><div class="t">Gain against persistence</div><div class="v">17%</div><div class="s">benchmark added after the result, to try to refute it</div></div>
 <div class="v3-tuile"><div class="t">All sub-periods</div><div class="v">+20% / +85%</div><div class="s">2012-2021 / 2022-2026; without 2024-2025: +21%</div></div>
-<div class="v3-tuile"><div class="t">Today</div><div class="v"><a href="./previsions.html#volatilite">49%</a></div><div class="s">probability computed on December 20, 2026, against a historical average of 20%</div></div>
+<div class="v3-tuile"><div class="t">Today</div><div class="v"><a href="./previsions.html#volatilite">49%</a></div><div class="s">probability computed on December 23, 2026, against a historical average of 20%</div></div>
 </div>
 <p><b>What it is.</b> The probability that volatility over the next 20 sessions exceeds the historical 80th percentile (about one month in five). It comes from a <a class="v3-terme" href="#g-har" title="Model that forecasts future volatility from recent average volatilities over several durations (for example 5, 20 and 60 sessions). Simple and hard to beat.">HAR</a> volatility model, and it is the only one of the Risk Engine's 14 tests retained after <a class="v3-terme" href="#g-holm" title="When many tests are run, some pass the threshold by chance. The Holm correction raises the thresholds to keep at 5% the probability of at least one false positive in the family of tests. The “corrected p” is compared with 5%.">Holm correction</a> (corrected p &lt; 0.001).</p>
 <p><b>Its practical reach.</b> Knowing that a turbulent period is likely helps to prepare for a risk without betting on a direction: margins and hedges for a trader or a chocolate maker, purchase timing, stress tests. The site recomputes it every evening and records it in live tracking.</p>
@@ -468,7 +468,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="conclusions" class="level3">
 <h3 class="anchored" data-anchor-id="conclusions">Why negative results matter</h3>
-<div id="93694702" class="cell" data-execution_count="12">
+<div id="680e09cb" class="cell" data-execution_count="12">
 <div class="cell-output cell-output-display" data-execution_count="12">
 <p>A negative result says: <i>with these data, these methods and these periods, the effect sought does not appear, or it is too small to be told apart from chance</i>. It is not definitive proof that the price is unpredictable: other data, other horizons or a longer period could change the conclusion. But these results have scientific value:</p><ul><li><b>They prevent false signals.</b> If no effect existed, about 25 of the 499 tests would pass the 5% threshold by chance. Without a rule set in advance and a correction, these flukes could have been presented as discoveries.</li><li><b>They bound the possible effect</b> where data are plentiful: at 1 and 5 sessions, thousands of forecasts and 18 models do not beat “the price does not move”.</li><li><b>They steer the next piece of research</b>: each failure in the timeline motivated the following step.</li></ul><p>The reasons for a failure are not all of the same kind:</p>
 <div class="table-large">
@@ -524,7 +524,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="programmes" class="level3">
 <h3 class="anchored" data-anchor-id="programmes">The five programmes in six questions</h3>
 <p>Click a programme to open it. Each answers the same six questions.</p>
-<div id="367b2ef8" class="cell" data-execution_count="13">
+<div id="36a3ed13" class="cell" data-execution_count="13">
 <div class="cell-output cell-output-display" data-execution_count="13">
 <details class="v3-methode v3-prog" id="prog-projet-principal"><summary>Projet principal — from machine learning to econometrics <span class="compte">292 tests · 0 retained</span></summary><dl><dt>What question?</dt><dd>Which factors explain the price of cocoa, and do they help forecast it from 1 to 120 sessions (and 3 to 12 months)?</dd><dt>Why does it matter?</dt><dd>Producers, traders and chocolate makers want to know whether climate, production or financial markets announce moves; the 2024 crisis raises the question of its drivers.</dd><dt>What data?</dt><dd>First version: eight factor families. Current version: 287 candidate variables (prices, related markets, FX, weather, geopolitics, fundamentals), 2005-2026, each dated at publication.</dd><dt>How is it tested?</dt><dd><b>November 2026</b>: gradient boosting (main model) and random forest (control), family contributions via SHAP, nine targets; forecasting lab with 16 configurations; 116 trend strategies with costs (rules of 8 November, computed in December). <b>December 2026</b>: LASSO then OLS, with p-values valid after selection (selection on 2005-2015, effects measured on 2016-2026); autoregressive, GARCH, HAR, Markov-regime and hybrid models; ICCO fundamentals at 3-12 months. Yearly chronological validation, final exam on 2022-2026, Holm or FDR.</dd><dt>What results?</dt><dd>Gradient boosting beats the best model without factors on none of the 9 targets; the random forest does better on 5-session volatility, but it is the control model and the protocol forbade picking the best model afterwards: an exploratory result, no family ranking presented. The 16 configurations do not beat the random walk; gradient boosting intervals were too narrow; forecasting the price directly failed in 2024, since trees cannot forecast beyond values already seen. In V2, no model validated. The price leads ICCO revisions (ρ = −0.39, corrected p 0.019), a link later superseded by a re-examination (corrected p 0.055).</dd><dt>What can reasonably be concluded?</dt><dd>With these variables and methods, the return of cocoa is not predictable in a demonstrated way; its volatility depends mainly on its own past. Fitting the past well is not proof: it is the signature of overfitting.</dd></dl></details><details class="v3-methode v3-prog" id="prog-cacao-lab"><summary>Cacao Lab — model competition <span class="compte">136 tests · 5 retained</span></summary><dl><dt>What question?</dt><dd>Among 18 models, from the simplest to neural networks, does any beat simple benchmarks, for returns and for volatility?</dd><dt>Why does it matter?</dt><dd>If the main project failed because its models were too rigid, non-linear models should do better.</dd><dt>What data?</dt><dd>CC=F and about 290 project variables, 2005-2026; Parkinson volatility from the second contract's highs and lows (Bloomberg, licensed).</dd><dt>How is it tested?</dt><dd>ARIMA, ETS, TAR, Markov switching, GARCH, HAR-RV, ridge, LASSO, elastic net, GAM, random forest, extra trees, XGBoost, LightGBM, CatBoost, SVR, LSTM, GRU and their combination, on returns and volatility at 1, 5, 20 and 60 sessions, validated year by year 2010-2026. Rule: beat every benchmark in 2010-2021 and in 2022-2026, with a significant gain after Holm over 136 tests. Checks: Hansen SPA test, replication on the tradable series, leakage tests.</dd><dt>What results?</dt><dd>Returns: no model retained. Next-session volatility: ARIMA +14.1%, ETS +13.9%, HAR-RV +12.6%, GAM +12.0% less error than the reference HAR, confirmed on the tradable series; at 5 sessions, the combination +1.5%.</dd><dt>What can reasonably be concluded?</dt><dd>Very short-term volatility is predictable, mainly thanks to the session's highs and lows: against a HAR that uses them, the gaps fall to +1.7% (ARIMA), +1.6% (ETS) and −0.7% (GAM), a check added afterwards. Model complexity adds nothing on direction.</dd></dl></details><details class="v3-methode v3-prog" id="prog-cacao-fundamentals"><summary>Cacao Fundamentals — fundamentals <span class="compte">30 tests · 0 retained</span></summary><dl><dt>What question?</dt><dd>Do published supply-demand imbalances (stocks-to-grindings ratio, ICCO surplus, ICE certified stocks, FAOSTAT production) forecast returns at 20, 60 and 120 sessions?</dd><dt>Why does it matter?</dt><dd>It is the classic economic explanation of a commodity price; it should act over the medium term rather than day to day.</dd><dt>What data?</dt><dd>66 ICCO bulletins since 2007, ICE stocks since 2002, FAOSTAT, curve slope, weather; each value used only after publication. Missing for lack of a public source: port arrivals, grindings outside Europe, physical premiums.</dd><dt>How is it tested?</dt><dd>10 models (OLS, ridge, elastic net, GAM, VAR, Markov, forests, XGBoost, combination) validated over 2012-2026; series properties (stationarity, cointegration) tested on pre-2012 data only; Holm over 30 tests; descriptive scenarios, with no forecasting value.</dd><dt>What results?</dt><dd>None of the 30 tests retained: the models make 1% to 61% more error than the random walk. No cointegration before 2012, hence no error-correction model.</dd><dt>What can reasonably be concluded?</dt><dd>With the public data available, no exploitable effect. It is an absence of evidence rather than evidence of absence: at 120 sessions there are few independent periods, and the earliest data are missing.</dd></dl></details><details class="v3-methode v3-prog" id="prog-advanced-forecasting"><summary>Advanced Forecasting — new data and advanced methods <span class="compte">27 tests · 3 retained</span></summary><dl><dt>What question?</dt><dd>Do earlier or different data (rainfall, satellites, options, surprises) or adaptive methods give an edge?</dd><dt>Why does it matter?</dt><dd>If public information is already in the price, only an earlier signal (the harvest forecast before announcements) or a different one (option-market expectations) could help.</dd><dt>What data?</dt><dd>CHIRPS rainfall, NASA POWER, MODIS vegetation indices (NDVI, EVI), MapSPAM crop zones, FAOSTAT, 49 ICCO editions, option implied volatility, CC=F.</dd><dt>How is it tested?</dt><dd>27 hypotheses frozen before computation (SHA-256 hash), Holm; Ivorian and Ghanaian harvest forecasting, agricultural surprises, drift after ICCO releases, implied volatility, selective classifier, trend (TSMOM), dynamic model averaging (DMA), distributions. Placebo added after a result, to refute it.</dd><dt>What results?</dt><dd>Harvest forecasts do not beat “unchanged production”; nothing on direction. Retained: the HAR distribution beats the historical distribution at 1, 5 and 20 sessions (+1.8%, +2.3%, +3.7% CRPS). At 120 sessions the placebo does as well: not retained.</dd><dt>What can reasonably be concluded?</dt><dd>Confirmation that price dispersion is predictable, not a discovery. The Risk Engine then shows the gain vanishes against a GARCH or an EWMA.</dd></dl></details><details class="v3-methode v3-prog" id="prog-risk-engine"><summary>Risk Engine — probabilistic forecasts and risk <span class="compte">14 tests · 1 retained</span></summary><dl><dt>What question?</dt><dd>Can reliable probabilities on the size of moves be produced (intervals, extreme moves, high volatility)? Do the anticipation leads (ICCO revisions, European grindings, London-New York) hold up?</dd><dt>Why does it matter?</dt><dd>To manage a risk, the likely size of moves matters as much as their direction.</dd><dt>What data?</dt><dd>New York tradable series (Bloomberg) and public CC=F series, London, ICCO editions, ECA grindings, 2012-2026.</dd><dt>How is it tested?</dt><dd>HAR engine with three distribution shapes (normal, Student t, filtered historical residuals); 14 tests, Holm, frozen protocol; GARCH-t, EWMA, past-frequency and persistence benchmarks (the latter added to refute P7); refutation checks set before being computed.</dd><dt>What results?</dt><dd>Retained: P7, Brier score 56% lower than past frequency and 17% lower than persistence. Well-calibrated engine, but on a par with GARCH and EWMA. ICCO revisions: corrected p 0.055. European grindings: p = 0.07. London-New York: not robust to contract rolls.</dd><dt>What can reasonably be concluded?</dt><dd>High volatility can be anticipated because it persists: useful for managing a risk, not for betting on a direction. Market-anticipation signals do not survive a broader re-examination.</dd></dl></details>
 </div>
@@ -532,7 +532,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="tests" class="level3">
 <h3 class="anchored" data-anchor-id="tests">All tests, by programme</h3>
-<div id="68c1ba2e" class="cell" data-execution_count="14">
+<div id="0f20b71c" class="cell" data-execution_count="14">
 <div class="cell-output cell-output-display" data-execution_count="14">
 <div class="v3-bandeau "><p>These 499 tests are not independent experiments: they reuse the same price history (2005-2026), often the same test years, and many compare close variants. That is why each programme applies a multiple-testing correction (Holm or FDR), and why the only truly independent judge will be live tracking. This total corrects an earlier count of 417, which left out the LASSO and V2 phases 2, 3, 4 and 6.</p></div>
 <div class="table-large">
@@ -598,7 +598,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="explorer" class="level3">
 <h3 class="anchored" data-anchor-id="explorer">Explore all experiments</h3>
 <p>Each row is a decision test as it appears in the result files. “Gain”: relative improvement of the metric against the benchmark (negative: worse). Metrics differ between programmes: only compare rows with the same target, horizon and metric.</p>
-<div id="f1a1bc61" class="cell" data-execution_count="15">
+<div id="2b8042da" class="cell" data-execution_count="15">
 <div class="cell-output cell-output-display" data-execution_count="15">
 <div id="v3-lab-filtres" class="v3-controles"></div><div id="v3-lab-compte" class="compte"></div><div id="v3-lab-table" class="table-large"></div><div id="v3-lab-pages" class="v3-pagination"></div>
 </div>
@@ -612,7 +612,7 @@ ul.task-list li input[type="checkbox"] {
 <p>Metrics are only compared for the same target, horizon, period and benchmark.</p>
 <section id="cmp-rendement" class="level4">
 <h4 class="anchored" data-anchor-id="cmp-rendement">Return forecasting</h4>
-<div id="5e027ac5" class="cell" data-execution_count="16">
+<div id="2c938612" class="cell" data-execution_count="16">
 <div class="cell-output cell-output-display" data-execution_count="16">
 <div id="v3-lab-heat-rendement" class="table-large"></div>
 </div>
@@ -623,7 +623,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="cmp-direction" class="level4">
 <h4 class="anchored" data-anchor-id="cmp-direction">Direction forecasting</h4>
-<div id="eef71b65" class="cell" data-execution_count="17">
+<div id="5f437223" class="cell" data-execution_count="17">
 <div class="cell-output cell-output-display" data-execution_count="17">
 <div class="table-large">
 <table class="res caption-top table table-sm table-striped small">
@@ -711,7 +711,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="cmp-volatilite" class="level4">
 <h4 class="anchored" data-anchor-id="cmp-volatilite">Volatility forecasting</h4>
-<div id="8a7836c7" class="cell" data-execution_count="18">
+<div id="df0beb2c" class="cell" data-execution_count="18">
 <div class="cell-output cell-output-display" data-execution_count="18">
 <div id="v3-lab-heat-volatilite" class="table-large"></div>
 </div>
@@ -722,7 +722,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="cmp-distribution" class="level4">
 <h4 class="anchored" data-anchor-id="cmp-distribution">Distribution forecasting</h4>
-<div id="0b0e56fc" class="cell" data-execution_count="19">
+<div id="3a36d732" class="cell" data-execution_count="19">
 <div class="cell-output cell-output-display" data-execution_count="19">
 <div class="table-large">
 <table class="res caption-top table table-sm table-striped small">
@@ -780,7 +780,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="cmp-extremes" class="level4">
 <h4 class="anchored" data-anchor-id="cmp-extremes">Extreme-event forecasting</h4>
-<div id="3d39b132" class="cell" data-execution_count="20">
+<div id="b791e71c" class="cell" data-execution_count="20">
 <div class="cell-output cell-output-display" data-execution_count="20">
 <div class="table-large">
 <table class="res caption-top table table-sm table-striped small">
@@ -839,7 +839,7 @@ ul.task-list li input[type="checkbox"] {
 <h3 class="anchored" data-anchor-id="rigueur">Rigour and limits</h3>
 <section id="correlation" class="level4">
 <h4 class="anchored" data-anchor-id="correlation">Correlation, causation, prediction</h4>
-<div id="ea28250b" class="cell" data-execution_count="21">
+<div id="d499c198" class="cell" data-execution_count="21">
 <div class="cell-output cell-output-display" data-execution_count="21">
 <div class="v3-trois"><div><p class="q">Correlation</p><p class="sq">Two series move together.</p><p>Fund positions go along with the price; the price and ICCO revisions are related (ρ = −0.39).</p></div><div><p class="q">Causation</p><p class="sq">One causes the other.</p><p>Never established here: no experiment varies a factor all else equal. No coefficient on the site proves a cause.</p></div><div><p class="q">Prediction</p><p class="sq">Information known today improves tomorrow's forecast, out of sample.</p><p>It is the criterion of the decision tests. The ICCO link is a correlation without demonstrated predictive power: it does not forecast the next revision out of sample.</p></div></div>
 </div>
@@ -847,7 +847,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="limites" class="level4">
 <h4 class="anchored" data-anchor-id="limites">Statistical and methodological limits</h4>
-<div id="ef2a626c" class="cell" data-execution_count="22">
+<div id="48263430" class="cell" data-execution_count="22">
 <div class="cell-output cell-output-display" data-execution_count="22">
 <ul><li><b>Redesign decided afterwards.</b> The switch to LASSO was decided after seeing the first version’s results (protocol, point 19): its conclusions are not an independent confirmation.</li><li><b>Non-independent tests.</b> The 499 tests reuse the same price history and often the same years; they are not 499 experiments.</li><li><b>No untouched period.</b> 2022-2026 was used in the main project to choose variables and models; the labs use it as a second sub-period, not as an independent test.</li><li><b>Few windows at long horizons.</b> Over 17 years, about 70 independent 60-session windows: gaps of ±5% cannot be told apart from noise.</li><li><b>Unstable relations.</b> ARIMA and ETS do 24-28% better than the HAR at 20 and 60 sessions in 2022-2026, but 12-25% worse in 2010-2021.</li><li><b>Partial corrections.</b> Holm and FDR protect each programme's decision rule, not readings made afterwards nor the set of programmes as a whole.</li><li><b>Data.</b> Part is licensed (Bloomberg: only aggregates are published); the public CC=F series jumps at contract rolls; port arrivals, analyst consensus and physical premiums are missing.</li></ul>
 </div>
@@ -855,7 +855,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="amendements" class="level4">
 <h4 class="anchored" data-anchor-id="amendements">Protocol amendments</h4>
-<div id="6ae7feb6" class="cell" data-execution_count="23">
+<div id="d37b4b3a" class="cell" data-execution_count="23">
 <div class="cell-output cell-output-display" data-execution_count="23">
 <div class="table-large">
 <table class="res caption-top table table-sm table-striped small">
@@ -927,7 +927,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="prospectif" class="level4">
 <h4 class="anchored" data-anchor-id="prospectif">Why live tracking</h4>
-<div id="15227947" class="cell" data-execution_count="24">
+<div id="28cf989a" class="cell" data-execution_count="24">
 <div class="cell-output cell-output-display" data-execution_count="24">
 <p>During the research, every historical period was seen, even indirectly: a researcher who picks a model after seeing 2022-2026 can no longer test honestly on 2022-2026. Since 20 December 2026, the site records its forecasts every evening <b>before</b> the relevant session opens, with their real time, never alters them, then compares them with the observed price. Indicators (interval coverage, error, CRPS) will be published from 30 evaluated forecasts, to avoid judging on a few days. <a href="./suivi.html">Live tracking →</a></p>
 </div>
@@ -937,7 +937,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="glossaire" class="level3">
 <h3 class="anchored" data-anchor-id="glossaire">Glossary</h3>
 <p>Terms underlined with dots on this page link here; their definition also appears on hover.</p>
-<div id="130c1577" class="cell" data-execution_count="25">
+<div id="82163efc" class="cell" data-execution_count="25">
 <div class="cell-output cell-output-display" data-execution_count="25">
 <dl class="v3-glossaire"><dt id="g-marche">random walk</dt><dd>Benchmark that forecasts the price will stay at today's level (zero expected change). Durably beating it is the minimum condition for claiming to forecast the price.</dd><dt id="g-benchmark">benchmark</dt><dd>Simple reference forecast: random walk, historical mean, past volatility, past frequency, persistence. A model is only useful if it does better; the “hardest benchmark” is the best of them.</dd><dt id="g-hors">out-of-sample validation</dt><dd>The model is estimated on past years only, then judged on the following year, which it has never seen; then it moves forward one year and repeats (walk-forward). It mimics a real forecast.</dd><dt id="g-fuite">data leakage</dt><dd>Using, for a forecast, information that was not yet known at that time (a statistic published later, a test period overlapping training). It makes results look too good. Safeguards: publication dates, a gap between training and test, tests where noise replaces the future.</dd><dt id="g-lasso">LASSO</dt><dd>Regression that penalises the size of coefficients and sets to zero those of variables that do not help. Used to sort hundreds of candidate variables.</dd><dt id="g-har">HAR</dt><dd>Model that forecasts future volatility from recent average volatilities over several durations (for example 5, 20 and 60 sessions). Simple and hard to beat.</dd><dt id="g-garch">GARCH</dt><dd>Model in which today's variance depends on yesterday's shocks and variance: turbulent periods follow one another.</dd><dt id="g-crps">CRPS</dt><dd>Gap between a forecast distribution and the observed value, in the variable's unit. The lower, the better; it rewards both the accuracy and the sharpness of the distribution.</dd><dt id="g-brier">Brier score</dt><dd>Mean squared error of a probability: the stated probability (between 0 and 1) is compared with what happened (0 or 1). The lower, the better. A 56% gain means a score 56% lower than the benchmark's, not 56% success.</dd><dt id="g-holm">Holm correction</dt><dd>When many tests are run, some pass the threshold by chance. The Holm correction raises the thresholds to keep at 5% the probability of at least one false positive in the family of tests. The “corrected p” is compared with 5%.</dd><dt id="g-prospectif">live tracking</dt><dd>Recording forecasts before the outcome is known, with no possible change. It is the only test the research cannot influence.</dd></dl>
 </div>
@@ -945,18 +945,18 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="references" class="level3">
 <h3 class="anchored" data-anchor-id="references">References</h3>
-<div id="0e7b98af" class="cell" data-execution_count="26">
+<div id="80e13687" class="cell" data-execution_count="26">
 <div class="cell-output cell-output-display" data-execution_count="26">
 <ol class="v3-refs"><li>Bailey, D. H., López de Prado, M. (2014). The deflated Sharpe ratio. <i>Journal of Portfolio Management</i>, 40(5), 94-107. <span class="usage">— deflated Sharpe</span></li><li>Barone-Adesi, G., Giannopoulos, K., Vosper, L. (1999). VaR without correlations for portfolios of derivative securities. <i>Journal of Futures Markets</i>, 19(5), 583-602. <span class="usage">— filtered historical simulation</span></li><li>Benjamini, Y., Hochberg, Y. (1995). Controlling the false discovery rate. <i>Journal of the Royal Statistical Society B</i>, 57(1), 289-300. <span class="usage">— multiple testing (FDR)</span></li><li>Bollerslev, T. (1986). Generalized autoregressive conditional heteroskedasticity. <i>Journal of Econometrics</i>, 31(3), 307-327. <span class="usage">— GARCH</span></li><li>Breiman, L. (2001). Random forests. <i>Machine Learning</i>, 45(1), 5-32. <span class="usage">— random forest</span></li><li>Brier, G. W. (1950). Verification of forecasts expressed in terms of probability. <i>Monthly Weather Review</i>, 78(1), 1-3. <span class="usage">— Brier score</span></li><li>Corsi, F. (2009). A simple approximate long-memory model of realized volatility. <i>Journal of Financial Econometrics</i>, 7(2), 174-196. <span class="usage">— HAR</span></li><li>Diebold, F. X., Mariano, R. S. (1995). Comparing predictive accuracy. <i>Journal of Business &amp; Economic Statistics</i>, 13(3), 253-263. <span class="usage">— forecast comparison</span></li><li>Engle, R. F., Granger, C. W. J. (1987). Co-integration and error correction. <i>Econometrica</i>, 55(2), 251-276. <span class="usage">— cointegration</span></li><li>Friedman, J. H. (2001). Greedy function approximation: a gradient boosting machine. <i>Annals of Statistics</i>, 29(5), 1189-1232. <span class="usage">— gradient boosting</span></li><li>Gneiting, T., Raftery, A. E. (2007). Strictly proper scoring rules, prediction, and estimation. <i>Journal of the American Statistical Association</i>, 102(477), 359-378. <span class="usage">— CRPS</span></li><li>Hamilton, J. D. (1989). A new approach to the economic analysis of nonstationary time series and the business cycle. <i>Econometrica</i>, 57(2), 357-384. <span class="usage">— Markov regimes</span></li><li>Hansen, P. R. (2005). A test for superior predictive ability. <i>Journal of Business &amp; Economic Statistics</i>, 23(4), 365-380. <span class="usage">— SPA</span></li><li>Harvey, D., Leybourne, S., Newbold, P. (1997). Testing the equality of prediction mean squared errors. <i>International Journal of Forecasting</i>, 13(2), 281-291. <span class="usage">— forecast comparison</span></li><li>Holm, S. (1979). A simple sequentially rejective multiple test procedure. <i>Scandinavian Journal of Statistics</i>, 6(2), 65-70. <span class="usage">— multiple testing</span></li><li>Johansen, S. (1991). Estimation and hypothesis testing of cointegration vectors in Gaussian vector autoregressive models. <i>Econometrica</i>, 59(6), 1551-1580. <span class="usage">— cointegration</span></li><li>Koijen, R. S. J., Moskowitz, T. J., Pedersen, L. H., Vrugt, E. B. (2018). Carry. <i>Journal of Financial Economics</i>, 127(2), 197-225. <span class="usage">— carry</span></li><li>Koop, G., Korobilis, D. (2012). Forecasting inflation using dynamic model averaging. <i>International Economic Review</i>, 53(3), 867-886. <span class="usage">— DMA</span></li><li>Kupiec, P. H. (1995). Techniques for verifying the accuracy of risk measurement models. <i>Journal of Derivatives</i>, 3(2), 73-84. <span class="usage">— tail calibration</span></li><li>Lundberg, S. M., Lee, S.-I. (2017). A unified approach to interpreting model predictions. <i>Advances in Neural Information Processing Systems</i>, 30. <span class="usage">— SHAP</span></li><li>Moskowitz, T. J., Ooi, Y. H., Pedersen, L. H. (2012). Time series momentum. <i>Journal of Financial Economics</i>, 104(2), 228-250. <span class="usage">— trend</span></li><li>Newey, W. K., West, K. D. (1987). A simple, positive semi-definite, heteroskedasticity and autocorrelation consistent covariance matrix. <i>Econometrica</i>, 55(3), 703-708. <span class="usage">— robust errors</span></li><li>Parkinson, M. (1980). The extreme value method for estimating the variance of the rate of return. <i>Journal of Business</i>, 53(1), 61-65. <span class="usage">— high-low volatility</span></li><li>Raftery, A. E., Kárný, M., Ettler, P. (2010). Online prediction under model uncertainty via dynamic model averaging. <i>Technometrics</i>, 52(1), 52-66. <span class="usage">— DMA</span></li><li>Tibshirani, R. (1996). Regression shrinkage and selection via the lasso. <i>Journal of the Royal Statistical Society B</i>, 58(1), 267-288. <span class="usage">— LASSO</span></li></ol>
 <p class="v3-source">Reference works for the methods used in the protocols of the five programmes. The project applies these methods to cocoa data; it does not reproduce these papers' results. Data sources: ICE Futures US and Europe, Yahoo Finance, Bloomberg (licensed), ICCO, FAOSTAT, ECA, CHIRPS, NASA POWER, MODIS, MapSPAM.</p>
 </div>
 </div>
-<div id="1432a97f" class="cell" data-execution_count="27">
+<div id="c8e983ba" class="cell" data-execution_count="27">
 <div class="cell-output cell-output-display" data-execution_count="27">
 <script src="../v3/donnees/donnees_labo.js"></script><script src="../v3/labo_libelles.js"></script><script src="../v3/labo.js"></script><script src="../v3/v3.js"></script>
 </div>
 </div>
-<div id="03e49562" class="cell" data-execution_count="28">
+<div id="1032378d" class="cell" data-execution_count="28">
 <div class="cell-output cell-output-display" data-execution_count="28">
 <div class="v3-acces v3-suite"><a href="./previsions.html"><b>Next step : Forecasts &amp; Risk →</b><span>What can be forecast: risk</span></a></div>
 </div>
@@ -968,23 +968,14 @@ ul.task-list li input[type="checkbox"] {
 
 </main> <!-- /main -->
 <script>
-
 // Bouton de langue : pointe vers la meme page dans la version francaise (dossier parent).
-
 (function () {
-
   var page = location.pathname.split('/').pop() || 'index.html';
-
   document.querySelectorAll('a.nav-link').forEach(function (a) {
-
     if (a.textContent.trim() === 'Français') { a.href = '../' + page + location.hash; a.setAttribute('hreflang', 'fr'); }
-
   });
-
 })();
-
 </script>
-
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
